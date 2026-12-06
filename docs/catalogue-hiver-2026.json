@@ -2,191 +2,3784 @@
   "format": "hgw-catalog-v1",
   "exportedAt": "2026-12-06T00:00:00.000Z",
   "games": [
-    { "id": "splatoon", "name": "Splatoon 3 / Splatoon Raiders", "short_name": "Splatoon", "emoji": "🦑", "platforms": "Switch / Switch 2 (Guerre de territoire, Anarchie, Salmon Run, Raiders en coop)" },
-    { "id": "pokemon", "name": "Pokémon (Champions / Showdown / PokéRogue / Légendes Z-A)", "short_name": "Pokémon", "emoji": "⚡", "platforms": "Switch / Switch 2 / Mobile (Pokémon Champions gratuit) ou Navigateur (Showdown, PokéRogue)" },
-    { "id": "cod", "name": "Call of Duty (Modern Warfare 4 / Black Ops 7 / Warzone)", "short_name": "Call of Duty", "emoji": "🔫", "platforms": "PC / PS5 / Xbox (Multijoueur, Warzone gratuit, DMZ, Zombies)" },
-    { "id": "universal", "name": "Fil Rouge / Jeux Web Gratuits", "short_name": "Web Gratuit", "emoji": "🌐", "platforms": "Navigateur (Tusmo, Cémantix, Worldle, Lichess, TETR.IO, Monkeytype, Human Benchmark)" },
-
-    { "id": "mario_kart_world", "name": "Mario Kart World", "short_name": "Mario Kart", "emoji": "🏁", "platforms": "Switch 2 (Grand Prix, Survie / Knockout Tour, Balade libre, en ligne)" },
-    { "id": "fortnite", "name": "Fortnite", "short_name": "Fortnite", "emoji": "🪂", "platforms": "PC / Console / Mobile — Gratuit (Battle Royale, Zéro Construction, Reload, LEGO, Festival)" },
-    { "id": "minecraft", "name": "Minecraft", "short_name": "Minecraft", "emoji": "🧱", "platforms": "PC / Console / Mobile (Survie solo ou serveur entre potes, Java ou Bedrock)" },
-    { "id": "marvel_rivals", "name": "Marvel Rivals", "short_name": "Marvel Rivals", "emoji": "🦸", "platforms": "PC / PS5 / Xbox — Gratuit (Partie rapide, Compétitif, Arcade)" },
-    { "id": "rematch", "name": "Rematch", "short_name": "Rematch", "emoji": "⚽", "platforms": "PC / PS5 / Xbox (Football 3v3 / 4v4 / 5v5 en ligne)" },
-    { "id": "battlefield", "name": "Battlefield 6 / REDSEC", "short_name": "Battlefield", "emoji": "🪖", "platforms": "PC / PS5 / Xbox (Conquête, Percée, Ruée, REDSEC Battle Royale gratuit)" },
-    { "id": "league_of_legends", "name": "League of Legends / TFT", "short_name": "LoL", "emoji": "🧙", "platforms": "PC — Gratuit (ARAM, Arena, Swiftplay, Normal, Teamfight Tactics)" },
-    { "id": "supercell", "name": "Clash Royale / Brawl Stars", "short_name": "Supercell", "emoji": "👑", "platforms": "Mobile — Gratuit (Clash Royale 1v1 / 2v2, Brawl Stars tous modes)" },
-    { "id": "arc_raiders", "name": "ARC Raiders", "short_name": "ARC Raiders", "emoji": "🤖", "platforms": "PC / PS5 / Xbox (Extraction PvPvE solo, duo ou trio)" },
-    { "id": "peak", "name": "PEAK", "short_name": "PEAK", "emoji": "🏔️", "platforms": "PC Steam (Escalade coop 1 à 4 joueurs)" },
-    { "id": "counter_strike", "name": "Counter-Strike 2", "short_name": "CS2", "emoji": "💣", "platforms": "PC — Gratuit (Deathmatch, Casual, Wingman, Compétitif, Premier)" },
-    { "id": "gta6", "name": "Grand Theft Auto VI", "short_name": "GTA VI", "emoji": "🌴", "platforms": "PS5 / Xbox Series (Histoire solo à Leonida — sorti le 19/11/2026)" }
+    {
+      "id": "splatoon",
+      "name": "Splatoon 3 / Splatoon 2 / Splatoon Raiders",
+      "short_name": "Splatoon",
+      "emoji": "🦑",
+      "platforms": "Switch / Switch 2 (Territoire, Anarchie, Salmon Run, Octo Expansion, Tour de l'Ordre, Raiders)"
+    },
+    {
+      "id": "pokemon",
+      "name": "Pokémon (Champions / Showdown / PokéRogue / Légendes Z-A)",
+      "short_name": "Pokémon",
+      "emoji": "⚡",
+      "platforms": "Switch / Switch 2 / Mobile (Pokémon Champions gratuit) ou Navigateur (Showdown, PokéRogue)"
+    },
+    {
+      "id": "cod",
+      "name": "Call of Duty (Modern Warfare 4 / Black Ops 7 / Warzone / DMZ)",
+      "short_name": "Call of Duty",
+      "emoji": "🔫",
+      "platforms": "PC / PS5 / Xbox (Multijoueur, Warzone gratuit, DMZ, Zombies)"
+    },
+    {
+      "id": "universal",
+      "name": "Fil Rouge / Jeux Web Gratuits",
+      "short_name": "Web Gratuit",
+      "emoji": "🌐",
+      "platforms": "Navigateur (Tusmo, Cémantix, Worldle, Lichess, TETR.IO, Monkeytype, Human Benchmark, Gartic Phone)"
+    },
+    {
+      "id": "mario_kart_world",
+      "name": "Mario Kart (World / 8 Deluxe)",
+      "short_name": "Mario Kart",
+      "emoji": "🏁",
+      "platforms": "Switch 2 (Mario Kart World) / Switch (Mario Kart 8 Deluxe) — Grand Prix, en ligne, Bataille"
+    },
+    {
+      "id": "fortnite",
+      "name": "Fortnite",
+      "short_name": "Fortnite",
+      "emoji": "🪂",
+      "platforms": "PC / Console / Mobile — Gratuit (Battle Royale, Zéro Construction, Reload, LEGO, Festival)"
+    },
+    {
+      "id": "minecraft",
+      "name": "Minecraft",
+      "short_name": "Minecraft",
+      "emoji": "🧱",
+      "platforms": "PC / Console / Mobile (Survie solo ou serveur entre potes, Java ou Bedrock)"
+    },
+    {
+      "id": "marvel_rivals",
+      "name": "Marvel Rivals",
+      "short_name": "Marvel Rivals",
+      "emoji": "🦸",
+      "platforms": "PC / PS5 / Xbox — Gratuit (Partie rapide, Compétitif, Arcade)"
+    },
+    {
+      "id": "rematch",
+      "name": "Rematch",
+      "short_name": "Rematch",
+      "emoji": "⚽",
+      "platforms": "PC / PS5 / Xbox (Football 3v3 / 4v4 / 5v5 en ligne)"
+    },
+    {
+      "id": "battlefield",
+      "name": "Battlefield 6 / REDSEC",
+      "short_name": "Battlefield",
+      "emoji": "🪖",
+      "platforms": "PC / PS5 / Xbox (Conquête, Percée, Ruée, REDSEC Battle Royale gratuit)"
+    },
+    {
+      "id": "league_of_legends",
+      "name": "League of Legends / TFT",
+      "short_name": "LoL",
+      "emoji": "🧙",
+      "platforms": "PC — Gratuit (ARAM, Arena, Swiftplay, Normal, Teamfight Tactics)"
+    },
+    {
+      "id": "supercell",
+      "name": "Clash Royale / Brawl Stars",
+      "short_name": "Supercell",
+      "emoji": "👑",
+      "platforms": "Mobile — Gratuit (Clash Royale 1v1 / 2v2, Brawl Stars tous modes)"
+    },
+    {
+      "id": "arc_raiders",
+      "name": "ARC Raiders",
+      "short_name": "ARC Raiders",
+      "emoji": "🤖",
+      "platforms": "PC / PS5 / Xbox (Extraction PvPvE solo, duo ou trio)"
+    },
+    {
+      "id": "peak",
+      "name": "PEAK",
+      "short_name": "PEAK",
+      "emoji": "🏔️",
+      "platforms": "PC Steam (Escalade coop 1 à 4 joueurs)"
+    },
+    {
+      "id": "counter_strike",
+      "name": "Counter-Strike 2",
+      "short_name": "CS2",
+      "emoji": "💣",
+      "platforms": "PC — Gratuit (Deathmatch, Casual, Wingman, Compétitif, Premier)"
+    },
+    {
+      "id": "gta6",
+      "name": "Grand Theft Auto VI",
+      "short_name": "GTA VI",
+      "emoji": "🌴",
+      "platforms": "PS5 / Xbox Series (Histoire solo à Leonida — sorti le 19/11/2026)"
+    },
+    {
+      "id": "overwatch",
+      "name": "Overwatch",
+      "short_name": "Overwatch",
+      "emoji": "🛡️",
+      "platforms": "PC / Console / Switch 2 — Gratuit (Partie rapide, Compétitif, Stadium, Arcade)"
+    },
+    {
+      "id": "monster_hunter",
+      "name": "Monster Hunter Wilds",
+      "short_name": "MH Wilds",
+      "emoji": "🐉",
+      "platforms": "PC / PS5 / Xbox (Solo ou coop jusqu'à 4)"
+    },
+    {
+      "id": "bomb_rush",
+      "name": "Bomb Rush Cyberfunk",
+      "short_name": "Bomb Rush",
+      "emoji": "🛹",
+      "platforms": "PC / PS5 / Xbox / Switch"
+    },
+    {
+      "id": "golf_friends",
+      "name": "Golf With Your Friends",
+      "short_name": "Golf Friends",
+      "emoji": "⛳",
+      "platforms": "PC / Console / Switch (en ligne ou local)"
+    },
+    {
+      "id": "soulslike",
+      "name": "Soulslike (Sekiro / Elden Ring / Nightreign)",
+      "short_name": "Soulslike",
+      "emoji": "🗡️",
+      "platforms": "PC / PS5 / Xbox / Switch 2 (Elden Ring Tarnished Edition)"
+    },
+    {
+      "id": "zelda",
+      "name": "Zelda (Ocarina of Time Remake / Breath of the Wild / Tears of the Kingdom)",
+      "short_name": "Zelda",
+      "emoji": "🧝",
+      "platforms": "Switch 2 (OoT Remake, sorti le 5/11/2026) / Switch (BotW, TotK, Echoes of Wisdom)"
+    },
+    {
+      "id": "apex",
+      "name": "Apex Legends",
+      "short_name": "Apex",
+      "emoji": "🔺",
+      "platforms": "PC / Console — Gratuit (Battle Royale, Mixtape, Ranked)"
+    },
+    {
+      "id": "tomodachi",
+      "name": "Tomodachi Life : Living the Dream",
+      "short_name": "Tomodachi Life",
+      "emoji": "🏝️",
+      "platforms": "Switch / Switch 2"
+    },
+    {
+      "id": "fighting",
+      "name": "Jeux de combat (Street Fighter 6 / Tekken 8 / Guilty Gear Strive)",
+      "short_name": "Combat",
+      "emoji": "🥋",
+      "platforms": "PC / PS5 / Xbox / Switch 2"
+    },
+    {
+      "id": "genshin",
+      "name": "Genshin Impact",
+      "short_name": "Genshin",
+      "emoji": "✨",
+      "platforms": "PC / PS5 / Mobile — Gratuit"
+    },
+    {
+      "id": "hsr",
+      "name": "Honkai: Star Rail",
+      "short_name": "Star Rail",
+      "emoji": "🚂",
+      "platforms": "PC / PS5 / Mobile — Gratuit"
+    },
+    {
+      "id": "wuwa",
+      "name": "Wuthering Waves",
+      "short_name": "WuWa",
+      "emoji": "🌊",
+      "platforms": "PC / PS5 / Mobile — Gratuit"
+    },
+    {
+      "id": "mario_rabbids",
+      "name": "Mario + The Lapins Crétins (Kingdom Battle / Sparks of Hope)",
+      "short_name": "Mario + Lapins",
+      "emoji": "🐰",
+      "platforms": "Switch"
+    },
+    {
+      "id": "ring_fit",
+      "name": "Ring Fit Adventure",
+      "short_name": "Ring Fit",
+      "emoji": "💪",
+      "platforms": "Switch"
+    },
+    {
+      "id": "final_fantasy",
+      "name": "Final Fantasy (toute la saga : XIV, VII Remake/Rebirth, XVI, classiques…)",
+      "short_name": "Final Fantasy",
+      "emoji": "💎",
+      "platforms": "PC / Console / Switch (n'importe quel FF)"
+    },
+    {
+      "id": "smash",
+      "name": "Super Smash Bros. Ultimate",
+      "short_name": "Smash",
+      "emoji": "💥",
+      "platforms": "Switch"
+    },
+    {
+      "id": "rayman",
+      "name": "Rayman Legends Retold / Origins",
+      "short_name": "Rayman",
+      "emoji": "🧚",
+      "platforms": "PC / PS5 / Xbox / Switch 2 (Retold sorti en 2026) ou Rayman Legends"
+    },
+    {
+      "id": "pico_park",
+      "name": "PICO PARK (1 / 2 / Classic)",
+      "short_name": "PICO PARK",
+      "emoji": "🔑",
+      "platforms": "PC / Switch / Console (coop 2 à 8 joueurs)"
+    },
+    {
+      "id": "slime_rancher",
+      "name": "Slime Rancher (1 / 2)",
+      "short_name": "Slime Rancher",
+      "emoji": "🟢",
+      "platforms": "PC / Console"
+    },
+    {
+      "id": "subnautica",
+      "name": "Subnautica (1 / Below Zero / 2)",
+      "short_name": "Subnautica",
+      "emoji": "🐠",
+      "platforms": "PC / Console (Subnautica 2 en accès anticipé depuis mai 2026)"
+    },
+    {
+      "id": "ea_fc",
+      "name": "EA Sports FC 27 (ex-FIFA)",
+      "short_name": "EA FC",
+      "emoji": "🏟️",
+      "platforms": "PC / Console / Switch 2 (FC 27 Lite gratuit)"
+    },
+    {
+      "id": "super_mario",
+      "name": "Super Mario (64 / Odyssey / Wonder / 3D World)",
+      "short_name": "Super Mario",
+      "emoji": "⭐",
+      "platforms": "Switch / Switch 2 / N64 (Switch Online)"
+    },
+    {
+      "id": "clair_obscur",
+      "name": "Clair Obscur : Expedition 33",
+      "short_name": "Clair Obscur",
+      "emoji": "🎨",
+      "platforms": "PC / PS5 / Xbox"
+    },
+    {
+      "id": "undertale",
+      "name": "Undertale / Deltarune",
+      "short_name": "Undertale",
+      "emoji": "❤️",
+      "platforms": "PC / Console / Switch"
+    },
+    {
+      "id": "cult_lamb",
+      "name": "Cult of the Lamb",
+      "short_name": "Cult of the Lamb",
+      "emoji": "🐑",
+      "platforms": "PC / Console / Switch"
+    },
+    {
+      "id": "among_us",
+      "name": "Among Us",
+      "short_name": "Among Us",
+      "emoji": "🔪",
+      "platforms": "PC / Console / Mobile"
+    },
+    {
+      "id": "nintendo_land",
+      "name": "Nintendo Land",
+      "short_name": "Nintendo Land",
+      "emoji": "🎡",
+      "platforms": "Wii U / Cemu"
+    },
+    {
+      "id": "sims",
+      "name": "Les Sims 4",
+      "short_name": "Sims 4",
+      "emoji": "🏠",
+      "platforms": "PC / Console (base gratuite)"
+    },
+    {
+      "id": "stardew",
+      "name": "Stardew Valley",
+      "short_name": "Stardew",
+      "emoji": "🌾",
+      "platforms": "PC / Console / Mobile (solo ou coop)"
+    },
+    {
+      "id": "hollow_knight",
+      "name": "Hollow Knight / Silksong",
+      "short_name": "Hollow Knight",
+      "emoji": "🪡",
+      "platforms": "PC / Console / Switch"
+    },
+    {
+      "id": "balatro",
+      "name": "Balatro",
+      "short_name": "Balatro",
+      "emoji": "🃏",
+      "platforms": "PC / Console / Mobile"
+    },
+    {
+      "id": "hades",
+      "name": "Hades / Hades II",
+      "short_name": "Hades",
+      "emoji": "🔥",
+      "platforms": "PC / Console / Switch / Switch 2"
+    },
+    {
+      "id": "mario_party",
+      "name": "Mario Party (Jamboree / Superstars)",
+      "short_name": "Mario Party",
+      "emoji": "🎲",
+      "platforms": "Switch / Switch 2 (Jamboree TV)"
+    },
+    {
+      "id": "couch_coop",
+      "name": "Coop canapé (Overcooked 2 / Split Fiction / It Takes Two)",
+      "short_name": "Coop canapé",
+      "emoji": "🍳",
+      "platforms": "PC / Console / Switch (coop locale ou en ligne)"
+    },
+    {
+      "id": "coop_horror",
+      "name": "Horreur coop (R.E.P.O. / Lethal Company / Phasmophobia)",
+      "short_name": "Horreur coop",
+      "emoji": "👻",
+      "platforms": "PC (Steam)"
+    },
+    {
+      "id": "helldivers",
+      "name": "Helldivers 2",
+      "short_name": "Helldivers",
+      "emoji": "🪐",
+      "platforms": "PC / PS5 / Xbox"
+    },
+    {
+      "id": "terraria",
+      "name": "Terraria",
+      "short_name": "Terraria",
+      "emoji": "🌳",
+      "platforms": "PC / Console / Mobile"
+    },
+    {
+      "id": "animal_crossing",
+      "name": "Animal Crossing : New Horizons",
+      "short_name": "Animal Crossing",
+      "emoji": "🍃",
+      "platforms": "Switch / Switch 2"
+    },
+    {
+      "id": "rhythm",
+      "name": "Rythme (Just Dance / osu! / Beat Saber)",
+      "short_name": "Rythme",
+      "emoji": "💃",
+      "platforms": "PC / Console / Switch / VR"
+    },
+    {
+      "id": "celeste",
+      "name": "Celeste",
+      "short_name": "Celeste",
+      "emoji": "🍓",
+      "platforms": "PC / Console / Switch"
+    },
+    {
+      "id": "sea_of_thieves",
+      "name": "Sea of Thieves",
+      "short_name": "Sea of Thieves",
+      "emoji": "🏴‍☠️",
+      "platforms": "PC / Xbox / PS5"
+    },
+    {
+      "id": "dk_bananza",
+      "name": "Donkey Kong Bananza",
+      "short_name": "DK Bananza",
+      "emoji": "🍌",
+      "platforms": "Switch 2"
+    },
+    {
+      "id": "kirby",
+      "name": "Kirby (Air Riders / Forgotten Land / Return to Dream Land)",
+      "short_name": "Kirby",
+      "emoji": "🌟",
+      "platforms": "Switch / Switch 2"
+    }
   ],
   "quests": [
-    { "id": "splatoon_med_1", "game_id": "splatoon", "difficulty": "medium", "title": "Plus de kills que de morts", "description": "Gagner une Guerre de Territoire ou un match Anarchie en ayant plus d'éliminations que de morts au compteur final.", "proof_hint": "Screenshot de fin de match avec la victoire et votre ligne kills / morts." },
-    { "id": "splatoon_med_2", "game_id": "splatoon", "difficulty": "medium", "title": "Double médaille d'or", "description": "Terminer une partie (Territoire ou Anarchie) avec au moins 2 médailles d'or sur l'écran de résultats.", "proof_hint": "Screenshot de l'écran des médailles avec au moins 2 médailles dorées." },
-    { "id": "splatoon_med_3", "game_id": "splatoon", "difficulty": "medium", "title": "Shift réussi", "description": "Réussir les 3 vagues d'un shift de Salmon Run (n'importe quelle difficulté) OU terminer une mission de Splatoon Raiders en coop.", "proof_hint": "Screenshot de l'écran de fin de shift ou de mission réussie." },
-    { "id": "splatoon_hard_1", "game_id": "splatoon", "difficulty": "hard", "title": "Carnage d'encre", "description": "Réaliser 10 éliminations ou plus (kills + assists affichés) dans un seul match Anarchie ou Guerre de Territoire.", "proof_hint": "Screenshot du tableau de fin de partie affichant ≥ 10 éliminations." },
-    { "id": "splatoon_s2_hard", "game_id": "splatoon", "difficulty": "hard", "unlock_week": 2, "title": "[Acte II] Série Anarchie", "description": "Gagner 2 matchs Anarchie (Série ou Ouvert) dans la même session de jeu.", "proof_hint": "2 screenshots de victoire Anarchie pris le même jour (heure visible ou capture Switch)." },
-
-    { "id": "wii_easy_1", "game_id": "wii_sports", "difficulty": "easy", "title": "Strike & Spare", "description": "Réaliser au moins 1 strike ET 1 spare dans la même partie de Bowling (10 quilles).", "proof_hint": "Screenshot de la feuille de score de fin de partie." },
-    { "id": "wii_easy_2", "game_id": "wii_sports", "difficulty": "easy", "title": "Jeu, Set et Match", "description": "Gagner un match de Tennis ou de Ping-Pong contre l'IA (score libre).", "proof_hint": "Screenshot de l'écran de victoire." },
-    { "id": "wii_med_1", "game_id": "wii_sports", "difficulty": "medium", "title": "Bowling solide", "description": "Terminer une partie complète de Bowling (10 quilles) avec un score final ≥ 150 points.", "proof_hint": "Screenshot de la feuille de score finale (≥ 150)." },
-    { "id": "wii_med_3", "game_id": "wii_sports", "difficulty": "medium", "title": "Dans le Par", "description": "Terminer un parcours de 3 trous au Golf avec un score total au par ou mieux (0 ou moins).", "proof_hint": "Screenshot du tableau de score du parcours." },
-    { "id": "wii_hard_1", "game_id": "wii_sports", "difficulty": "hard", "title": "Turkey !", "description": "Réaliser 3 strikes consécutifs au Bowling OU marquer ≥ 15 points au concours à 3 points de Basket (Resort).", "proof_hint": "Screenshot de la feuille de score avec les 3 X consécutifs ou du score de Basket." },
-    { "id": "wii_s2_med", "game_id": "wii_sports", "difficulty": "medium", "unlock_week": 2, "title": "[Acte II] Trois à la suite", "description": "Gagner 3 matchs d'affilée dans la même discipline (Tennis, Boxe, Ping-Pong, Sabre ou Basket) contre l'IA ou un pote.", "proof_hint": "Clip court ou 3 screenshots successifs des écrans de victoire." },
-
-    { "id": "pokemon_easy_1", "game_id": "pokemon", "difficulty": "easy", "title": "Victoire Express", "description": "Gagner un combat en ligne : Random Battle sur Showdown OU combat classé / libre sur Pokémon Champions.", "proof_hint": "Screenshot de l'écran de victoire (Showdown ou Champions)." },
-    { "id": "pokemon_easy_2", "game_id": "pokemon", "difficulty": "easy", "title": "Dompteur de Boss", "description": "Battre un Raid / boss sur Switch (Légendes Z-A, Écarlate-Violet…) OU atteindre la vague 20 sur PokéRogue.", "proof_hint": "Screenshot de la victoire ou du compteur de vague." },
-    { "id": "pokemon_med_1", "game_id": "pokemon", "difficulty": "medium", "title": "Domination", "description": "Gagner un combat en ligne (Showdown ou Champions) en gardant au moins 3 de ses Pokémon en vie (hors forfait adverse avant le tour 5).", "proof_hint": "Screenshot de fin de combat montrant vos Pokémon restants." },
-    { "id": "pokemon_med_2", "game_id": "pokemon", "difficulty": "medium", "title": "Puissance Méga / Téra", "description": "Gagner un combat en ligne en ayant utilisé la mécanique spéciale du format (Méga-Évolution, Téracristal ou Dynamax) au moins une fois.", "proof_hint": "Screenshot (ou replay Showdown) montrant la mécanique utilisée et la victoire." },
-    { "id": "pokemon_hard_1", "game_id": "pokemon", "difficulty": "hard", "title": "Le Sweeper", "description": "Gagner un combat en ligne en mettant K.-O. au moins 3 Pokémon adverses avec le MÊME Pokémon OU atteindre la vague 35 sur PokéRogue.", "proof_hint": "Lien de replay Showdown, clip, ou screenshot de la vague PokéRogue." },
-    { "id": "pokemon_hard_2", "game_id": "pokemon", "difficulty": "hard", "title": "Triplé du jour", "description": "Gagner 3 combats en ligne dans la même journée (Showdown Random Battle ou Pokémon Champions, défaites autorisées entre).", "proof_hint": "Screenshot de l'historique de matchs ou des 3 écrans de victoire." },
-
-    { "id": "cod_easy_2", "game_id": "cod", "difficulty": "easy", "title": "Survivant", "description": "Atteindre la Manche 10 en Zombies OU réussir une extraction en DMZ (n'importe quel butin).", "proof_hint": "Screenshot de la manche atteinte ou de l'écran d'extraction réussie." },
-    { "id": "cod_med_1", "game_id": "cod", "difficulty": "medium", "title": "Podium du Lobby", "description": "Terminer dans le Top 3 du tableau des scores d'un match Multijoueur (6v6 ou Mêlée générale).", "proof_hint": "Screenshot du tableau des scores de fin de partie." },
-    { "id": "cod_med_2", "game_id": "cod", "difficulty": "medium", "title": "Top 10 Warzone", "description": "Terminer dans le Top 10 en Warzone (Battle Royale ou Résurgence) avec au moins 2 éliminations personnelles.", "proof_hint": "Screenshot de l'écran de fin avec le classement et vos éliminations." },
-    { "id": "cod_hard_1", "game_id": "cod", "difficulty": "hard", "title": "Série de 5", "description": "Réaliser une série de 5 éliminations sans mourir en Multijoueur OU atteindre la Manche 20 en Zombies.", "proof_hint": "Clip court de la série / médaille, ou screenshot de la manche atteinte." },
-    { "id": "cod_hard_2", "game_id": "cod", "difficulty": "hard", "title": "Machine de guerre", "description": "Terminer un match Multijoueur (n'importe quel mode 6v6 ou Mêlée) avec au moins 20 éliminations.", "proof_hint": "Screenshot du tableau des scores affichant ≥ 20 éliminations." },
-    { "id": "cod_s2_hard", "game_id": "cod", "difficulty": "hard", "unlock_week": 2, "title": "[Acte II] Série Impitoyable", "description": "Débloquer un Scorestreak de 6 ou plus dans une partie Multijoueur OU terminer Top 5 en Warzone.", "proof_hint": "Clip court ou screenshot de l'activation / du classement final." },
-
-    { "id": "gd_easy_1", "game_id": "geometry_dash", "difficulty": "easy", "title": "Niveau du Jour", "description": "Atteindre 50 % ou plus sur le niveau Daily du jour OU terminer à 100 % un niveau en ligne classé Easy / Normal (2★-3★).", "proof_hint": "Screenshot du pourcentage atteint ou de l'écran de fin de niveau." },
-    { "id": "gd_easy_2", "game_id": "geometry_dash", "difficulty": "easy", "title": "Explorateur Platformer", "description": "Terminer n'importe quel niveau du mode Platformer (en ligne, toute difficulté) que vous n'aviez jamais fini.", "proof_hint": "Screenshot de l'écran de fin de niveau Platformer." },
-    { "id": "gd_med_1", "game_id": "geometry_dash", "difficulty": "medium", "title": "100 % Hard", "description": "Terminer à 100 % en mode Normal un niveau officiel ou en ligne classé Hard (4★-5★) que vous n'aviez pas encore complété.", "proof_hint": "Screenshot de l'écran de complétion avec la difficulté visible." },
-    { "id": "gd_med_2", "game_id": "geometry_dash", "difficulty": "medium", "title": "Collectionneur de Pièces", "description": "Récupérer les 3 pièces secrètes d'un niveau officiel entre Stereo Madness et Jumper (pas forcément sur le même run).", "proof_hint": "Screenshot du menu du niveau avec les 3 pièces allumées (avant / après)." },
-    { "id": "gd_hard_1", "game_id": "geometry_dash", "difficulty": "hard", "title": "Harder Time", "description": "Terminer à 100 % un niveau officiel ou en ligne classé Harder (6★-7★) que vous n'aviez jamais complété (Clubstep et ToE compris).", "proof_hint": "Screenshot de l'écran de complétion avec la difficulté visible." },
-    { "id": "gd_hard_2", "game_id": "geometry_dash", "difficulty": "hard", "title": "Réussite express", "description": "Terminer à 100 % un niveau classé Hard (4★-5★) en 15 tentatives maximum (compteur d'Attempts visible).", "proof_hint": "Screenshot de l'écran de fin avec le compteur d'Attempts ≤ 15." },
-    { "id": "gd_s2_med", "game_id": "geometry_dash", "difficulty": "medium", "unlock_week": 2, "title": "[Acte II] Gauntlet ou Daily", "description": "Terminer à 100 % le niveau Daily du jour OU un niveau de n'importe quel Gauntlet officiel.", "proof_hint": "Screenshot de l'écran de complétion." },
-
-    { "id": "val_easy_2", "game_id": "valorant", "difficulty": "easy", "title": "Économie de balles", "description": "Faire au moins 2 kills au Sheriff ou au Marshal au cours d'un même match (Swiftplay, Spike Rush, Non classé ou Compétitif).", "proof_hint": "Screenshot du récap de match ou du tracker montrant les kills à l'arme." },
-    { "id": "val_med_1", "game_id": "valorant", "difficulty": "medium", "title": "Le Triplé", "description": "Réaliser un 3K (3 kills dans le même round) dans n'importe quel mode standard ou Swiftplay.", "proof_hint": "Clip court ou screenshot du récap du round / tracker." },
-    { "id": "val_med_2", "game_id": "valorant", "difficulty": "medium", "title": "Ratio positif", "description": "Gagner un match (Swiftplay, Non classé ou Compétitif) avec plus de kills que de morts.", "proof_hint": "Screenshot du scoreboard de fin de match." },
-    { "id": "val_hard_1", "game_id": "valorant", "difficulty": "hard", "title": "Clutch Master", "description": "Remporter un round en 1v1 ou plus en étant le dernier joueur en vie de son équipe OU réaliser un 4K.", "proof_hint": "Clip court du round ou screenshot du récap / tracker." },
-    { "id": "val_hard_2", "game_id": "valorant", "difficulty": "hard", "title": "Top Frag", "description": "Terminer premier du scoreboard de son équipe dans un match gagné (Swiftplay, Non classé ou Compétitif).", "proof_hint": "Screenshot du scoreboard de fin de match." },
-    { "id": "val_s2_hard", "game_id": "valorant", "difficulty": "hard", "unlock_week": 2, "title": "[Acte II] Viseur précis", "description": "Terminer un match gagné avec au moins 25 % de Headshots et 10 kills minimum (Swiftplay, Non classé ou Compétitif).", "proof_hint": "Screenshot du récap de match ou du tracker avec le % HS." },
-
-    { "id": "rl_easy_1", "game_id": "rocket_league", "difficulty": "easy", "title": "Utile partout", "description": "Marquer au moins 1 but ET faire au moins 1 arrêt dans le même match en ligne.", "proof_hint": "Screenshot du tableau de fin de match." },
-    { "id": "rl_easy_2", "game_id": "rocket_league", "difficulty": "easy", "title": "Doublé", "description": "Marquer au moins 2 buts dans un même match en ligne (2v2, 3v3 ou Modes Extra).", "proof_hint": "Screenshot du tableau de fin de match." },
-    { "id": "rl_med_1", "game_id": "rocket_league", "difficulty": "medium", "title": "Défense de fer", "description": "Gagner un match en ligne complet en encaissant au maximum 1 but.", "proof_hint": "Screenshot du score final." },
-    { "id": "rl_med_2", "game_id": "rocket_league", "difficulty": "medium", "title": "Coup du Chapeau", "description": "Marquer un Hat-Trick (3 buts) dans un même match en ligne (2v2, 3v3 ou Modes Extra).", "proof_hint": "Screenshot du tableau de fin de match ou de la mention Hat-Trick." },
-    { "id": "rl_hard_1", "game_id": "rocket_league", "difficulty": "hard", "title": "MVP", "description": "Décrocher la mention MVP dans un match en ligne 2v2 ou 3v3 gagné.", "proof_hint": "Screenshot du tableau de fin de match avec l'étoile MVP." },
-    { "id": "rl_hard_2", "game_id": "rocket_league", "difficulty": "hard", "title": "Playmaker", "description": "Cumuler au moins 2 buts ET 1 passe décisive dans le même match 2v2 ou 3v3 gagné.", "proof_hint": "Screenshot du tableau de fin de match." },
-    { "id": "rl_s2_med", "game_id": "rocket_league", "difficulty": "medium", "unlock_week": 2, "title": "[Acte II] Passeur & Muraille", "description": "Cumuler au moins 1 passe décisive ET 2 arrêts dans la même partie en ligne gagnée.", "proof_hint": "Screenshot du tableau de fin de match." },
-
-    { "id": "tmnf_easy_1", "game_id": "tmnf", "difficulty": "easy", "title": "Or au départ", "description": "Décrocher la médaille d'Or sur n'importe quelle map officielle de la série A (Blanche).", "proof_hint": "Screenshot de l'écran de fin avec la médaille d'Or ou replay .Gbx." },
-    { "id": "tmnf_easy_2", "game_id": "tmnf", "difficulty": "easy", "title": "Acrobate du Stadium", "description": "Décrocher au moins la médaille d'Argent sur A08-Endurance ou B04-Acrobatic.", "proof_hint": "Screenshot de l'écran de fin avec la médaille ou replay .Gbx." },
-    { "id": "tmnf_med_1", "game_id": "tmnf", "difficulty": "medium", "title": "Marche Arrière", "description": "Terminer la piste A01-Race intégralement en marche arrière (sans limite de temps, fun garanti).", "proof_hint": "Clip court ou replay .Gbx de la course complète." },
-    { "id": "tmnf_med_2", "game_id": "tmnf", "difficulty": "medium", "title": "Or sur la Bleue", "description": "Décrocher la médaille d'Or sur n'importe quelle map officielle de la série B (Verte).", "proof_hint": "Screenshot de l'écran de fin avec la médaille d'Or ou replay .Gbx." },
-    { "id": "tmnf_hard_1", "game_id": "tmnf", "difficulty": "hard", "title": "Dompteur de Piste Rouge", "description": "Décrocher la médaille d'Or sur une map officielle de la série C (Bleue) OU l'Argent sur une map de la série D (Rouge).", "proof_hint": "Screenshot de l'écran de fin avec la médaille ou replay .Gbx." },
-    { "id": "tmnf_hard_2", "game_id": "tmnf", "difficulty": "hard", "title": "Chasseur d'Auteur", "description": "Décrocher la médaille Auteur sur n'importe quelle map officielle de la série A, hors pool des maps fil rouge.", "proof_hint": "Screenshot de l'écran de fin avec la médaille Auteur ou replay .Gbx." },
-
-    { "id": "fg_easy_2", "game_id": "fall_guys", "difficulty": "easy", "title": "Qualifié !", "description": "Se qualifier sur 2 manches d'affilée dans une même émission publique (tous modes).", "proof_hint": "Screenshot ou clip montrant la 2e qualification." },
-    { "id": "fg_med_1", "game_id": "fall_guys", "difficulty": "medium", "title": "Rendez-vous en Finale", "description": "Atteindre la manche Finale d'une émission publique (Solo, Knockout, Duo ou Escouade).", "proof_hint": "Screenshot de l'écran d'introduction de la Finale." },
-    { "id": "fg_med_2", "game_id": "fall_guys", "difficulty": "medium", "title": "Médaille d'Or", "description": "Obtenir au moins 1 médaille d'Or (1re place en course ou survie) au cours d'une émission.", "proof_hint": "Screenshot de l'écran de résultats de l'émission." },
-    { "id": "fg_hard_1", "game_id": "fall_guys", "difficulty": "hard", "title": "La Couronne (ou presque)", "description": "Remporter une Couronne OU atteindre la Finale dans 2 émissions différentes au cours de la même journée.", "proof_hint": "Screenshot de la Couronne ou des 2 écrans de Finale." },
-    { "id": "fg_hard_2", "game_id": "fall_guys", "difficulty": "hard", "title": "Podium de Course", "description": "Terminer dans le Top 5 d'une manche de course en matchmaking public.", "proof_hint": "Screenshot du classement de fin de manche." },
-
-    { "id": "brawl_med_2", "game_id": "brawlhalla", "difficulty": "medium", "title": "Victoire nette", "description": "Gagner un match 1v1 en ligne avec au moins 1 vie (stock) restante ET l'adversaire n'ayant jamais mené au score.", "proof_hint": "Screenshot de l'écran de fin du combat." },
-    { "id": "brawl_hard_1", "game_id": "brawlhalla", "difficulty": "hard", "title": "Intouchable (2-Stock)", "description": "Gagner un match 1v1 en ligne avec au moins 2 vies (stocks) restantes à la fin du combat.", "proof_hint": "Screenshot de l'écran de fin montrant vos stocks restants." },
-    { "id": "brawl_hard_2", "game_id": "brawlhalla", "difficulty": "hard", "title": "Maître du Spike", "description": "Gagner un match 1v1 en ligne en mettant au moins 1 KO hors-stage vers le bas (spike / Groundpound).", "proof_hint": "Clip court du KO et de l'écran de victoire." },
-    { "id": "brawl_s2_med", "game_id": "brawlhalla", "difficulty": "medium", "unlock_week": 2, "title": "[Acte II] Dégâts Colossaux", "description": "Infliger plus de 400 points de dégâts dans un seul match 1v1 ou 2v2 en ligne et remporter la victoire.", "proof_hint": "Screenshot de l'écran de stats de fin de match." },
-
-    { "id": "web_easy_1", "game_id": "universal", "difficulty": "easy", "title": "Linguiste (Tusmo / Sutom)", "description": "Trouver le mot du jour sur Tusmo ou Sutom en 5 essais maximum.", "proof_hint": "Screenshot de la grille finale du jour." },
-    { "id": "web_easy_2", "game_id": "universal", "difficulty": "easy", "title": "Explorateur (Worldle)", "description": "Trouver le pays du jour sur Worldle en 3 essais maximum (ou ≥ 10 000 pts sur une partie GeoGuessr / Geotastic gratuite).", "proof_hint": "Screenshot du résultat du jour." },
-    { "id": "web_med_1", "game_id": "universal", "difficulty": "medium", "title": "Réflexes (Human Benchmark)", "description": "Obtenir un temps de réaction moyen ≤ 250 ms sur HumanBenchmark Reaction Time OU niveau ≥ 9 au Sequence Memory.", "proof_hint": "Screenshot du résultat final HumanBenchmark." },
-    { "id": "web_med_2", "game_id": "universal", "difficulty": "medium", "title": "Architecte TETR.IO", "description": "Marquer plus de 50 000 points en Blitz OU terminer 40 Lignes en moins de 2 min 30 sur TETR.IO.", "proof_hint": "Screenshot de l'écran de résultat TETR.IO." },
-    { "id": "web_med_3", "game_id": "universal", "difficulty": "medium", "title": "Dactylo (Monkeytype)", "description": "Atteindre ≥ 60 mots par minute avec ≥ 95 % de précision sur un test Monkeytype de 30 secondes (français ou anglais).", "proof_hint": "Screenshot complet du résultat Monkeytype." },
-    { "id": "web_hard_1", "game_id": "universal", "difficulty": "hard", "title": "Maître du Clavier & Tetris", "description": "Atteindre ≥ 80 WPM (≥ 96 % précision, 30 s) sur Monkeytype OU terminer 40 Lignes en moins de 1 min 45 sur TETR.IO.", "proof_hint": "Screenshot complet du résultat Monkeytype ou TETR.IO." },
-    { "id": "web_s2_easy", "game_id": "universal", "difficulty": "easy", "unlock_week": 2, "title": "[Acte II] Défi Flash", "description": "Atteindre ≥ 7 au Chimp Test OU une moyenne < 550 ms à l'Aim Trainer sur HumanBenchmark OU résoudre le Tusmo du jour.", "proof_hint": "Screenshot du résultat final." },
-    { "id": "web_cemantix", "game_id": "universal", "difficulty": "easy", "title": "Sémanticien (Cémantix)", "description": "Trouver le mot du jour sur Cémantix (nombre d'essais libre, indices interdits).", "proof_hint": "Screenshot de l'écran de victoire Cémantix du jour." },
-    { "id": "web_pedantix", "game_id": "universal", "difficulty": "medium", "title": "Encyclopédiste (Pédantix)", "description": "Trouver la page Wikipédia du jour sur Pédantix en moins de 100 essais.", "proof_hint": "Screenshot de l'écran de victoire avec le nombre d'essais." },
-    { "id": "web_lichess", "game_id": "universal", "difficulty": "easy", "title": "Échec et mat (Lichess)", "description": "Résoudre le puzzle du jour sur Lichess ou Chess.com du premier coup.", "proof_hint": "Screenshot du puzzle résolu (date visible)." },
-    { "id": "web_lichess_win", "game_id": "universal", "difficulty": "medium", "title": "Partie gagnée", "description": "Gagner une partie d'échecs en ligne (Blitz 3+2 ou Rapide 10+0) sur Lichess ou Chess.com.", "proof_hint": "Lien de la partie ou screenshot de fin avec le résultat." },
-
-    { "id": "mkw_easy_1", "game_id": "mario_kart_world", "difficulty": "easy", "title": "Coupe du dimanche", "description": "Terminer une coupe complète du Grand Prix en 100cc ou plus en finissant sur le podium final.", "proof_hint": "Screenshot du podium de fin de coupe." },
-    { "id": "mkw_easy_2", "game_id": "mario_kart_world", "difficulty": "easy", "title": "Top 12 en ligne", "description": "Terminer dans la première moitié (Top 12) d'une course en ligne à 24 joueurs.", "proof_hint": "Screenshot du classement de fin de course." },
-    { "id": "mkw_med_1", "game_id": "mario_kart_world", "difficulty": "medium", "title": "Podium en ligne", "description": "Terminer dans le Top 3 d'une course en ligne (Courses VS).", "proof_hint": "Screenshot du classement de fin de course." },
-    { "id": "mkw_med_2", "game_id": "mario_kart_world", "difficulty": "medium", "title": "Survivant du Knockout", "description": "Atteindre la dernière manche d'une Survie (Knockout Tour) en ligne ou contre l'IA en 150cc.", "proof_hint": "Screenshot ou clip montrant l'accès à la dernière manche." },
-    { "id": "mkw_med_3", "game_id": "mario_kart_world", "difficulty": "medium", "title": "Chasseur d'interrupteurs", "description": "Réussir 3 défis d'interrupteurs P (missions bleues) en Balade libre.", "proof_hint": "Screenshots des 3 défis réussis (ou de la carte avant / après)." },
-    { "id": "mkw_hard_1", "game_id": "mario_kart_world", "difficulty": "hard", "title": "Victoire en ligne", "description": "Gagner une course en ligne OU remporter une Survie (Knockout Tour) en 150cc.", "proof_hint": "Screenshot de l'écran de victoire." },
-    { "id": "mkw_s2_med", "game_id": "mario_kart_world", "difficulty": "medium", "unlock_week": 2, "title": "[Acte II] Coupe 150cc", "description": "Terminer une coupe du Grand Prix en 150cc avec au moins 1 étoile au classement final.", "proof_hint": "Screenshot du podium / classement final de la coupe." },
-
-    { "id": "fn_easy_1", "game_id": "fortnite", "difficulty": "easy", "title": "Top 25", "description": "Terminer dans le Top 25 d'une partie Battle Royale ou Zéro Construction (Solo, Duo, Trio ou Section).", "proof_hint": "Screenshot de l'écran de fin avec votre classement." },
-    { "id": "fn_easy_2", "game_id": "fortnite", "difficulty": "easy", "title": "Première élimination", "description": "Réaliser au moins 2 éliminations dans une même partie (Battle Royale, Zéro Construction ou Reload).", "proof_hint": "Screenshot de l'écran de fin avec le nombre d'éliminations." },
-    { "id": "fn_med_1", "game_id": "fortnite", "difficulty": "medium", "title": "Top 10", "description": "Terminer dans le Top 10 d'une partie Battle Royale, Zéro Construction ou Reload.", "proof_hint": "Screenshot de l'écran de fin avec votre classement." },
-    { "id": "fn_med_2", "game_id": "fortnite", "difficulty": "medium", "title": "Ange gardien", "description": "Réanimer ou ramener (carte de réapparition) au moins 2 coéquipiers dans une même partie en équipe.", "proof_hint": "Clip court ou screenshot du récap de partie." },
-    { "id": "fn_med_3", "game_id": "fortnite", "difficulty": "medium", "title": "Rock star", "description": "Obtenir au moins 4 étoiles sur un morceau en difficulté Moyen ou plus dans Fortnite Festival.", "proof_hint": "Screenshot de l'écran de score du morceau." },
-    { "id": "fn_hard_1", "game_id": "fortnite", "difficulty": "hard", "title": "Victoire Royale", "description": "Remporter une Victoire Royale OU faire Top 3 avec au moins 5 éliminations (tous modes BR / Reload).", "proof_hint": "Screenshot de l'écran Victoire Royale ou de fin de partie." },
-    { "id": "fn_s2_hard", "game_id": "fortnite", "difficulty": "hard", "unlock_week": 2, "title": "[Acte II] Carnage", "description": "Réaliser au moins 7 éliminations dans une même partie Battle Royale, Zéro Construction ou Reload.", "proof_hint": "Screenshot de l'écran de fin avec le nombre d'éliminations." },
-
-    { "id": "mc_easy_1", "game_id": "minecraft", "difficulty": "easy", "title": "Premier diamant", "description": "Miner au moins 1 diamant dans un monde Survie (nouveau ou existant).", "proof_hint": "Screenshot de l'inventaire avec le diamant (F3 ou coordonnées visibles bienvenues)." },
-    { "id": "mc_easy_2", "game_id": "minecraft", "difficulty": "easy", "title": "Petit déj", "description": "Cuisiner et manger un gâteau OU une tarte à la citrouille en mode Survie.", "proof_hint": "Screenshot du gâteau posé ou de la tarte dans la barre." },
-    { "id": "mc_med_1", "game_id": "minecraft", "difficulty": "medium", "title": "Vers le Nether", "description": "Construire un portail du Nether et le traverser en mode Survie.", "proof_hint": "Screenshot devant le portail allumé côté Nether." },
-    { "id": "mc_med_2", "game_id": "minecraft", "difficulty": "medium", "title": "Dompteur", "description": "Apprivoiser un loup, un chat ou un cheval en mode Survie.", "proof_hint": "Screenshot de l'animal apprivoisé (collier / selle visible)." },
-    { "id": "mc_med_3", "game_id": "minecraft", "difficulty": "medium", "title": "Pilleur de coffres", "description": "Trouver et ouvrir un coffre naturel (village, temple, mine abandonnée, épave…) en Survie.", "proof_hint": "Screenshot du coffre ouvert avec son contenu." },
-    { "id": "mc_hard_1", "game_id": "minecraft", "difficulty": "hard", "title": "Armure complète", "description": "Porter une armure complète en fer (ou mieux) fabriquée dans le monde Survie du jour ou existant, et tuer un Creeper avec.", "proof_hint": "Screenshot en F5 avec l'armure visible, ou de l'inventaire + clip du kill." },
-    { "id": "mc_s2_hard", "game_id": "minecraft", "difficulty": "hard", "unlock_week": 2, "title": "[Acte II] Œil de l'Ender", "description": "Fabriquer un Œil de l'Ender en Survie (poudre de Blaze + perle de l'Ender).", "proof_hint": "Screenshot de l'inventaire avec l'Œil de l'Ender." },
-
-    { "id": "mr_easy_1", "game_id": "marvel_rivals", "difficulty": "easy", "title": "Échauffement héroïque", "description": "Gagner une Partie rapide (Quick Play) avec n'importe quel héros.", "proof_hint": "Screenshot de l'écran de victoire." },
-    { "id": "mr_easy_2", "game_id": "marvel_rivals", "difficulty": "easy", "title": "Team-Up", "description": "Gagner une partie en ayant déclenché au moins une capacité de Team-Up.", "proof_hint": "Clip court ou screenshot du Team-Up actif + écran de victoire." },
-    { "id": "mr_med_1", "game_id": "marvel_rivals", "difficulty": "medium", "title": "Soutien du siècle", "description": "Soigner au moins 10 000 PV dans une seule partie en jouant un Stratège.", "proof_hint": "Screenshot du récap de fin de partie avec les soins." },
-    { "id": "mr_med_2", "game_id": "marvel_rivals", "difficulty": "medium", "title": "Ultime décisif", "description": "Réaliser au moins 2 éliminations avec une seule utilisation de votre ultime.", "proof_hint": "Clip court de l'ultime." },
-    { "id": "mr_med_3", "game_id": "marvel_rivals", "difficulty": "medium", "title": "Rempart", "description": "Bloquer ou encaisser au moins 15 000 dégâts dans une seule partie en jouant un Avant-garde.", "proof_hint": "Screenshot du récap de fin de partie." },
-    { "id": "mr_hard_1", "game_id": "marvel_rivals", "difficulty": "hard", "title": "MVP ou SVP", "description": "Obtenir le titre MVP (victoire) ou SVP (défaite) à la fin d'une partie.", "proof_hint": "Screenshot de l'écran de fin avec le titre MVP / SVP." },
-    { "id": "mr_s2_med", "game_id": "marvel_rivals", "difficulty": "medium", "unlock_week": 2, "title": "[Acte II] Polyvalent", "description": "Gagner 2 parties dans la même journée avec 2 héros de rôles différents.", "proof_hint": "2 screenshots de victoire avec les héros visibles." },
-
-    { "id": "rematch_easy_1", "game_id": "rematch", "difficulty": "easy", "title": "Premier but", "description": "Marquer au moins 1 but dans un match en ligne (tous formats).", "proof_hint": "Screenshot du tableau de fin de match." },
-    { "id": "rematch_easy_2", "game_id": "rematch", "difficulty": "easy", "title": "Passeur", "description": "Délivrer au moins 1 passe décisive dans un match en ligne.", "proof_hint": "Screenshot du tableau de fin de match." },
-    { "id": "rematch_med_1", "game_id": "rematch", "difficulty": "medium", "title": "Dernier rempart", "description": "Réaliser au moins 3 arrêts en tant que gardien dans un même match.", "proof_hint": "Screenshot des stats de fin de match." },
-    { "id": "rematch_med_2", "game_id": "rematch", "difficulty": "medium", "title": "But + passe", "description": "Cumuler au moins 1 but ET 1 passe décisive dans le même match gagné.", "proof_hint": "Screenshot du tableau de fin de match." },
-    { "id": "rematch_med_3", "game_id": "rematch", "difficulty": "medium", "title": "Clean sheet", "description": "Gagner un match en n'encaissant aucun but (hors abandon adverse).", "proof_hint": "Screenshot du score final." },
-    { "id": "rematch_hard_1", "game_id": "rematch", "difficulty": "hard", "title": "Coup du Chapeau", "description": "Marquer 3 buts dans un même match en ligne OU être élu meilleur joueur d'un match gagné.", "proof_hint": "Screenshot du tableau de fin de match." },
-
-    { "id": "bf_easy_1", "game_id": "battlefield", "difficulty": "easy", "title": "Infirmier de terrain", "description": "Réanimer au moins 3 coéquipiers dans une même partie (tous modes).", "proof_hint": "Screenshot du récap de fin de partie." },
-    { "id": "bf_easy_2", "game_id": "battlefield", "difficulty": "easy", "title": "Prise de drapeau", "description": "Participer à la capture d'au moins 3 objectifs dans une partie de Conquête ou de Percée.", "proof_hint": "Screenshot du récap de fin de partie." },
-    { "id": "bf_med_1", "game_id": "battlefield", "difficulty": "medium", "title": "Escouade d'élite", "description": "Terminer une partie avec votre escouade classée 1re de votre équipe.", "proof_hint": "Screenshot du tableau des scores de fin de partie." },
-    { "id": "bf_med_2", "game_id": "battlefield", "difficulty": "medium", "title": "Ratio positif", "description": "Terminer une partie (Conquête, Percée ou Ruée) avec plus de kills que de morts et au moins 10 kills.", "proof_hint": "Screenshot du tableau des scores." },
-    { "id": "bf_med_3", "game_id": "battlefield", "difficulty": "medium", "title": "Top 10 REDSEC", "description": "Terminer dans le Top 10 d'une partie REDSEC (Battle Royale).", "proof_hint": "Screenshot de l'écran de fin avec le classement." },
-    { "id": "bf_hard_1", "game_id": "battlefield", "difficulty": "hard", "title": "Démolisseur", "description": "Détruire au moins 1 véhicule ennemi ET terminer dans le Top 5 du tableau des scores de votre équipe.", "proof_hint": "Screenshot du récap de fin de partie." },
-
-    { "id": "lol_easy_1", "game_id": "league_of_legends", "difficulty": "easy", "title": "ARAM du soir", "description": "Gagner une partie d'ARAM (ou ARAM : Mayhem) avec n'importe quel champion.", "proof_hint": "Screenshot de l'écran de fin de partie." },
-    { "id": "lol_easy_2", "game_id": "league_of_legends", "difficulty": "easy", "title": "Stratège TFT", "description": "Terminer dans le Top 4 d'une partie de Teamfight Tactics (Normal, Classée ou Hyper Roll).", "proof_hint": "Screenshot de l'écran de placement final." },
-    { "id": "lol_med_1", "game_id": "league_of_legends", "difficulty": "medium", "title": "KDA propre", "description": "Gagner une partie (ARAM, Swiftplay ou Normal) avec un KDA ≥ 3.", "proof_hint": "Screenshot du tableau de fin de partie." },
-    { "id": "lol_med_2", "game_id": "league_of_legends", "difficulty": "medium", "title": "Podium Arena", "description": "Terminer dans le Top 2 d'une partie d'Arena (duo).", "proof_hint": "Screenshot de l'écran de fin d'Arena." },
-    { "id": "lol_med_3", "game_id": "league_of_legends", "difficulty": "medium", "title": "Pentakill (ou presque)", "description": "Réaliser un Triple Kill dans une partie (tous modes).", "proof_hint": "Clip court ou screenshot du récap avec le multi-kill." },
-    { "id": "lol_hard_1", "game_id": "league_of_legends", "difficulty": "hard", "title": "Victoire TFT", "description": "Terminer 1er d'une partie de Teamfight Tactics OU 1er d'une partie d'Arena.", "proof_hint": "Screenshot de l'écran de placement final." },
-
-    { "id": "sc_easy_1", "game_id": "supercell", "difficulty": "easy", "title": "Trois victoires", "description": "Gagner 3 combats dans la journée sur Clash Royale (1v1 ou 2v2) ou Brawl Stars (tous modes).", "proof_hint": "Screenshot du journal de combat avec les 3 victoires." },
-    { "id": "sc_easy_2", "game_id": "supercell", "difficulty": "easy", "title": "Duo de choc", "description": "Gagner un combat en 2v2 sur Clash Royale OU un match en équipe sur Brawl Stars avec un membre du Discord.", "proof_hint": "Screenshot de l'écran de victoire avec les deux pseudos." },
-    { "id": "sc_med_1", "game_id": "supercell", "difficulty": "medium", "title": "Trois couronnes", "description": "Gagner un combat Clash Royale par 3 couronnes OU terminer 1er d'un Survivant (Showdown) solo sur Brawl Stars.", "proof_hint": "Screenshot de l'écran de victoire." },
-    { "id": "sc_med_2", "game_id": "supercell", "difficulty": "medium", "title": "Série de 3", "description": "Enchaîner 3 victoires d'affilée (Clash Royale ou Brawl Stars).", "proof_hint": "Screenshot du journal de combat montrant les 3 victoires consécutives." },
-    { "id": "sc_med_3", "game_id": "supercell", "difficulty": "medium", "title": "Grimpeur", "description": "Gagner au moins 50 trophées dans la journée sur Clash Royale ou Brawl Stars.", "proof_hint": "Screenshots du compteur de trophées début / fin de session." },
-    { "id": "sc_hard_1", "game_id": "supercell", "difficulty": "hard", "title": "Série de 5", "description": "Enchaîner 5 victoires d'affilée (Clash Royale ou Brawl Stars).", "proof_hint": "Screenshot du journal de combat montrant les 5 victoires consécutives." },
-
-    { "id": "arc_easy_1", "game_id": "arc_raiders", "difficulty": "easy", "title": "Retour à la surface", "description": "Réussir une extraction depuis n'importe quelle carte (butin libre).", "proof_hint": "Screenshot de l'écran d'extraction réussie." },
-    { "id": "arc_easy_2", "game_id": "arc_raiders", "difficulty": "easy", "title": "Ferrailleur", "description": "Détruire au moins 3 machines ARC au cours d'une même expédition.", "proof_hint": "Screenshot du récap d'expédition." },
-    { "id": "arc_med_1", "game_id": "arc_raiders", "difficulty": "medium", "title": "Expédition rentable", "description": "Extraire avec un butin d'une valeur totale d'au moins 10 000 pièces.", "proof_hint": "Screenshot du récap d'extraction avec la valeur du butin." },
-    { "id": "arc_med_2", "game_id": "arc_raiders", "difficulty": "medium", "title": "Mission accomplie", "description": "Terminer une quête ou un contrat d'un marchand puis extraire vivant.", "proof_hint": "Screenshot de la quête validée + écran d'extraction." },
-    { "id": "arc_med_3", "game_id": "arc_raiders", "difficulty": "medium", "title": "Chasseur de géants", "description": "Participer à la destruction d'une grosse machine ARC (type Bastion, Bombardier ou plus gros).", "proof_hint": "Clip court ou screenshot de la machine détruite." },
-    { "id": "arc_hard_1", "game_id": "arc_raiders", "difficulty": "hard", "title": "Trois sorties propres", "description": "Réussir 3 extractions d'affilée sans mourir dans la même journée.", "proof_hint": "Screenshots des 3 écrans d'extraction (ou historique)." },
-
-    { "id": "peak_easy_1", "game_id": "peak", "difficulty": "easy", "title": "Sortie de plage", "description": "Atteindre le premier feu de camp d'une ascension (solo ou en groupe).", "proof_hint": "Screenshot devant le feu de camp." },
-    { "id": "peak_easy_2", "game_id": "peak", "difficulty": "easy", "title": "Badge du jour", "description": "Débloquer n'importe quel badge de scout que vous n'aviez pas encore.", "proof_hint": "Screenshot de la notification ou du carnet de badges." },
-    { "id": "peak_med_1", "game_id": "peak", "difficulty": "medium", "title": "Mi-chemin", "description": "Atteindre le troisième biome de l'ascension avec au moins un coéquipier encore en vie.", "proof_hint": "Screenshot du groupe dans le 3e biome." },
-    { "id": "peak_med_2", "game_id": "peak", "difficulty": "medium", "title": "Secouriste", "description": "Ranimer un coéquipier tombé au cours d'une ascension.", "proof_hint": "Clip court du sauvetage." },
-    { "id": "peak_med_3", "game_id": "peak", "difficulty": "medium", "title": "Cuistot de bivouac", "description": "Cuisiner un aliment sur un feu de camp et le partager avec un coéquipier.", "proof_hint": "Clip court ou screenshot de la scène." },
-    { "id": "peak_hard_1", "game_id": "peak", "difficulty": "hard", "title": "Le Sommet", "description": "Atteindre le sommet du PEAK (au moins 1 membre du groupe) en difficulté de base.", "proof_hint": "Screenshot ou clip de l'arrivée au sommet." },
-
-    { "id": "cs_easy_1", "game_id": "counter_strike", "difficulty": "easy", "title": "Échauffement", "description": "Terminer une partie de Deathmatch dans la première moitié du tableau des scores.", "proof_hint": "Screenshot du tableau des scores de fin." },
-    { "id": "cs_easy_2", "game_id": "counter_strike", "difficulty": "easy", "title": "Victoire Wingman", "description": "Gagner une partie de Wingman (2v2) ou de Casual.", "proof_hint": "Screenshot de l'écran de fin de partie." },
-    { "id": "cs_med_1", "game_id": "counter_strike", "difficulty": "medium", "title": "Artificier", "description": "Poser ou désamorcer la bombe au moins 2 fois dans une même partie (Wingman, Compétitif ou Premier).", "proof_hint": "Screenshot du récap / des stats de la partie." },
-    { "id": "cs_med_2", "game_id": "counter_strike", "difficulty": "medium", "title": "Triple", "description": "Réaliser 3 kills dans le même round (tous modes sauf Deathmatch).", "proof_hint": "Clip court ou récap du round." },
-    { "id": "cs_med_3", "game_id": "counter_strike", "difficulty": "medium", "title": "Ratio positif", "description": "Gagner une partie Compétitive, Premier ou Wingman avec plus de kills que de morts.", "proof_hint": "Screenshot du tableau des scores de fin." },
-    { "id": "cs_hard_1", "game_id": "counter_strike", "difficulty": "hard", "title": "Clutch", "description": "Remporter un round en 1v2 ou plus en étant le dernier en vie (Wingman, Compétitif ou Premier) OU réaliser un 4K.", "proof_hint": "Clip court du round." },
-
-    { "id": "gta6_easy_1", "game_id": "gta6", "difficulty": "easy", "title": "Touriste à Vice City", "description": "Prendre un selfie in-game avec Lucia ou Jason devant un lieu emblématique de Vice City (plage, néons, port…).", "proof_hint": "Screenshot du selfie in-game." },
-    { "id": "gta6_easy_2", "game_id": "gta6", "difficulty": "easy", "title": "Une mission de plus", "description": "Terminer n'importe quelle mission principale ou secondaire de l'histoire.", "proof_hint": "Screenshot de l'écran « Mission accomplie »." },
-    { "id": "gta6_med_1", "game_id": "gta6", "difficulty": "medium", "title": "Semer la police", "description": "Échapper à un avis de recherche de 3 étoiles ou plus.", "proof_hint": "Clip court de la fuite (étoiles visibles)." },
-    { "id": "gta6_med_2", "game_id": "gta6", "difficulty": "medium", "title": "Médaille d'Or", "description": "Terminer une mission avec la médaille d'Or (ou tous les objectifs bonus si le jeu les affiche).", "proof_hint": "Screenshot de l'écran de fin de mission." },
-    { "id": "gta6_med_3", "game_id": "gta6", "difficulty": "medium", "title": "Explorateur de Leonida", "description": "Se rendre dans une région de Leonida hors de Vice City (Keys, marais, Port Gellhorn, etc.) et y prendre une photo.", "proof_hint": "Screenshot avec la mini-carte visible." },
-    { "id": "gta6_hard_1", "game_id": "gta6", "difficulty": "hard", "title": "Gros coup", "description": "Terminer une mission de braquage OU une course de rue en 1re position.", "proof_hint": "Screenshot de l'écran de fin ou clip de l'arrivée." }
+    {
+      "id": "splatoon_med_1",
+      "game_id": "splatoon",
+      "difficulty": "medium",
+      "title": "Plus de kills que de morts",
+      "description": "Gagner une Guerre de Territoire ou un match Anarchie en ayant plus d'éliminations que de morts au compteur final.",
+      "proof_hint": "Screenshot de fin de match avec la victoire et votre ligne kills / morts."
+    },
+    {
+      "id": "splatoon_med_2",
+      "game_id": "splatoon",
+      "difficulty": "medium",
+      "title": "Double médaille d'or",
+      "description": "Terminer une partie (Territoire ou Anarchie) avec au moins 2 médailles d'or sur l'écran de résultats.",
+      "proof_hint": "Screenshot de l'écran des médailles avec au moins 2 médailles dorées."
+    },
+    {
+      "id": "splatoon_med_3",
+      "game_id": "splatoon",
+      "difficulty": "medium",
+      "title": "Shift réussi",
+      "description": "Réussir les 3 vagues d'un shift de Salmon Run (n'importe quelle difficulté) OU terminer une mission de Splatoon Raiders en coop.",
+      "proof_hint": "Screenshot de l'écran de fin de shift ou de mission réussie."
+    },
+    {
+      "id": "splatoon_hard_1",
+      "game_id": "splatoon",
+      "difficulty": "hard",
+      "title": "Carnage d'encre",
+      "description": "Réaliser 10 éliminations ou plus (kills + assists affichés) dans un seul match Anarchie ou Guerre de Territoire.",
+      "proof_hint": "Screenshot du tableau de fin de partie affichant ≥ 10 éliminations."
+    },
+    {
+      "id": "splatoon_s2_hard",
+      "game_id": "splatoon",
+      "difficulty": "hard",
+      "unlock_week": 2,
+      "title": "[Acte II] Série Anarchie",
+      "description": "Gagner 2 matchs Anarchie (Série ou Ouvert) dans la même session de jeu.",
+      "proof_hint": "2 screenshots de victoire Anarchie pris le même jour (heure visible ou capture Switch)."
+    },
+    {
+      "id": "wii_easy_1",
+      "game_id": "wii_sports",
+      "difficulty": "easy",
+      "title": "Strike & Spare",
+      "description": "Réaliser au moins 1 strike ET 1 spare dans la même partie de Bowling (10 quilles).",
+      "proof_hint": "Screenshot de la feuille de score de fin de partie."
+    },
+    {
+      "id": "wii_easy_2",
+      "game_id": "wii_sports",
+      "difficulty": "easy",
+      "title": "Jeu, Set et Match",
+      "description": "Gagner un match de Tennis ou de Ping-Pong contre l'IA (score libre).",
+      "proof_hint": "Screenshot de l'écran de victoire."
+    },
+    {
+      "id": "wii_med_1",
+      "game_id": "wii_sports",
+      "difficulty": "medium",
+      "title": "Bowling solide",
+      "description": "Terminer une partie complète de Bowling (10 quilles) avec un score final ≥ 150 points.",
+      "proof_hint": "Screenshot de la feuille de score finale (≥ 150)."
+    },
+    {
+      "id": "wii_med_3",
+      "game_id": "wii_sports",
+      "difficulty": "medium",
+      "title": "Dans le Par",
+      "description": "Terminer un parcours de 3 trous au Golf avec un score total au par ou mieux (0 ou moins).",
+      "proof_hint": "Screenshot du tableau de score du parcours."
+    },
+    {
+      "id": "wii_hard_1",
+      "game_id": "wii_sports",
+      "difficulty": "hard",
+      "title": "Turkey !",
+      "description": "Réaliser 3 strikes consécutifs au Bowling OU marquer ≥ 15 points au concours à 3 points de Basket (Resort).",
+      "proof_hint": "Screenshot de la feuille de score avec les 3 X consécutifs ou du score de Basket."
+    },
+    {
+      "id": "wii_s2_med",
+      "game_id": "wii_sports",
+      "difficulty": "medium",
+      "unlock_week": 2,
+      "title": "[Acte II] Trois à la suite",
+      "description": "Gagner 3 matchs d'affilée dans la même discipline (Tennis, Boxe, Ping-Pong, Sabre ou Basket) contre l'IA ou un pote.",
+      "proof_hint": "Clip court ou 3 screenshots successifs des écrans de victoire."
+    },
+    {
+      "id": "pokemon_easy_1",
+      "game_id": "pokemon",
+      "difficulty": "easy",
+      "title": "Victoire Express",
+      "description": "Gagner un combat en ligne : Random Battle sur Showdown OU combat classé / libre sur Pokémon Champions.",
+      "proof_hint": "Screenshot de l'écran de victoire (Showdown ou Champions)."
+    },
+    {
+      "id": "pokemon_easy_2",
+      "game_id": "pokemon",
+      "difficulty": "easy",
+      "title": "Dompteur de Boss",
+      "description": "Battre un Raid / boss sur Switch (Légendes Z-A, Écarlate-Violet…) OU atteindre la vague 20 sur PokéRogue.",
+      "proof_hint": "Screenshot de la victoire ou du compteur de vague."
+    },
+    {
+      "id": "pokemon_med_1",
+      "game_id": "pokemon",
+      "difficulty": "medium",
+      "title": "Domination",
+      "description": "Gagner un combat en ligne (Showdown ou Champions) en gardant au moins 3 de ses Pokémon en vie (hors forfait adverse avant le tour 5).",
+      "proof_hint": "Screenshot de fin de combat montrant vos Pokémon restants."
+    },
+    {
+      "id": "pokemon_med_2",
+      "game_id": "pokemon",
+      "difficulty": "medium",
+      "title": "Puissance Méga / Téra",
+      "description": "Gagner un combat en ligne en ayant utilisé la mécanique spéciale du format (Méga-Évolution, Téracristal ou Dynamax) au moins une fois.",
+      "proof_hint": "Screenshot (ou replay Showdown) montrant la mécanique utilisée et la victoire."
+    },
+    {
+      "id": "pokemon_hard_1",
+      "game_id": "pokemon",
+      "difficulty": "hard",
+      "title": "Le Sweeper",
+      "description": "Gagner un combat en ligne en mettant K.-O. au moins 3 Pokémon adverses avec le MÊME Pokémon OU atteindre la vague 35 sur PokéRogue.",
+      "proof_hint": "Lien de replay Showdown, clip, ou screenshot de la vague PokéRogue."
+    },
+    {
+      "id": "pokemon_hard_2",
+      "game_id": "pokemon",
+      "difficulty": "hard",
+      "title": "Triplé du jour",
+      "description": "Gagner 3 combats en ligne dans la même journée (Showdown Random Battle ou Pokémon Champions, défaites autorisées entre).",
+      "proof_hint": "Screenshot de l'historique de matchs ou des 3 écrans de victoire."
+    },
+    {
+      "id": "cod_easy_2",
+      "game_id": "cod",
+      "difficulty": "easy",
+      "title": "Survivant",
+      "description": "Atteindre la Manche 10 en Zombies OU réussir une extraction en DMZ (n'importe quel butin).",
+      "proof_hint": "Screenshot de la manche atteinte ou de l'écran d'extraction réussie."
+    },
+    {
+      "id": "cod_med_1",
+      "game_id": "cod",
+      "difficulty": "medium",
+      "title": "Podium du Lobby",
+      "description": "Terminer dans le Top 3 du tableau des scores d'un match Multijoueur (6v6 ou Mêlée générale).",
+      "proof_hint": "Screenshot du tableau des scores de fin de partie."
+    },
+    {
+      "id": "cod_med_2",
+      "game_id": "cod",
+      "difficulty": "medium",
+      "title": "Top 10 Warzone",
+      "description": "Terminer dans le Top 10 en Warzone (Battle Royale ou Résurgence) avec au moins 2 éliminations personnelles.",
+      "proof_hint": "Screenshot de l'écran de fin avec le classement et vos éliminations."
+    },
+    {
+      "id": "cod_hard_1",
+      "game_id": "cod",
+      "difficulty": "hard",
+      "title": "Série de 5",
+      "description": "Réaliser une série de 5 éliminations sans mourir en Multijoueur OU atteindre la Manche 20 en Zombies.",
+      "proof_hint": "Clip court de la série / médaille, ou screenshot de la manche atteinte."
+    },
+    {
+      "id": "cod_hard_2",
+      "game_id": "cod",
+      "difficulty": "hard",
+      "title": "Machine de guerre",
+      "description": "Terminer un match Multijoueur (n'importe quel mode 6v6 ou Mêlée) avec au moins 20 éliminations.",
+      "proof_hint": "Screenshot du tableau des scores affichant ≥ 20 éliminations."
+    },
+    {
+      "id": "cod_s2_hard",
+      "game_id": "cod",
+      "difficulty": "hard",
+      "unlock_week": 2,
+      "title": "[Acte II] Série Impitoyable",
+      "description": "Débloquer un Scorestreak de 6 ou plus dans une partie Multijoueur OU terminer Top 5 en Warzone.",
+      "proof_hint": "Clip court ou screenshot de l'activation / du classement final."
+    },
+    {
+      "id": "gd_easy_1",
+      "game_id": "geometry_dash",
+      "difficulty": "easy",
+      "title": "Niveau du Jour",
+      "description": "Atteindre 50 % ou plus sur le niveau Daily du jour OU terminer à 100 % un niveau en ligne classé Easy / Normal (2★-3★).",
+      "proof_hint": "Screenshot du pourcentage atteint ou de l'écran de fin de niveau."
+    },
+    {
+      "id": "gd_easy_2",
+      "game_id": "geometry_dash",
+      "difficulty": "easy",
+      "title": "Explorateur Platformer",
+      "description": "Terminer n'importe quel niveau du mode Platformer (en ligne, toute difficulté) que vous n'aviez jamais fini.",
+      "proof_hint": "Screenshot de l'écran de fin de niveau Platformer."
+    },
+    {
+      "id": "gd_med_1",
+      "game_id": "geometry_dash",
+      "difficulty": "medium",
+      "title": "100 % Hard",
+      "description": "Terminer à 100 % en mode Normal un niveau officiel ou en ligne classé Hard (4★-5★) que vous n'aviez pas encore complété.",
+      "proof_hint": "Screenshot de l'écran de complétion avec la difficulté visible."
+    },
+    {
+      "id": "gd_med_2",
+      "game_id": "geometry_dash",
+      "difficulty": "medium",
+      "title": "Collectionneur de Pièces",
+      "description": "Récupérer les 3 pièces secrètes d'un niveau officiel entre Stereo Madness et Jumper (pas forcément sur le même run).",
+      "proof_hint": "Screenshot du menu du niveau avec les 3 pièces allumées (avant / après)."
+    },
+    {
+      "id": "gd_hard_1",
+      "game_id": "geometry_dash",
+      "difficulty": "hard",
+      "title": "Harder Time",
+      "description": "Terminer à 100 % un niveau officiel ou en ligne classé Harder (6★-7★) que vous n'aviez jamais complété (Clubstep et ToE compris).",
+      "proof_hint": "Screenshot de l'écran de complétion avec la difficulté visible."
+    },
+    {
+      "id": "gd_hard_2",
+      "game_id": "geometry_dash",
+      "difficulty": "hard",
+      "title": "Réussite express",
+      "description": "Terminer à 100 % un niveau classé Hard (4★-5★) en 15 tentatives maximum (compteur d'Attempts visible).",
+      "proof_hint": "Screenshot de l'écran de fin avec le compteur d'Attempts ≤ 15."
+    },
+    {
+      "id": "gd_s2_med",
+      "game_id": "geometry_dash",
+      "difficulty": "medium",
+      "unlock_week": 2,
+      "title": "[Acte II] Gauntlet ou Daily",
+      "description": "Terminer à 100 % le niveau Daily du jour OU un niveau de n'importe quel Gauntlet officiel.",
+      "proof_hint": "Screenshot de l'écran de complétion."
+    },
+    {
+      "id": "val_easy_2",
+      "game_id": "valorant",
+      "difficulty": "easy",
+      "title": "Économie de balles",
+      "description": "Faire au moins 2 kills au Sheriff ou au Marshal au cours d'un même match (Swiftplay, Spike Rush, Non classé ou Compétitif).",
+      "proof_hint": "Screenshot du récap de match ou du tracker montrant les kills à l'arme."
+    },
+    {
+      "id": "val_med_1",
+      "game_id": "valorant",
+      "difficulty": "medium",
+      "title": "Le Triplé",
+      "description": "Réaliser un 3K (3 kills dans le même round) dans n'importe quel mode standard ou Swiftplay.",
+      "proof_hint": "Clip court ou screenshot du récap du round / tracker."
+    },
+    {
+      "id": "val_med_2",
+      "game_id": "valorant",
+      "difficulty": "medium",
+      "title": "Ratio positif",
+      "description": "Gagner un match (Swiftplay, Non classé ou Compétitif) avec plus de kills que de morts.",
+      "proof_hint": "Screenshot du scoreboard de fin de match."
+    },
+    {
+      "id": "val_hard_1",
+      "game_id": "valorant",
+      "difficulty": "hard",
+      "title": "Clutch Master",
+      "description": "Remporter un round en 1v1 ou plus en étant le dernier joueur en vie de son équipe OU réaliser un 4K.",
+      "proof_hint": "Clip court du round ou screenshot du récap / tracker."
+    },
+    {
+      "id": "val_hard_2",
+      "game_id": "valorant",
+      "difficulty": "hard",
+      "title": "Top Frag",
+      "description": "Terminer premier du scoreboard de son équipe dans un match gagné (Swiftplay, Non classé ou Compétitif).",
+      "proof_hint": "Screenshot du scoreboard de fin de match."
+    },
+    {
+      "id": "val_s2_hard",
+      "game_id": "valorant",
+      "difficulty": "hard",
+      "unlock_week": 2,
+      "title": "[Acte II] Viseur précis",
+      "description": "Terminer un match gagné avec au moins 25 % de Headshots et 10 kills minimum (Swiftplay, Non classé ou Compétitif).",
+      "proof_hint": "Screenshot du récap de match ou du tracker avec le % HS."
+    },
+    {
+      "id": "rl_easy_1",
+      "game_id": "rocket_league",
+      "difficulty": "easy",
+      "title": "Utile partout",
+      "description": "Marquer au moins 1 but ET faire au moins 1 arrêt dans le même match en ligne.",
+      "proof_hint": "Screenshot du tableau de fin de match."
+    },
+    {
+      "id": "rl_easy_2",
+      "game_id": "rocket_league",
+      "difficulty": "easy",
+      "title": "Doublé",
+      "description": "Marquer au moins 2 buts dans un même match en ligne (2v2, 3v3 ou Modes Extra).",
+      "proof_hint": "Screenshot du tableau de fin de match."
+    },
+    {
+      "id": "rl_med_1",
+      "game_id": "rocket_league",
+      "difficulty": "medium",
+      "title": "Défense de fer",
+      "description": "Gagner un match en ligne complet en encaissant au maximum 1 but.",
+      "proof_hint": "Screenshot du score final."
+    },
+    {
+      "id": "rl_med_2",
+      "game_id": "rocket_league",
+      "difficulty": "medium",
+      "title": "Coup du Chapeau",
+      "description": "Marquer un Hat-Trick (3 buts) dans un même match en ligne (2v2, 3v3 ou Modes Extra).",
+      "proof_hint": "Screenshot du tableau de fin de match ou de la mention Hat-Trick."
+    },
+    {
+      "id": "rl_hard_1",
+      "game_id": "rocket_league",
+      "difficulty": "hard",
+      "title": "MVP",
+      "description": "Décrocher la mention MVP dans un match en ligne 2v2 ou 3v3 gagné.",
+      "proof_hint": "Screenshot du tableau de fin de match avec l'étoile MVP."
+    },
+    {
+      "id": "rl_hard_2",
+      "game_id": "rocket_league",
+      "difficulty": "hard",
+      "title": "Playmaker",
+      "description": "Cumuler au moins 2 buts ET 1 passe décisive dans le même match 2v2 ou 3v3 gagné.",
+      "proof_hint": "Screenshot du tableau de fin de match."
+    },
+    {
+      "id": "rl_s2_med",
+      "game_id": "rocket_league",
+      "difficulty": "medium",
+      "unlock_week": 2,
+      "title": "[Acte II] Passeur & Muraille",
+      "description": "Cumuler au moins 1 passe décisive ET 2 arrêts dans la même partie en ligne gagnée.",
+      "proof_hint": "Screenshot du tableau de fin de match."
+    },
+    {
+      "id": "tmnf_easy_1",
+      "game_id": "tmnf",
+      "difficulty": "easy",
+      "title": "Or au départ",
+      "description": "Décrocher la médaille d'Or sur n'importe quelle map officielle de la série A (Blanche).",
+      "proof_hint": "Screenshot de l'écran de fin avec la médaille d'Or ou replay .Gbx."
+    },
+    {
+      "id": "tmnf_easy_2",
+      "game_id": "tmnf",
+      "difficulty": "easy",
+      "title": "Acrobate du Stadium",
+      "description": "Décrocher au moins la médaille d'Argent sur A08-Endurance ou B04-Acrobatic.",
+      "proof_hint": "Screenshot de l'écran de fin avec la médaille ou replay .Gbx."
+    },
+    {
+      "id": "tmnf_med_1",
+      "game_id": "tmnf",
+      "difficulty": "medium",
+      "title": "Marche Arrière",
+      "description": "Terminer la piste A01-Race intégralement en marche arrière (sans limite de temps, fun garanti).",
+      "proof_hint": "Clip court ou replay .Gbx de la course complète."
+    },
+    {
+      "id": "tmnf_med_2",
+      "game_id": "tmnf",
+      "difficulty": "medium",
+      "title": "Or sur la Bleue",
+      "description": "Décrocher la médaille d'Or sur n'importe quelle map officielle de la série B (Verte).",
+      "proof_hint": "Screenshot de l'écran de fin avec la médaille d'Or ou replay .Gbx."
+    },
+    {
+      "id": "tmnf_hard_1",
+      "game_id": "tmnf",
+      "difficulty": "hard",
+      "title": "Dompteur de Piste Rouge",
+      "description": "Décrocher la médaille d'Or sur une map officielle de la série C (Bleue) OU l'Argent sur une map de la série D (Rouge).",
+      "proof_hint": "Screenshot de l'écran de fin avec la médaille ou replay .Gbx."
+    },
+    {
+      "id": "tmnf_hard_2",
+      "game_id": "tmnf",
+      "difficulty": "hard",
+      "title": "Chasseur d'Auteur",
+      "description": "Décrocher la médaille Auteur sur n'importe quelle map officielle de la série A, hors pool des maps fil rouge.",
+      "proof_hint": "Screenshot de l'écran de fin avec la médaille Auteur ou replay .Gbx."
+    },
+    {
+      "id": "fg_easy_2",
+      "game_id": "fall_guys",
+      "difficulty": "easy",
+      "title": "Qualifié !",
+      "description": "Se qualifier sur 2 manches d'affilée dans une même émission publique (tous modes).",
+      "proof_hint": "Screenshot ou clip montrant la 2e qualification."
+    },
+    {
+      "id": "fg_med_1",
+      "game_id": "fall_guys",
+      "difficulty": "medium",
+      "title": "Rendez-vous en Finale",
+      "description": "Atteindre la manche Finale d'une émission publique (Solo, Knockout, Duo ou Escouade).",
+      "proof_hint": "Screenshot de l'écran d'introduction de la Finale."
+    },
+    {
+      "id": "fg_med_2",
+      "game_id": "fall_guys",
+      "difficulty": "medium",
+      "title": "Médaille d'Or",
+      "description": "Obtenir au moins 1 médaille d'Or (1re place en course ou survie) au cours d'une émission.",
+      "proof_hint": "Screenshot de l'écran de résultats de l'émission."
+    },
+    {
+      "id": "fg_hard_1",
+      "game_id": "fall_guys",
+      "difficulty": "hard",
+      "title": "La Couronne (ou presque)",
+      "description": "Remporter une Couronne OU atteindre la Finale dans 2 émissions différentes au cours de la même journée.",
+      "proof_hint": "Screenshot de la Couronne ou des 2 écrans de Finale."
+    },
+    {
+      "id": "fg_hard_2",
+      "game_id": "fall_guys",
+      "difficulty": "hard",
+      "title": "Podium de Course",
+      "description": "Terminer dans le Top 5 d'une manche de course en matchmaking public.",
+      "proof_hint": "Screenshot du classement de fin de manche."
+    },
+    {
+      "id": "brawl_med_2",
+      "game_id": "brawlhalla",
+      "difficulty": "medium",
+      "title": "Victoire nette",
+      "description": "Gagner un match 1v1 en ligne avec au moins 1 vie (stock) restante ET l'adversaire n'ayant jamais mené au score.",
+      "proof_hint": "Screenshot de l'écran de fin du combat."
+    },
+    {
+      "id": "brawl_hard_1",
+      "game_id": "brawlhalla",
+      "difficulty": "hard",
+      "title": "Intouchable (2-Stock)",
+      "description": "Gagner un match 1v1 en ligne avec au moins 2 vies (stocks) restantes à la fin du combat.",
+      "proof_hint": "Screenshot de l'écran de fin montrant vos stocks restants."
+    },
+    {
+      "id": "brawl_hard_2",
+      "game_id": "brawlhalla",
+      "difficulty": "hard",
+      "title": "Maître du Spike",
+      "description": "Gagner un match 1v1 en ligne en mettant au moins 1 KO hors-stage vers le bas (spike / Groundpound).",
+      "proof_hint": "Clip court du KO et de l'écran de victoire."
+    },
+    {
+      "id": "brawl_s2_med",
+      "game_id": "brawlhalla",
+      "difficulty": "medium",
+      "unlock_week": 2,
+      "title": "[Acte II] Dégâts Colossaux",
+      "description": "Infliger plus de 400 points de dégâts dans un seul match 1v1 ou 2v2 en ligne et remporter la victoire.",
+      "proof_hint": "Screenshot de l'écran de stats de fin de match."
+    },
+    {
+      "id": "web_easy_1",
+      "game_id": "universal",
+      "difficulty": "easy",
+      "title": "Linguiste (Tusmo / Sutom)",
+      "description": "Trouver le mot du jour sur Tusmo ou Sutom en 5 essais maximum.",
+      "proof_hint": "Screenshot de la grille finale du jour."
+    },
+    {
+      "id": "web_easy_2",
+      "game_id": "universal",
+      "difficulty": "easy",
+      "title": "Explorateur (Worldle)",
+      "description": "Trouver le pays du jour sur Worldle en 3 essais maximum (ou ≥ 10 000 pts sur une partie GeoGuessr / Geotastic gratuite).",
+      "proof_hint": "Screenshot du résultat du jour."
+    },
+    {
+      "id": "web_med_1",
+      "game_id": "universal",
+      "difficulty": "medium",
+      "title": "Réflexes (Human Benchmark)",
+      "description": "Obtenir un temps de réaction moyen ≤ 250 ms sur HumanBenchmark Reaction Time OU niveau ≥ 9 au Sequence Memory.",
+      "proof_hint": "Screenshot du résultat final HumanBenchmark."
+    },
+    {
+      "id": "web_med_2",
+      "game_id": "universal",
+      "difficulty": "medium",
+      "title": "Architecte TETR.IO",
+      "description": "Marquer plus de 50 000 points en Blitz OU terminer 40 Lignes en moins de 2 min 30 sur TETR.IO.",
+      "proof_hint": "Screenshot de l'écran de résultat TETR.IO."
+    },
+    {
+      "id": "web_med_3",
+      "game_id": "universal",
+      "difficulty": "medium",
+      "title": "Dactylo (Monkeytype)",
+      "description": "Atteindre ≥ 60 mots par minute avec ≥ 95 % de précision sur un test Monkeytype de 30 secondes (français ou anglais).",
+      "proof_hint": "Screenshot complet du résultat Monkeytype."
+    },
+    {
+      "id": "web_hard_1",
+      "game_id": "universal",
+      "difficulty": "hard",
+      "title": "Maître du Clavier & Tetris",
+      "description": "Atteindre ≥ 80 WPM (≥ 96 % précision, 30 s) sur Monkeytype OU terminer 40 Lignes en moins de 1 min 45 sur TETR.IO.",
+      "proof_hint": "Screenshot complet du résultat Monkeytype ou TETR.IO."
+    },
+    {
+      "id": "web_s2_easy",
+      "game_id": "universal",
+      "difficulty": "easy",
+      "unlock_week": 2,
+      "title": "[Acte II] Défi Flash",
+      "description": "Atteindre ≥ 7 au Chimp Test OU une moyenne < 550 ms à l'Aim Trainer sur HumanBenchmark OU résoudre le Tusmo du jour.",
+      "proof_hint": "Screenshot du résultat final."
+    },
+    {
+      "id": "web_cemantix",
+      "game_id": "universal",
+      "difficulty": "easy",
+      "title": "Sémanticien (Cémantix)",
+      "description": "Trouver le mot du jour sur Cémantix (nombre d'essais libre, indices interdits).",
+      "proof_hint": "Screenshot de l'écran de victoire Cémantix du jour."
+    },
+    {
+      "id": "web_pedantix",
+      "game_id": "universal",
+      "difficulty": "medium",
+      "title": "Encyclopédiste (Pédantix)",
+      "description": "Trouver la page Wikipédia du jour sur Pédantix en moins de 100 essais.",
+      "proof_hint": "Screenshot de l'écran de victoire avec le nombre d'essais."
+    },
+    {
+      "id": "web_lichess",
+      "game_id": "universal",
+      "difficulty": "easy",
+      "title": "Échec et mat (Lichess)",
+      "description": "Résoudre le puzzle du jour sur Lichess ou Chess.com du premier coup.",
+      "proof_hint": "Screenshot du puzzle résolu (date visible)."
+    },
+    {
+      "id": "web_lichess_win",
+      "game_id": "universal",
+      "difficulty": "medium",
+      "title": "Partie gagnée",
+      "description": "Gagner une partie d'échecs en ligne (Blitz 3+2 ou Rapide 10+0) sur Lichess ou Chess.com.",
+      "proof_hint": "Lien de la partie ou screenshot de fin avec le résultat."
+    },
+    {
+      "id": "mkw_easy_1",
+      "game_id": "mario_kart_world",
+      "difficulty": "easy",
+      "title": "Coupe du dimanche",
+      "description": "Terminer une coupe complète du Grand Prix en 100cc ou plus en finissant sur le podium final.",
+      "proof_hint": "Screenshot du podium de fin de coupe."
+    },
+    {
+      "id": "mkw_easy_2",
+      "game_id": "mario_kart_world",
+      "difficulty": "easy",
+      "title": "Top 12 en ligne",
+      "description": "Terminer dans la première moitié (Top 12) d'une course en ligne à 24 joueurs.",
+      "proof_hint": "Screenshot du classement de fin de course."
+    },
+    {
+      "id": "mkw_med_1",
+      "game_id": "mario_kart_world",
+      "difficulty": "medium",
+      "title": "Podium en ligne",
+      "description": "Terminer dans le Top 3 d'une course en ligne (Courses VS).",
+      "proof_hint": "Screenshot du classement de fin de course."
+    },
+    {
+      "id": "mkw_med_2",
+      "game_id": "mario_kart_world",
+      "difficulty": "medium",
+      "title": "Survivant du Knockout",
+      "description": "Atteindre la dernière manche d'une Survie (Knockout Tour) en ligne ou contre l'IA en 150cc.",
+      "proof_hint": "Screenshot ou clip montrant l'accès à la dernière manche."
+    },
+    {
+      "id": "mkw_med_3",
+      "game_id": "mario_kart_world",
+      "difficulty": "medium",
+      "title": "Chasseur d'interrupteurs",
+      "description": "Réussir 3 défis d'interrupteurs P (missions bleues) en Balade libre.",
+      "proof_hint": "Screenshots des 3 défis réussis (ou de la carte avant / après)."
+    },
+    {
+      "id": "mkw_hard_1",
+      "game_id": "mario_kart_world",
+      "difficulty": "hard",
+      "title": "Victoire en ligne",
+      "description": "Gagner une course en ligne OU remporter une Survie (Knockout Tour) en 150cc.",
+      "proof_hint": "Screenshot de l'écran de victoire."
+    },
+    {
+      "id": "mkw_s2_med",
+      "game_id": "mario_kart_world",
+      "difficulty": "medium",
+      "unlock_week": 2,
+      "title": "[Acte II] Coupe 150cc",
+      "description": "Terminer une coupe du Grand Prix en 150cc avec au moins 1 étoile au classement final.",
+      "proof_hint": "Screenshot du podium / classement final de la coupe."
+    },
+    {
+      "id": "fn_easy_1",
+      "game_id": "fortnite",
+      "difficulty": "easy",
+      "title": "Top 25",
+      "description": "Terminer dans le Top 25 d'une partie Battle Royale ou Zéro Construction (Solo, Duo, Trio ou Section).",
+      "proof_hint": "Screenshot de l'écran de fin avec votre classement."
+    },
+    {
+      "id": "fn_easy_2",
+      "game_id": "fortnite",
+      "difficulty": "easy",
+      "title": "Première élimination",
+      "description": "Réaliser au moins 2 éliminations dans une même partie (Battle Royale, Zéro Construction ou Reload).",
+      "proof_hint": "Screenshot de l'écran de fin avec le nombre d'éliminations."
+    },
+    {
+      "id": "fn_med_1",
+      "game_id": "fortnite",
+      "difficulty": "medium",
+      "title": "Top 10",
+      "description": "Terminer dans le Top 10 d'une partie Battle Royale, Zéro Construction ou Reload.",
+      "proof_hint": "Screenshot de l'écran de fin avec votre classement."
+    },
+    {
+      "id": "fn_med_2",
+      "game_id": "fortnite",
+      "difficulty": "medium",
+      "title": "Ange gardien",
+      "description": "Réanimer ou ramener (carte de réapparition) au moins 2 coéquipiers dans une même partie en équipe.",
+      "proof_hint": "Clip court ou screenshot du récap de partie."
+    },
+    {
+      "id": "fn_med_3",
+      "game_id": "fortnite",
+      "difficulty": "medium",
+      "title": "Rock star",
+      "description": "Obtenir au moins 4 étoiles sur un morceau en difficulté Moyen ou plus dans Fortnite Festival.",
+      "proof_hint": "Screenshot de l'écran de score du morceau."
+    },
+    {
+      "id": "fn_hard_1",
+      "game_id": "fortnite",
+      "difficulty": "hard",
+      "title": "Victoire Royale",
+      "description": "Remporter une Victoire Royale OU faire Top 3 avec au moins 5 éliminations (tous modes BR / Reload).",
+      "proof_hint": "Screenshot de l'écran Victoire Royale ou de fin de partie."
+    },
+    {
+      "id": "fn_s2_hard",
+      "game_id": "fortnite",
+      "difficulty": "hard",
+      "unlock_week": 2,
+      "title": "[Acte II] Carnage",
+      "description": "Réaliser au moins 7 éliminations dans une même partie Battle Royale, Zéro Construction ou Reload.",
+      "proof_hint": "Screenshot de l'écran de fin avec le nombre d'éliminations."
+    },
+    {
+      "id": "mc_easy_1",
+      "game_id": "minecraft",
+      "difficulty": "easy",
+      "title": "Premier diamant",
+      "description": "Miner au moins 1 diamant dans un monde Survie (nouveau ou existant).",
+      "proof_hint": "Screenshot de l'inventaire avec le diamant (F3 ou coordonnées visibles bienvenues)."
+    },
+    {
+      "id": "mc_easy_2",
+      "game_id": "minecraft",
+      "difficulty": "easy",
+      "title": "Petit déj",
+      "description": "Cuisiner et manger un gâteau OU une tarte à la citrouille en mode Survie.",
+      "proof_hint": "Screenshot du gâteau posé ou de la tarte dans la barre."
+    },
+    {
+      "id": "mc_med_1",
+      "game_id": "minecraft",
+      "difficulty": "medium",
+      "title": "Vers le Nether",
+      "description": "Construire un portail du Nether et le traverser en mode Survie.",
+      "proof_hint": "Screenshot devant le portail allumé côté Nether."
+    },
+    {
+      "id": "mc_med_2",
+      "game_id": "minecraft",
+      "difficulty": "medium",
+      "title": "Dompteur",
+      "description": "Apprivoiser un loup, un chat ou un cheval en mode Survie.",
+      "proof_hint": "Screenshot de l'animal apprivoisé (collier / selle visible)."
+    },
+    {
+      "id": "mc_med_3",
+      "game_id": "minecraft",
+      "difficulty": "medium",
+      "title": "Pilleur de coffres",
+      "description": "Trouver et ouvrir un coffre naturel (village, temple, mine abandonnée, épave…) en Survie.",
+      "proof_hint": "Screenshot du coffre ouvert avec son contenu."
+    },
+    {
+      "id": "mc_hard_1",
+      "game_id": "minecraft",
+      "difficulty": "hard",
+      "title": "Armure complète",
+      "description": "Porter une armure complète en fer (ou mieux) fabriquée dans le monde Survie du jour ou existant, et tuer un Creeper avec.",
+      "proof_hint": "Screenshot en F5 avec l'armure visible, ou de l'inventaire + clip du kill."
+    },
+    {
+      "id": "mc_s2_hard",
+      "game_id": "minecraft",
+      "difficulty": "hard",
+      "unlock_week": 2,
+      "title": "[Acte II] Œil de l'Ender",
+      "description": "Fabriquer un Œil de l'Ender en Survie (poudre de Blaze + perle de l'Ender).",
+      "proof_hint": "Screenshot de l'inventaire avec l'Œil de l'Ender."
+    },
+    {
+      "id": "mr_easy_1",
+      "game_id": "marvel_rivals",
+      "difficulty": "easy",
+      "title": "Échauffement héroïque",
+      "description": "Gagner une Partie rapide (Quick Play) avec n'importe quel héros.",
+      "proof_hint": "Screenshot de l'écran de victoire."
+    },
+    {
+      "id": "mr_easy_2",
+      "game_id": "marvel_rivals",
+      "difficulty": "easy",
+      "title": "Team-Up",
+      "description": "Gagner une partie en ayant déclenché au moins une capacité de Team-Up.",
+      "proof_hint": "Clip court ou screenshot du Team-Up actif + écran de victoire."
+    },
+    {
+      "id": "mr_med_1",
+      "game_id": "marvel_rivals",
+      "difficulty": "medium",
+      "title": "Soutien du siècle",
+      "description": "Soigner au moins 10 000 PV dans une seule partie en jouant un Stratège.",
+      "proof_hint": "Screenshot du récap de fin de partie avec les soins."
+    },
+    {
+      "id": "mr_med_2",
+      "game_id": "marvel_rivals",
+      "difficulty": "medium",
+      "title": "Ultime décisif",
+      "description": "Réaliser au moins 2 éliminations avec une seule utilisation de votre ultime.",
+      "proof_hint": "Clip court de l'ultime."
+    },
+    {
+      "id": "mr_med_3",
+      "game_id": "marvel_rivals",
+      "difficulty": "medium",
+      "title": "Rempart",
+      "description": "Bloquer ou encaisser au moins 15 000 dégâts dans une seule partie en jouant un Avant-garde.",
+      "proof_hint": "Screenshot du récap de fin de partie."
+    },
+    {
+      "id": "mr_hard_1",
+      "game_id": "marvel_rivals",
+      "difficulty": "hard",
+      "title": "MVP ou SVP",
+      "description": "Obtenir le titre MVP (victoire) ou SVP (défaite) à la fin d'une partie.",
+      "proof_hint": "Screenshot de l'écran de fin avec le titre MVP / SVP."
+    },
+    {
+      "id": "mr_s2_med",
+      "game_id": "marvel_rivals",
+      "difficulty": "medium",
+      "unlock_week": 2,
+      "title": "[Acte II] Polyvalent",
+      "description": "Gagner 2 parties dans la même journée avec 2 héros de rôles différents.",
+      "proof_hint": "2 screenshots de victoire avec les héros visibles."
+    },
+    {
+      "id": "rematch_easy_1",
+      "game_id": "rematch",
+      "difficulty": "easy",
+      "title": "Premier but",
+      "description": "Marquer au moins 1 but dans un match en ligne (tous formats).",
+      "proof_hint": "Screenshot du tableau de fin de match."
+    },
+    {
+      "id": "rematch_easy_2",
+      "game_id": "rematch",
+      "difficulty": "easy",
+      "title": "Passeur",
+      "description": "Délivrer au moins 1 passe décisive dans un match en ligne.",
+      "proof_hint": "Screenshot du tableau de fin de match."
+    },
+    {
+      "id": "rematch_med_1",
+      "game_id": "rematch",
+      "difficulty": "medium",
+      "title": "Dernier rempart",
+      "description": "Réaliser au moins 3 arrêts en tant que gardien dans un même match.",
+      "proof_hint": "Screenshot des stats de fin de match."
+    },
+    {
+      "id": "rematch_med_2",
+      "game_id": "rematch",
+      "difficulty": "medium",
+      "title": "But + passe",
+      "description": "Cumuler au moins 1 but ET 1 passe décisive dans le même match gagné.",
+      "proof_hint": "Screenshot du tableau de fin de match."
+    },
+    {
+      "id": "rematch_med_3",
+      "game_id": "rematch",
+      "difficulty": "medium",
+      "title": "Clean sheet",
+      "description": "Gagner un match en n'encaissant aucun but (hors abandon adverse).",
+      "proof_hint": "Screenshot du score final."
+    },
+    {
+      "id": "rematch_hard_1",
+      "game_id": "rematch",
+      "difficulty": "hard",
+      "title": "Coup du Chapeau",
+      "description": "Marquer 3 buts dans un même match en ligne OU être élu meilleur joueur d'un match gagné.",
+      "proof_hint": "Screenshot du tableau de fin de match."
+    },
+    {
+      "id": "bf_easy_1",
+      "game_id": "battlefield",
+      "difficulty": "easy",
+      "title": "Infirmier de terrain",
+      "description": "Réanimer au moins 3 coéquipiers dans une même partie (tous modes).",
+      "proof_hint": "Screenshot du récap de fin de partie."
+    },
+    {
+      "id": "bf_easy_2",
+      "game_id": "battlefield",
+      "difficulty": "easy",
+      "title": "Prise de drapeau",
+      "description": "Participer à la capture d'au moins 3 objectifs dans une partie de Conquête ou de Percée.",
+      "proof_hint": "Screenshot du récap de fin de partie."
+    },
+    {
+      "id": "bf_med_1",
+      "game_id": "battlefield",
+      "difficulty": "medium",
+      "title": "Escouade d'élite",
+      "description": "Terminer une partie avec votre escouade classée 1re de votre équipe.",
+      "proof_hint": "Screenshot du tableau des scores de fin de partie."
+    },
+    {
+      "id": "bf_med_2",
+      "game_id": "battlefield",
+      "difficulty": "medium",
+      "title": "Ratio positif",
+      "description": "Terminer une partie (Conquête, Percée ou Ruée) avec plus de kills que de morts et au moins 10 kills.",
+      "proof_hint": "Screenshot du tableau des scores."
+    },
+    {
+      "id": "bf_med_3",
+      "game_id": "battlefield",
+      "difficulty": "medium",
+      "title": "Top 10 REDSEC",
+      "description": "Terminer dans le Top 10 d'une partie REDSEC (Battle Royale).",
+      "proof_hint": "Screenshot de l'écran de fin avec le classement."
+    },
+    {
+      "id": "bf_hard_1",
+      "game_id": "battlefield",
+      "difficulty": "hard",
+      "title": "Démolisseur",
+      "description": "Détruire au moins 1 véhicule ennemi ET terminer dans le Top 5 du tableau des scores de votre équipe.",
+      "proof_hint": "Screenshot du récap de fin de partie."
+    },
+    {
+      "id": "lol_easy_1",
+      "game_id": "league_of_legends",
+      "difficulty": "easy",
+      "title": "ARAM du soir",
+      "description": "Gagner une partie d'ARAM (ou ARAM : Mayhem) avec n'importe quel champion.",
+      "proof_hint": "Screenshot de l'écran de fin de partie."
+    },
+    {
+      "id": "lol_easy_2",
+      "game_id": "league_of_legends",
+      "difficulty": "easy",
+      "title": "Stratège TFT",
+      "description": "Terminer dans le Top 4 d'une partie de Teamfight Tactics (Normal, Classée ou Hyper Roll).",
+      "proof_hint": "Screenshot de l'écran de placement final."
+    },
+    {
+      "id": "lol_med_1",
+      "game_id": "league_of_legends",
+      "difficulty": "medium",
+      "title": "KDA propre",
+      "description": "Gagner une partie (ARAM, Swiftplay ou Normal) avec un KDA ≥ 3.",
+      "proof_hint": "Screenshot du tableau de fin de partie."
+    },
+    {
+      "id": "lol_med_2",
+      "game_id": "league_of_legends",
+      "difficulty": "medium",
+      "title": "Podium Arena",
+      "description": "Terminer dans le Top 2 d'une partie d'Arena (duo).",
+      "proof_hint": "Screenshot de l'écran de fin d'Arena."
+    },
+    {
+      "id": "lol_med_3",
+      "game_id": "league_of_legends",
+      "difficulty": "medium",
+      "title": "Pentakill (ou presque)",
+      "description": "Réaliser un Triple Kill dans une partie (tous modes).",
+      "proof_hint": "Clip court ou screenshot du récap avec le multi-kill."
+    },
+    {
+      "id": "lol_hard_1",
+      "game_id": "league_of_legends",
+      "difficulty": "hard",
+      "title": "Victoire TFT",
+      "description": "Terminer 1er d'une partie de Teamfight Tactics OU 1er d'une partie d'Arena.",
+      "proof_hint": "Screenshot de l'écran de placement final."
+    },
+    {
+      "id": "sc_easy_1",
+      "game_id": "supercell",
+      "difficulty": "easy",
+      "title": "Trois victoires",
+      "description": "Gagner 3 combats dans la journée sur Clash Royale (1v1 ou 2v2) ou Brawl Stars (tous modes).",
+      "proof_hint": "Screenshot du journal de combat avec les 3 victoires."
+    },
+    {
+      "id": "sc_easy_2",
+      "game_id": "supercell",
+      "difficulty": "easy",
+      "title": "Duo de choc",
+      "description": "Gagner un combat en 2v2 sur Clash Royale OU un match en équipe sur Brawl Stars avec un membre du Discord.",
+      "proof_hint": "Screenshot de l'écran de victoire avec les deux pseudos."
+    },
+    {
+      "id": "sc_med_1",
+      "game_id": "supercell",
+      "difficulty": "medium",
+      "title": "Trois couronnes",
+      "description": "Gagner un combat Clash Royale par 3 couronnes OU terminer 1er d'un Survivant (Showdown) solo sur Brawl Stars.",
+      "proof_hint": "Screenshot de l'écran de victoire."
+    },
+    {
+      "id": "sc_med_2",
+      "game_id": "supercell",
+      "difficulty": "medium",
+      "title": "Série de 3",
+      "description": "Enchaîner 3 victoires d'affilée (Clash Royale ou Brawl Stars).",
+      "proof_hint": "Screenshot du journal de combat montrant les 3 victoires consécutives."
+    },
+    {
+      "id": "sc_med_3",
+      "game_id": "supercell",
+      "difficulty": "medium",
+      "title": "Grimpeur",
+      "description": "Gagner au moins 50 trophées dans la journée sur Clash Royale ou Brawl Stars.",
+      "proof_hint": "Screenshots du compteur de trophées début / fin de session."
+    },
+    {
+      "id": "sc_hard_1",
+      "game_id": "supercell",
+      "difficulty": "hard",
+      "title": "Série de 5",
+      "description": "Enchaîner 5 victoires d'affilée (Clash Royale ou Brawl Stars).",
+      "proof_hint": "Screenshot du journal de combat montrant les 5 victoires consécutives."
+    },
+    {
+      "id": "arc_easy_1",
+      "game_id": "arc_raiders",
+      "difficulty": "easy",
+      "title": "Retour à la surface",
+      "description": "Réussir une extraction depuis n'importe quelle carte (butin libre).",
+      "proof_hint": "Screenshot de l'écran d'extraction réussie."
+    },
+    {
+      "id": "arc_easy_2",
+      "game_id": "arc_raiders",
+      "difficulty": "easy",
+      "title": "Ferrailleur",
+      "description": "Détruire au moins 3 machines ARC au cours d'une même expédition.",
+      "proof_hint": "Screenshot du récap d'expédition."
+    },
+    {
+      "id": "arc_med_1",
+      "game_id": "arc_raiders",
+      "difficulty": "medium",
+      "title": "Expédition rentable",
+      "description": "Extraire avec un butin d'une valeur totale d'au moins 10 000 pièces.",
+      "proof_hint": "Screenshot du récap d'extraction avec la valeur du butin."
+    },
+    {
+      "id": "arc_med_2",
+      "game_id": "arc_raiders",
+      "difficulty": "medium",
+      "title": "Mission accomplie",
+      "description": "Terminer une quête ou un contrat d'un marchand puis extraire vivant.",
+      "proof_hint": "Screenshot de la quête validée + écran d'extraction."
+    },
+    {
+      "id": "arc_med_3",
+      "game_id": "arc_raiders",
+      "difficulty": "medium",
+      "title": "Chasseur de géants",
+      "description": "Participer à la destruction d'une grosse machine ARC (type Bastion, Bombardier ou plus gros).",
+      "proof_hint": "Clip court ou screenshot de la machine détruite."
+    },
+    {
+      "id": "arc_hard_1",
+      "game_id": "arc_raiders",
+      "difficulty": "hard",
+      "title": "Trois sorties propres",
+      "description": "Réussir 3 extractions d'affilée sans mourir dans la même journée.",
+      "proof_hint": "Screenshots des 3 écrans d'extraction (ou historique)."
+    },
+    {
+      "id": "peak_easy_1",
+      "game_id": "peak",
+      "difficulty": "easy",
+      "title": "Sortie de plage",
+      "description": "Atteindre le premier feu de camp d'une ascension (solo ou en groupe).",
+      "proof_hint": "Screenshot devant le feu de camp."
+    },
+    {
+      "id": "peak_easy_2",
+      "game_id": "peak",
+      "difficulty": "easy",
+      "title": "Badge du jour",
+      "description": "Débloquer n'importe quel badge de scout que vous n'aviez pas encore.",
+      "proof_hint": "Screenshot de la notification ou du carnet de badges."
+    },
+    {
+      "id": "peak_med_1",
+      "game_id": "peak",
+      "difficulty": "medium",
+      "title": "Mi-chemin",
+      "description": "Atteindre le troisième biome de l'ascension avec au moins un coéquipier encore en vie.",
+      "proof_hint": "Screenshot du groupe dans le 3e biome."
+    },
+    {
+      "id": "peak_med_2",
+      "game_id": "peak",
+      "difficulty": "medium",
+      "title": "Secouriste",
+      "description": "Ranimer un coéquipier tombé au cours d'une ascension.",
+      "proof_hint": "Clip court du sauvetage."
+    },
+    {
+      "id": "peak_med_3",
+      "game_id": "peak",
+      "difficulty": "medium",
+      "title": "Cuistot de bivouac",
+      "description": "Cuisiner un aliment sur un feu de camp et le partager avec un coéquipier.",
+      "proof_hint": "Clip court ou screenshot de la scène."
+    },
+    {
+      "id": "peak_hard_1",
+      "game_id": "peak",
+      "difficulty": "hard",
+      "title": "Le Sommet",
+      "description": "Atteindre le sommet du PEAK (au moins 1 membre du groupe) en difficulté de base.",
+      "proof_hint": "Screenshot ou clip de l'arrivée au sommet."
+    },
+    {
+      "id": "cs_easy_1",
+      "game_id": "counter_strike",
+      "difficulty": "easy",
+      "title": "Échauffement",
+      "description": "Terminer une partie de Deathmatch dans la première moitié du tableau des scores.",
+      "proof_hint": "Screenshot du tableau des scores de fin."
+    },
+    {
+      "id": "cs_easy_2",
+      "game_id": "counter_strike",
+      "difficulty": "easy",
+      "title": "Victoire Wingman",
+      "description": "Gagner une partie de Wingman (2v2) ou de Casual.",
+      "proof_hint": "Screenshot de l'écran de fin de partie."
+    },
+    {
+      "id": "cs_med_1",
+      "game_id": "counter_strike",
+      "difficulty": "medium",
+      "title": "Artificier",
+      "description": "Poser ou désamorcer la bombe au moins 2 fois dans une même partie (Wingman, Compétitif ou Premier).",
+      "proof_hint": "Screenshot du récap / des stats de la partie."
+    },
+    {
+      "id": "cs_med_2",
+      "game_id": "counter_strike",
+      "difficulty": "medium",
+      "title": "Triple",
+      "description": "Réaliser 3 kills dans le même round (tous modes sauf Deathmatch).",
+      "proof_hint": "Clip court ou récap du round."
+    },
+    {
+      "id": "cs_med_3",
+      "game_id": "counter_strike",
+      "difficulty": "medium",
+      "title": "Ratio positif",
+      "description": "Gagner une partie Compétitive, Premier ou Wingman avec plus de kills que de morts.",
+      "proof_hint": "Screenshot du tableau des scores de fin."
+    },
+    {
+      "id": "cs_hard_1",
+      "game_id": "counter_strike",
+      "difficulty": "hard",
+      "title": "Clutch",
+      "description": "Remporter un round en 1v2 ou plus en étant le dernier en vie (Wingman, Compétitif ou Premier) OU réaliser un 4K.",
+      "proof_hint": "Clip court du round."
+    },
+    {
+      "id": "gta6_easy_1",
+      "game_id": "gta6",
+      "difficulty": "easy",
+      "title": "Touriste à Vice City",
+      "description": "Prendre un selfie in-game avec Lucia ou Jason devant un lieu emblématique de Vice City (plage, néons, port…).",
+      "proof_hint": "Screenshot du selfie in-game."
+    },
+    {
+      "id": "gta6_easy_2",
+      "game_id": "gta6",
+      "difficulty": "easy",
+      "title": "Une mission de plus",
+      "description": "Terminer n'importe quelle mission principale ou secondaire de l'histoire.",
+      "proof_hint": "Screenshot de l'écran « Mission accomplie »."
+    },
+    {
+      "id": "gta6_med_1",
+      "game_id": "gta6",
+      "difficulty": "medium",
+      "title": "Semer la police",
+      "description": "Échapper à un avis de recherche de 3 étoiles ou plus.",
+      "proof_hint": "Clip court de la fuite (étoiles visibles)."
+    },
+    {
+      "id": "gta6_med_2",
+      "game_id": "gta6",
+      "difficulty": "medium",
+      "title": "Médaille d'Or",
+      "description": "Terminer une mission avec la médaille d'Or (ou tous les objectifs bonus si le jeu les affiche).",
+      "proof_hint": "Screenshot de l'écran de fin de mission."
+    },
+    {
+      "id": "gta6_med_3",
+      "game_id": "gta6",
+      "difficulty": "medium",
+      "title": "Explorateur de Leonida",
+      "description": "Se rendre dans une région de Leonida hors de Vice City (Keys, marais, Port Gellhorn, etc.) et y prendre une photo.",
+      "proof_hint": "Screenshot avec la mini-carte visible."
+    },
+    {
+      "id": "gta6_hard_1",
+      "game_id": "gta6",
+      "difficulty": "hard",
+      "title": "Gros coup",
+      "description": "Terminer une mission de braquage OU une course de rue en 1re position.",
+      "proof_hint": "Screenshot de l'écran de fin ou clip de l'arrivée."
+    },
+    {
+      "id": "splatoon_octo_1",
+      "game_id": "splatoon",
+      "difficulty": "easy",
+      "title": "Agent 8 en mission",
+      "description": "Terminer 3 stations (niveaux) de l'Octo Expansion de Splatoon 2.",
+      "proof_hint": "Screenshot de la carte du métro avec les stations validées."
+    },
+    {
+      "id": "splatoon_octo_2",
+      "game_id": "splatoon",
+      "difficulty": "medium",
+      "title": "Ticket doré",
+      "description": "Terminer une station de l'Octo Expansion avec l'arme recommandée la plus difficile (option la plus chère en CQ points) OU battre un boss de l'Octo Expansion.",
+      "proof_hint": "Screenshot de l'écran de station réussie."
+    },
+    {
+      "id": "splatoon_side_1",
+      "game_id": "splatoon",
+      "difficulty": "easy",
+      "title": "Premiers étages",
+      "description": "Atteindre l'étage 10 de la Tour de l'Ordre (DLC Splatoon 3).",
+      "proof_hint": "Screenshot de l'étage atteint."
+    },
+    {
+      "id": "splatoon_side_2",
+      "game_id": "splatoon",
+      "difficulty": "medium",
+      "title": "Puce bien choisie",
+      "description": "Atteindre l'étage 20 de la Tour de l'Ordre au cours d'une seule ascension.",
+      "proof_hint": "Screenshot de l'étage atteint."
+    },
+    {
+      "id": "splatoon_side_3",
+      "game_id": "splatoon",
+      "difficulty": "hard",
+      "title": "Sommet de la Tour",
+      "description": "Terminer une ascension complète de la Tour de l'Ordre (battre le boss du dernier étage) avec n'importe quelle palette.",
+      "proof_hint": "Screenshot de l'écran de fin d'ascension."
+    },
+    {
+      "id": "splatoon_hero_1",
+      "game_id": "splatoon",
+      "difficulty": "easy",
+      "title": "Mode Héros",
+      "description": "Terminer 3 niveaux du mode Héros / Solo (Splatoon 2 ou 3) que vous n'aviez jamais finis.",
+      "proof_hint": "Screenshot de la carte avec les niveaux validés."
+    },
+    {
+      "id": "cod_dmz_1",
+      "game_id": "cod",
+      "difficulty": "easy",
+      "title": "DMZ : Premier contrat",
+      "description": "Accomplir n'importe quel contrat en DMZ (que vous extrayiez ou non).",
+      "proof_hint": "Screenshot de la notification de contrat terminé."
+    },
+    {
+      "id": "cod_dmz_2",
+      "game_id": "cod",
+      "difficulty": "medium",
+      "title": "DMZ : Sortie chargée",
+      "description": "Extraire en DMZ avec au moins 1 contrat terminé ET un objet de valeur / clé dans le sac.",
+      "proof_hint": "Screenshot de l'écran d'extraction réussie."
+    },
+    {
+      "id": "cod_dmz_3",
+      "game_id": "cod",
+      "difficulty": "hard",
+      "title": "DMZ : Chasseur d'opérateurs",
+      "description": "Éliminer au moins 2 opérateurs ennemis ET extraire vivant dans la même partie DMZ.",
+      "proof_hint": "Screenshot du récap d'extraction avec les éliminations."
+    },
+    {
+      "id": "mario_kart_world_mk8_1",
+      "game_id": "mario_kart_world",
+      "difficulty": "easy",
+      "title": "MK8 : Coupe du dimanche",
+      "description": "Terminer une coupe du Grand Prix de Mario Kart 8 Deluxe en 150cc sur le podium.",
+      "proof_hint": "Screenshot du podium final."
+    },
+    {
+      "id": "mario_kart_world_mk8_2",
+      "game_id": "mario_kart_world",
+      "difficulty": "medium",
+      "title": "MK8 : Top 4 en ligne",
+      "description": "Terminer dans le Top 4 d'une course en ligne de Mario Kart 8 Deluxe (12 joueurs).",
+      "proof_hint": "Screenshot du classement de fin de course."
+    },
+    {
+      "id": "mario_kart_world_mk8_3",
+      "game_id": "mario_kart_world",
+      "difficulty": "medium",
+      "title": "Roi de la Bataille",
+      "description": "Gagner une manche de mode Bataille (Bataille de ballons, Chasse aux soleils, etc.) dans MK8 Deluxe ou MK World.",
+      "proof_hint": "Screenshot de l'écran de victoire de la bataille."
+    },
+    {
+      "id": "mario_kart_world_mk8_4",
+      "game_id": "mario_kart_world",
+      "difficulty": "hard",
+      "title": "MK8 : 200cc",
+      "description": "Terminer une coupe du Grand Prix de Mario Kart 8 Deluxe en 200cc (classement libre).",
+      "proof_hint": "Screenshot de l'écran de fin de coupe 200cc."
+    },
+    {
+      "id": "universal_gartic",
+      "game_id": "universal",
+      "difficulty": "easy",
+      "title": "Artiste incompris (Gartic Phone)",
+      "description": "Jouer une partie complète de Gartic Phone ou skribbl.io avec au moins 3 membres du Discord.",
+      "proof_hint": "Screenshot de l'album final ou du classement."
+    },
+    {
+      "id": "universal_skribbl_win",
+      "game_id": "universal",
+      "difficulty": "medium",
+      "title": "Pictionary du web",
+      "description": "Terminer 1er d'une partie de skribbl.io (au moins 3 joueurs).",
+      "proof_hint": "Screenshot du classement final."
+    },
+    {
+      "id": "universal_framed",
+      "game_id": "universal",
+      "difficulty": "easy",
+      "title": "Cinéphile (Framed)",
+      "description": "Trouver le film du jour sur Framed en 3 images maximum.",
+      "proof_hint": "Screenshot du résultat du jour."
+    },
+    {
+      "id": "overwatch_easy_1",
+      "game_id": "overwatch",
+      "difficulty": "easy",
+      "title": "Échauffement",
+      "description": "Gagner une partie en Partie rapide (Quick Play) avec n'importe quel héros.",
+      "proof_hint": "Screenshot de l'écran de fin / de victoire."
+    },
+    {
+      "id": "overwatch_easy_2",
+      "game_id": "overwatch",
+      "difficulty": "easy",
+      "title": "Polyvalent",
+      "description": "Jouer 3 parties dans la journée avec au moins 2 rôles différents (Tank, Dégâts, Soutien).",
+      "proof_hint": "Screenshots ou historique de carrière montrant les 3 parties."
+    },
+    {
+      "id": "overwatch_med_1",
+      "game_id": "overwatch",
+      "difficulty": "medium",
+      "title": "Infirmier de choc",
+      "description": "Soigner au moins 8 000 PV dans une seule partie en jouant Soutien.",
+      "proof_hint": "Screenshot du récap de fin de partie."
+    },
+    {
+      "id": "overwatch_med_2",
+      "game_id": "overwatch",
+      "difficulty": "medium",
+      "title": "Stadium",
+      "description": "Gagner une partie du mode Stadium.",
+      "proof_hint": "Screenshot de l'écran de fin / de victoire."
+    },
+    {
+      "id": "overwatch_med_3",
+      "game_id": "overwatch",
+      "difficulty": "medium",
+      "title": "Série de 2",
+      "description": "Gagner 2 parties d'affilée (Partie rapide, Compétitif ou Stadium).",
+      "proof_hint": "Screenshots ou historique de carrière."
+    },
+    {
+      "id": "overwatch_hard_1",
+      "game_id": "overwatch",
+      "difficulty": "hard",
+      "title": "Action de la partie",
+      "description": "Obtenir l'Action de la partie (Play of the Game) OU gagner une partie Compétitive.",
+      "proof_hint": "Clip de l'Action de la partie ou screenshot de victoire compétitive."
+    },
+    {
+      "id": "monster_hunter_easy_1",
+      "game_id": "monster_hunter",
+      "difficulty": "easy",
+      "title": "Chasse du jour",
+      "description": "Terminer une quête de chasse sur n'importe quel monstre.",
+      "proof_hint": "Screenshot de l'écran de fin / de victoire."
+    },
+    {
+      "id": "monster_hunter_easy_2",
+      "game_id": "monster_hunter",
+      "difficulty": "easy",
+      "title": "Bon appétit",
+      "description": "Cuisiner un repas au camp ou à la cuisine du Grill puis partir en chasse.",
+      "proof_hint": "Screenshot de la scène de repas."
+    },
+    {
+      "id": "monster_hunter_med_1",
+      "game_id": "monster_hunter",
+      "difficulty": "medium",
+      "title": "Capture",
+      "description": "Capturer un monstre (piège + tranquillisants) au lieu de le tuer.",
+      "proof_hint": "Screenshot de la quête terminée avec « Capturé »."
+    },
+    {
+      "id": "monster_hunter_med_2",
+      "game_id": "monster_hunter",
+      "difficulty": "medium",
+      "title": "Renfort",
+      "description": "Répondre à un signal de détresse (SOS) ou chasser avec au moins 1 autre membre du Discord et terminer la quête.",
+      "proof_hint": "Screenshot de l'écran de fin avec les chasseurs."
+    },
+    {
+      "id": "monster_hunter_med_3",
+      "game_id": "monster_hunter",
+      "difficulty": "medium",
+      "title": "Monstre aguerri",
+      "description": "Vaincre un monstre Aguerri (Tempered) ou plus fort.",
+      "proof_hint": "Screenshot de l'écran de fin."
+    },
+    {
+      "id": "monster_hunter_hard_1",
+      "game_id": "monster_hunter",
+      "difficulty": "hard",
+      "title": "Chasse express",
+      "description": "Vaincre un grand monstre en moins de 15 minutes (chrono de quête visible).",
+      "proof_hint": "Screenshot de l'écran de fin avec le temps."
+    },
+    {
+      "id": "bomb_rush_easy_1",
+      "game_id": "bomb_rush",
+      "difficulty": "easy",
+      "title": "Tagueur",
+      "description": "Poser 5 graffitis dans le même quartier.",
+      "proof_hint": "Screenshot du compteur de graffitis du quartier."
+    },
+    {
+      "id": "bomb_rush_easy_2",
+      "game_id": "bomb_rush",
+      "difficulty": "easy",
+      "title": "Nouveau style",
+      "description": "Débloquer une nouvelle tenue, un nouveau personnage ou une nouvelle musique.",
+      "proof_hint": "Screenshot de la notification ou du menu."
+    },
+    {
+      "id": "bomb_rush_med_1",
+      "game_id": "bomb_rush",
+      "difficulty": "medium",
+      "title": "Score Battle",
+      "description": "Gagner un Score Battle contre un crew rival.",
+      "proof_hint": "Screenshot de l'écran de fin / de victoire."
+    },
+    {
+      "id": "bomb_rush_med_2",
+      "game_id": "bomb_rush",
+      "difficulty": "medium",
+      "title": "Combo monstre",
+      "description": "Réaliser un combo d'au moins 100 000 points.",
+      "proof_hint": "Clip ou screenshot du score du combo."
+    },
+    {
+      "id": "bomb_rush_med_3",
+      "game_id": "bomb_rush",
+      "difficulty": "medium",
+      "title": "Course de rue",
+      "description": "Gagner une course (Race) contre un personnage du jeu.",
+      "proof_hint": "Screenshot de l'écran de fin / de victoire."
+    },
+    {
+      "id": "bomb_rush_hard_1",
+      "game_id": "bomb_rush",
+      "difficulty": "hard",
+      "title": "Chapitre bouclé",
+      "description": "Terminer un chapitre de l'histoire (battre le crew / le boss qui le clôture).",
+      "proof_hint": "Screenshot de l'écran de fin de chapitre."
+    },
+    {
+      "id": "golf_friends_easy_1",
+      "game_id": "golf_friends",
+      "difficulty": "easy",
+      "title": "Parcours complet",
+      "description": "Terminer un parcours de 18 trous avec au moins 1 autre joueur.",
+      "proof_hint": "Screenshot du tableau de score final."
+    },
+    {
+      "id": "golf_friends_easy_2",
+      "game_id": "golf_friends",
+      "difficulty": "easy",
+      "title": "Birdie",
+      "description": "Réussir au moins 1 birdie (1 sous le par) sur un trou.",
+      "proof_hint": "Screenshot du tableau de score."
+    },
+    {
+      "id": "golf_friends_med_1",
+      "game_id": "golf_friends",
+      "difficulty": "medium",
+      "title": "Sous le par",
+      "description": "Terminer un parcours de 9 ou 18 trous avec un score total sous le par.",
+      "proof_hint": "Screenshot du tableau de score final."
+    },
+    {
+      "id": "golf_friends_med_2",
+      "game_id": "golf_friends",
+      "difficulty": "medium",
+      "title": "Champion du salon",
+      "description": "Gagner un parcours complet contre au moins 2 autres joueurs.",
+      "proof_hint": "Screenshot du tableau de score final."
+    },
+    {
+      "id": "golf_friends_med_3",
+      "game_id": "golf_friends",
+      "difficulty": "medium",
+      "title": "Mode fun",
+      "description": "Terminer un parcours avec au moins 3 power-ups / options délirantes activés.",
+      "proof_hint": "Screenshot du lobby + tableau final."
+    },
+    {
+      "id": "golf_friends_hard_1",
+      "game_id": "golf_friends",
+      "difficulty": "hard",
+      "title": "Trou en un",
+      "description": "Réussir un trou en un (Hole in One) sur n'importe quel trou.",
+      "proof_hint": "Clip court du coup."
+    },
+    {
+      "id": "soulslike_easy_1",
+      "game_id": "soulslike",
+      "difficulty": "easy",
+      "title": "Premier sang",
+      "description": "Vaincre n'importe quel mini-boss ou boss de terrain que vous n'aviez jamais battu.",
+      "proof_hint": "Screenshot de « Ennemi vaincu » / Shinobi Execution."
+    },
+    {
+      "id": "soulslike_easy_2",
+      "game_id": "soulslike",
+      "difficulty": "easy",
+      "title": "Ninja furtif",
+      "description": "Sekiro : réaliser 5 exécutions furtives. Elden Ring : vaincre un ennemi avec une attaque critique de dos. Nightreign : survivre au premier jour.",
+      "proof_hint": "Clip court ou screenshot."
+    },
+    {
+      "id": "soulslike_med_1",
+      "game_id": "soulslike",
+      "difficulty": "medium",
+      "title": "Nuit survécue",
+      "description": "Nightreign : vaincre le boss de fin du 1er ou 2e jour. Sekiro : vaincre Gyoubu Oniwa. Elden Ring : vaincre Margit.",
+      "proof_hint": "Screenshot de « Ennemi vaincu »."
+    },
+    {
+      "id": "soulslike_med_2",
+      "game_id": "soulslike",
+      "difficulty": "medium",
+      "title": "Explorateur",
+      "description": "Elden Ring : terminer un donjon (catacombe, grotte, tunnel). Sekiro : obtenir un nouvel outil prothétique. Nightreign : terminer une expédition avec 2 coéquipiers.",
+      "proof_hint": "Screenshot du boss vaincu ou de l'objet obtenu."
+    },
+    {
+      "id": "soulslike_med_3",
+      "game_id": "soulslike",
+      "difficulty": "medium",
+      "title": "Parade parfaite",
+      "description": "Vaincre un boss en réalisant au moins 3 parades / déviations réussies sur ce combat.",
+      "proof_hint": "Clip court du combat."
+    },
+    {
+      "id": "soulslike_hard_1",
+      "game_id": "soulslike",
+      "difficulty": "hard",
+      "title": "Boss majeur",
+      "description": "Vaincre un boss principal de l'histoire jamais battu (Genichiro, Dame Papillon, Godrick, Rennala, Seigneur de la Nuit…).",
+      "proof_hint": "Screenshot de « Grand ennemi abattu » / « Shinobi Execution »."
+    },
+    {
+      "id": "zelda_easy_1",
+      "game_id": "zelda",
+      "difficulty": "easy",
+      "title": "Mélodie",
+      "description": "OoT Remake : apprendre un nouveau chant à l'ocarina. BotW/TotK : terminer un sanctuaire.",
+      "proof_hint": "Screenshot de la notification de chant / sanctuaire."
+    },
+    {
+      "id": "zelda_easy_2",
+      "game_id": "zelda",
+      "difficulty": "easy",
+      "title": "Pêcheur d'Hyrule",
+      "description": "Attraper un poisson à l'étang de pêche d'OoT OU cuisiner un plat à 3 ingrédients minimum dans BotW/TotK.",
+      "proof_hint": "Screenshot du poisson / du plat."
+    },
+    {
+      "id": "zelda_med_1",
+      "game_id": "zelda",
+      "difficulty": "medium",
+      "title": "Donjon bouclé",
+      "description": "Terminer un donjon complet (OoT Remake, Echoes of Wisdom, ou temple / créature divine de BotW/TotK).",
+      "proof_hint": "Screenshot du réceptacle de cœur ou de l'écran de boss vaincu."
+    },
+    {
+      "id": "zelda_med_2",
+      "game_id": "zelda",
+      "difficulty": "medium",
+      "title": "Collectionneur",
+      "description": "Trouver 3 Skulltulas d'or (OoT) OU 3 Korogus (BotW/TotK) dans la journée.",
+      "proof_hint": "Screenshot du compteur avant / après."
+    },
+    {
+      "id": "zelda_med_3",
+      "game_id": "zelda",
+      "difficulty": "medium",
+      "title": "Fragment de cœur",
+      "description": "Obtenir un fragment ou réceptacle de cœur (ou un orbe de lumière pour TotK).",
+      "proof_hint": "Screenshot de la notification."
+    },
+    {
+      "id": "zelda_hard_1",
+      "game_id": "zelda",
+      "difficulty": "hard",
+      "title": "Héros du temps",
+      "description": "OoT Remake : obtenir l'Épée de Légende. BotW/TotK : vaincre un Lynel.",
+      "proof_hint": "Screenshot ou clip du moment."
+    },
+    {
+      "id": "apex_easy_1",
+      "game_id": "apex",
+      "difficulty": "easy",
+      "title": "Top 10",
+      "description": "Terminer dans le Top 10 d'une partie Battle Royale.",
+      "proof_hint": "Screenshot de l'écran de fin avec le classement."
+    },
+    {
+      "id": "apex_easy_2",
+      "game_id": "apex",
+      "difficulty": "easy",
+      "title": "Ange gardien",
+      "description": "Réanimer ou ramener (balise) au moins 1 coéquipier dans une partie.",
+      "proof_hint": "Screenshot du récap de partie."
+    },
+    {
+      "id": "apex_med_1",
+      "game_id": "apex",
+      "difficulty": "medium",
+      "title": "Gros dégâts",
+      "description": "Infliger au moins 1 000 dégâts dans une partie Battle Royale.",
+      "proof_hint": "Screenshot du récap de partie."
+    },
+    {
+      "id": "apex_med_2",
+      "game_id": "apex",
+      "difficulty": "medium",
+      "title": "Top 3",
+      "description": "Terminer dans le Top 3 d'une partie Battle Royale.",
+      "proof_hint": "Screenshot de l'écran de fin."
+    },
+    {
+      "id": "apex_med_3",
+      "game_id": "apex",
+      "difficulty": "medium",
+      "title": "Mixtape",
+      "description": "Gagner une partie de Mixtape (Team Deathmatch, Contrôle ou Course aux armes).",
+      "proof_hint": "Screenshot de l'écran de fin / de victoire."
+    },
+    {
+      "id": "apex_hard_1",
+      "game_id": "apex",
+      "difficulty": "hard",
+      "title": "Champion",
+      "description": "Devenir Champion d'une partie Battle Royale OU faire Top 5 avec au moins 4 éliminations.",
+      "proof_hint": "Screenshot de l'écran de fin."
+    },
+    {
+      "id": "tomodachi_easy_1",
+      "game_id": "tomodachi",
+      "difficulty": "easy",
+      "title": "Nouvel habitant",
+      "description": "Créer un nouveau Mii (célébrité, pote du Discord…) et l'installer sur l'île.",
+      "proof_hint": "Screenshot du Mii dans son appartement."
+    },
+    {
+      "id": "tomodachi_easy_2",
+      "game_id": "tomodachi",
+      "difficulty": "easy",
+      "title": "Petit plaisir",
+      "description": "Offrir son plat préféré (ou un cadeau) à un Mii.",
+      "proof_hint": "Screenshot de la réaction du Mii."
+    },
+    {
+      "id": "tomodachi_med_1",
+      "game_id": "tomodachi",
+      "difficulty": "medium",
+      "title": "Coup de main",
+      "description": "Résoudre 5 problèmes / demandes de Miis dans la journée.",
+      "proof_hint": "Screenshots des demandes résolues."
+    },
+    {
+      "id": "tomodachi_med_2",
+      "game_id": "tomodachi",
+      "difficulty": "medium",
+      "title": "Nouvelle amitié",
+      "description": "Faire devenir amis 2 Miis qui ne se connaissaient pas.",
+      "proof_hint": "Screenshot de la scène d'amitié."
+    },
+    {
+      "id": "tomodachi_med_3",
+      "game_id": "tomodachi",
+      "difficulty": "medium",
+      "title": "Tube de l'été",
+      "description": "Organiser un concert ou un spectacle avec un Mii.",
+      "proof_hint": "Screenshot du concert."
+    },
+    {
+      "id": "tomodachi_hard_1",
+      "game_id": "tomodachi",
+      "difficulty": "hard",
+      "title": "Love story",
+      "description": "Assister à une déclaration d'amour réussie entre 2 Miis.",
+      "proof_hint": "Screenshot de la déclaration acceptée."
+    },
+    {
+      "id": "fighting_easy_1",
+      "game_id": "fighting",
+      "difficulty": "easy",
+      "title": "Dojo",
+      "description": "Terminer 5 Combo Trials / défis de combo avec n'importe quel personnage.",
+      "proof_hint": "Screenshot de la liste des trials validés."
+    },
+    {
+      "id": "fighting_easy_2",
+      "game_id": "fighting",
+      "difficulty": "easy",
+      "title": "Arcade",
+      "description": "Terminer le mode Arcade (ou Histoire d'un perso) avec n'importe quel personnage.",
+      "proof_hint": "Screenshot de l'écran de fin."
+    },
+    {
+      "id": "fighting_med_1",
+      "game_id": "fighting",
+      "difficulty": "medium",
+      "title": "Victoire en ligne",
+      "description": "Gagner un match en ligne (Casual, Battle Hub, Parc ou Classé).",
+      "proof_hint": "Screenshot de l'écran de victoire."
+    },
+    {
+      "id": "fighting_med_2",
+      "game_id": "fighting",
+      "difficulty": "medium",
+      "title": "Finish stylé",
+      "description": "Gagner un round en achevant l'adversaire avec une Super / Critical Art / Rage Art / Overdrive.",
+      "proof_hint": "Clip court du finish."
+    },
+    {
+      "id": "fighting_med_3",
+      "game_id": "fighting",
+      "difficulty": "medium",
+      "title": "Fight Club",
+      "description": "Jouer un FT3 (premier à 3 victoires) contre un membre du Discord, gagné ou perdu.",
+      "proof_hint": "Screenshot du lobby / des résultats."
+    },
+    {
+      "id": "fighting_hard_1",
+      "game_id": "fighting",
+      "difficulty": "hard",
+      "title": "Série classée",
+      "description": "Gagner 3 matchs classés dans la journée.",
+      "proof_hint": "Screenshot de l'historique de matchs."
+    },
+    {
+      "id": "genshin_easy_1",
+      "game_id": "genshin",
+      "difficulty": "easy",
+      "title": "Commissions",
+      "description": "Terminer les 4 commissions quotidiennes et récupérer la récompense auprès de Katheryne.",
+      "proof_hint": "Screenshot du menu des commissions validées."
+    },
+    {
+      "id": "genshin_easy_2",
+      "game_id": "genshin",
+      "difficulty": "easy",
+      "title": "Résine dépensée",
+      "description": "Dépenser au moins 80 de résine originelle (domaines, boss, fleurs).",
+      "proof_hint": "Screenshot du compteur de résine avant / après."
+    },
+    {
+      "id": "genshin_med_1",
+      "game_id": "genshin",
+      "difficulty": "medium",
+      "title": "Boss hebdo",
+      "description": "Vaincre un boss hebdomadaire (Stormterror, Childe, Azhdaha…).",
+      "proof_hint": "Screenshot de la récompense."
+    },
+    {
+      "id": "genshin_med_2",
+      "game_id": "genshin",
+      "difficulty": "medium",
+      "title": "Spirale ou Théâtre",
+      "description": "Obtenir au moins 3 étoiles supplémentaires dans l'Abîme spiralé, le Théâtre Imaginarium ou l'Assaut Stygien.",
+      "proof_hint": "Screenshot du compteur d'étoiles."
+    },
+    {
+      "id": "genshin_med_3",
+      "game_id": "genshin",
+      "difficulty": "medium",
+      "title": "Quête de légende",
+      "description": "Terminer un acte de quête d'histoire ou de quête de légende.",
+      "proof_hint": "Screenshot de la quête terminée."
+    },
+    {
+      "id": "genshin_hard_1",
+      "game_id": "genshin",
+      "difficulty": "hard",
+      "title": "Abîme 12",
+      "description": "Obtenir au moins 6 étoiles à l'étage 12 de l'Abîme spiralé OU terminer le Théâtre Imaginarium en difficulté maximale disponible.",
+      "proof_hint": "Screenshot du résultat."
+    },
+    {
+      "id": "hsr_easy_1",
+      "game_id": "hsr",
+      "difficulty": "easy",
+      "title": "Entraînement quotidien",
+      "description": "Atteindre 500 points d'activité de l'entraînement quotidien.",
+      "proof_hint": "Screenshot du menu d'entraînement quotidien."
+    },
+    {
+      "id": "hsr_easy_2",
+      "game_id": "hsr",
+      "difficulty": "easy",
+      "title": "Énergie investie",
+      "description": "Dépenser au moins 120 d'énergie de pionnier.",
+      "proof_hint": "Screenshot du compteur avant / après."
+    },
+    {
+      "id": "hsr_med_1",
+      "game_id": "hsr",
+      "difficulty": "medium",
+      "title": "Univers simulé",
+      "description": "Terminer une run d'Univers simulé / Univers divergent.",
+      "proof_hint": "Screenshot de l'écran de fin de run."
+    },
+    {
+      "id": "hsr_med_2",
+      "game_id": "hsr",
+      "difficulty": "medium",
+      "title": "Écho de guerre",
+      "description": "Vaincre un Écho de guerre (boss hebdomadaire).",
+      "proof_hint": "Screenshot de la récompense."
+    },
+    {
+      "id": "hsr_med_3",
+      "game_id": "hsr",
+      "difficulty": "medium",
+      "title": "Mémoire du chaos",
+      "description": "Obtenir au moins 3 étoiles supplémentaires en Mémoire du chaos, Fiction pure ou Ombre apocalyptique.",
+      "proof_hint": "Screenshot du compteur d'étoiles."
+    },
+    {
+      "id": "hsr_hard_1",
+      "game_id": "hsr",
+      "difficulty": "hard",
+      "title": "Fin de partie",
+      "description": "Obtenir 3 étoiles sur le dernier étage disponible de Mémoire du chaos, Fiction pure ou Ombre apocalyptique.",
+      "proof_hint": "Screenshot du résultat."
+    },
+    {
+      "id": "wuwa_easy_1",
+      "game_id": "wuwa",
+      "difficulty": "easy",
+      "title": "Activité du jour",
+      "description": "Atteindre 100 points d'activité quotidienne.",
+      "proof_hint": "Screenshot du guide quotidien."
+    },
+    {
+      "id": "wuwa_easy_2",
+      "game_id": "wuwa",
+      "difficulty": "easy",
+      "title": "Waveplates",
+      "description": "Dépenser au moins 120 Waveplates.",
+      "proof_hint": "Screenshot du compteur avant / après."
+    },
+    {
+      "id": "wuwa_med_1",
+      "game_id": "wuwa",
+      "difficulty": "medium",
+      "title": "Écho rare",
+      "description": "Absorber un écho de coût 4 (boss).",
+      "proof_hint": "Screenshot de l'écho obtenu."
+    },
+    {
+      "id": "wuwa_med_2",
+      "game_id": "wuwa",
+      "difficulty": "medium",
+      "title": "Boss hebdo",
+      "description": "Vaincre un boss hebdomadaire.",
+      "proof_hint": "Screenshot de la récompense."
+    },
+    {
+      "id": "wuwa_med_3",
+      "game_id": "wuwa",
+      "difficulty": "medium",
+      "title": "Tour d'Adversité",
+      "description": "Obtenir au moins 3 étoiles supplémentaires dans la Tour d'Adversité ou les Holo-batailles.",
+      "proof_hint": "Screenshot du compteur d'étoiles."
+    },
+    {
+      "id": "wuwa_hard_1",
+      "game_id": "wuwa",
+      "difficulty": "hard",
+      "title": "Holo-difficulté",
+      "description": "Vaincre un Hologramme tactique en difficulté V ou plus OU terminer l'étage le plus haut de la Tour d'Adversité.",
+      "proof_hint": "Screenshot du résultat."
+    },
+    {
+      "id": "mario_rabbids_easy_1",
+      "game_id": "mario_rabbids",
+      "difficulty": "easy",
+      "title": "Victoire tactique",
+      "description": "Gagner n'importe quel combat de l'histoire.",
+      "proof_hint": "Screenshot de l'écran de fin / de victoire."
+    },
+    {
+      "id": "mario_rabbids_easy_2",
+      "game_id": "mario_rabbids",
+      "difficulty": "easy",
+      "title": "Exploration",
+      "description": "Trouver un coffre caché ou terminer un défi d'exploration.",
+      "proof_hint": "Screenshot de l'objet obtenu."
+    },
+    {
+      "id": "mario_rabbids_med_1",
+      "game_id": "mario_rabbids",
+      "difficulty": "medium",
+      "title": "Parfait",
+      "description": "Gagner un combat avec la note « Parfait » (aucun héros K.-O., tours optimaux).",
+      "proof_hint": "Screenshot de l'écran de résultats."
+    },
+    {
+      "id": "mario_rabbids_med_2",
+      "game_id": "mario_rabbids",
+      "difficulty": "medium",
+      "title": "Combo de glisse",
+      "description": "Éliminer 2 ennemis dans le même tour avec un seul héros.",
+      "proof_hint": "Clip court ou screenshot."
+    },
+    {
+      "id": "mario_rabbids_med_3",
+      "game_id": "mario_rabbids",
+      "difficulty": "medium",
+      "title": "Quête annexe",
+      "description": "Terminer une quête annexe / un défi de combat optionnel.",
+      "proof_hint": "Screenshot de la quête validée."
+    },
+    {
+      "id": "mario_rabbids_hard_1",
+      "game_id": "mario_rabbids",
+      "difficulty": "hard",
+      "title": "Boss du monde",
+      "description": "Vaincre un boss de monde (ou mini-boss majeur) jamais battu.",
+      "proof_hint": "Screenshot de l'écran de victoire."
+    },
+    {
+      "id": "ring_fit_easy_1",
+      "game_id": "ring_fit",
+      "difficulty": "easy",
+      "title": "Échauffement",
+      "description": "Faire une séance d'au moins 15 minutes (temps d'exercice réel).",
+      "proof_hint": "Screenshot du récap de séance."
+    },
+    {
+      "id": "ring_fit_easy_2",
+      "game_id": "ring_fit",
+      "difficulty": "easy",
+      "title": "Mini-jeu",
+      "description": "Obtenir au moins le rang A sur un mini-jeu.",
+      "proof_hint": "Screenshot du résultat."
+    },
+    {
+      "id": "ring_fit_med_1",
+      "game_id": "ring_fit",
+      "difficulty": "medium",
+      "title": "Brûleur",
+      "description": "Brûler au moins 80 kcal en une séance.",
+      "proof_hint": "Screenshot du récap de séance."
+    },
+    {
+      "id": "ring_fit_med_2",
+      "game_id": "ring_fit",
+      "difficulty": "medium",
+      "title": "Niveau validé",
+      "description": "Terminer 3 niveaux du mode Aventure.",
+      "proof_hint": "Screenshot de la carte."
+    },
+    {
+      "id": "ring_fit_med_3",
+      "game_id": "ring_fit",
+      "difficulty": "medium",
+      "title": "Combat de boss",
+      "description": "Vaincre un boss (Dragaux ou autre) en mode Aventure.",
+      "proof_hint": "Screenshot de l'écran de victoire."
+    },
+    {
+      "id": "ring_fit_hard_1",
+      "game_id": "ring_fit",
+      "difficulty": "hard",
+      "title": "Sportif de l'année",
+      "description": "Faire une séance d'au moins 30 minutes de temps d'exercice réel.",
+      "proof_hint": "Screenshot du récap de séance."
+    },
+    {
+      "id": "final_fantasy_easy_1",
+      "game_id": "final_fantasy",
+      "difficulty": "easy",
+      "title": "Victoire",
+      "description": "Remporter 10 combats dans n'importe quel Final Fantasy (ou une roulette de donjon dans FFXIV).",
+      "proof_hint": "Screenshot de la fin du dernier combat ou de la roulette."
+    },
+    {
+      "id": "final_fantasy_easy_2",
+      "game_id": "final_fantasy",
+      "difficulty": "easy",
+      "title": "Quête annexe",
+      "description": "Terminer une quête annexe / un contrat de chasse.",
+      "proof_hint": "Screenshot de la quête terminée."
+    },
+    {
+      "id": "final_fantasy_med_1",
+      "game_id": "final_fantasy",
+      "difficulty": "medium",
+      "title": "Mini-jeu culte",
+      "description": "Gagner une partie de Triple Triad, Queen's Blood, Blitzball ou d'un mini-jeu de cartes.",
+      "proof_hint": "Screenshot de l'écran de fin / de victoire."
+    },
+    {
+      "id": "final_fantasy_med_2",
+      "game_id": "final_fantasy",
+      "difficulty": "medium",
+      "title": "Donjon",
+      "description": "Terminer un donjon ou un chapitre de l'histoire.",
+      "proof_hint": "Screenshot de la fin du donjon / chapitre."
+    },
+    {
+      "id": "final_fantasy_med_3",
+      "game_id": "final_fantasy",
+      "difficulty": "medium",
+      "title": "Invocation",
+      "description": "Utiliser une Invocation / Limit Break pour achever un boss ou un groupe d'ennemis.",
+      "proof_hint": "Clip court ou screenshot."
+    },
+    {
+      "id": "final_fantasy_hard_1",
+      "game_id": "final_fantasy",
+      "difficulty": "hard",
+      "title": "Boss principal",
+      "description": "Vaincre un boss principal de l'histoire jamais battu (ou un Défi / Trial dans FFXIV).",
+      "proof_hint": "Screenshot de l'écran de victoire."
+    },
+    {
+      "id": "smash_easy_1",
+      "game_id": "smash",
+      "difficulty": "easy",
+      "title": "Mode Classique",
+      "description": "Terminer le mode Classique avec un personnage (intensité libre).",
+      "proof_hint": "Screenshot de l'écran de fin."
+    },
+    {
+      "id": "smash_easy_2",
+      "game_id": "smash",
+      "difficulty": "easy",
+      "title": "Esprit capturé",
+      "description": "Gagner 3 combats d'esprits sur le Tableau des esprits.",
+      "proof_hint": "Screenshot des esprits obtenus."
+    },
+    {
+      "id": "smash_med_1",
+      "game_id": "smash",
+      "difficulty": "medium",
+      "title": "Victoire en ligne",
+      "description": "Gagner un match en ligne en 1v1 (Rapide ou Arène).",
+      "proof_hint": "Screenshot de l'écran de fin / de victoire."
+    },
+    {
+      "id": "smash_med_2",
+      "game_id": "smash",
+      "difficulty": "medium",
+      "title": "Classique 5.0",
+      "description": "Terminer le mode Classique à l'intensité 5.0 ou plus.",
+      "proof_hint": "Screenshot de l'intensité finale."
+    },
+    {
+      "id": "smash_med_3",
+      "game_id": "smash",
+      "difficulty": "medium",
+      "title": "Soirée Smash",
+      "description": "Jouer au moins 5 matchs contre des membres du Discord (local ou arène).",
+      "proof_hint": "Screenshot de l'arène ou des résultats."
+    },
+    {
+      "id": "smash_hard_1",
+      "game_id": "smash",
+      "difficulty": "hard",
+      "title": "Série en ligne",
+      "description": "Gagner 3 matchs en ligne d'affilée OU terminer le mode Classique à l'intensité 8.0+.",
+      "proof_hint": "Screenshot de l'écran de fin."
+    },
+    {
+      "id": "rayman_easy_1",
+      "game_id": "rayman",
+      "difficulty": "easy",
+      "title": "Sauveteur",
+      "description": "Terminer un niveau en libérant tous les Ptizêtres (Teensies).",
+      "proof_hint": "Screenshot de l'écran de fin de niveau."
+    },
+    {
+      "id": "rayman_easy_2",
+      "game_id": "rayman",
+      "difficulty": "easy",
+      "title": "Défi du jour",
+      "description": "Participer à un défi quotidien ou hebdomadaire en ligne.",
+      "proof_hint": "Screenshot du score."
+    },
+    {
+      "id": "rayman_med_1",
+      "game_id": "rayman",
+      "difficulty": "medium",
+      "title": "Coupe d'or",
+      "description": "Obtenir la coupe d'or (Lums max) sur un niveau.",
+      "proof_hint": "Screenshot de l'écran de fin de niveau."
+    },
+    {
+      "id": "rayman_med_2",
+      "game_id": "rayman",
+      "difficulty": "medium",
+      "title": "Niveau musical",
+      "description": "Terminer un niveau musical.",
+      "proof_hint": "Screenshot de l'écran de fin."
+    },
+    {
+      "id": "rayman_med_3",
+      "game_id": "rayman",
+      "difficulty": "medium",
+      "title": "Coop",
+      "description": "Terminer 3 niveaux en coop avec un membre du Discord.",
+      "proof_hint": "Screenshot de l'écran de fin."
+    },
+    {
+      "id": "rayman_hard_1",
+      "game_id": "rayman",
+      "difficulty": "hard",
+      "title": "Invasion",
+      "description": "Terminer un niveau « Invasion » ou un niveau 8-bit.",
+      "proof_hint": "Screenshot de l'écran de fin."
+    },
+    {
+      "id": "pico_park_easy_1",
+      "game_id": "pico_park",
+      "difficulty": "easy",
+      "title": "Clé trouvée",
+      "description": "Terminer 3 niveaux avec au moins 1 autre membre du Discord.",
+      "proof_hint": "Screenshot de la sélection de niveaux."
+    },
+    {
+      "id": "pico_park_easy_2",
+      "game_id": "pico_park",
+      "difficulty": "easy",
+      "title": "Tous ensemble",
+      "description": "Terminer un niveau à au moins 4 joueurs.",
+      "proof_hint": "Screenshot de l'écran de fin / de victoire."
+    },
+    {
+      "id": "pico_park_med_1",
+      "game_id": "pico_park",
+      "difficulty": "medium",
+      "title": "Monde terminé",
+      "description": "Terminer tous les niveaux d'un monde.",
+      "proof_hint": "Screenshot de la sélection de niveaux."
+    },
+    {
+      "id": "pico_park_med_2",
+      "game_id": "pico_park",
+      "difficulty": "medium",
+      "title": "Battle",
+      "description": "Jouer une partie du mode Battle / mini-jeux à au moins 3.",
+      "proof_hint": "Screenshot de l'écran de fin / de victoire."
+    },
+    {
+      "id": "pico_park_med_3",
+      "game_id": "pico_park",
+      "difficulty": "medium",
+      "title": "Sans dispute",
+      "description": "Terminer un niveau en moins de 5 minutes à 3 joueurs ou plus.",
+      "proof_hint": "Screenshot du chrono."
+    },
+    {
+      "id": "pico_park_hard_1",
+      "game_id": "pico_park",
+      "difficulty": "hard",
+      "title": "Fin du jeu",
+      "description": "Terminer le dernier niveau d'un monde (ou du mode Endless/Extra).",
+      "proof_hint": "Screenshot de l'écran de fin / de victoire."
+    },
+    {
+      "id": "slime_rancher_easy_1",
+      "game_id": "slime_rancher",
+      "difficulty": "easy",
+      "title": "Fermier",
+      "description": "Gagner au moins 1 000 newbucks dans la journée.",
+      "proof_hint": "Screenshot du compteur avant / après."
+    },
+    {
+      "id": "slime_rancher_easy_2",
+      "game_id": "slime_rancher",
+      "difficulty": "easy",
+      "title": "Nouvelle espèce",
+      "description": "Aspirer une espèce de slime que vous n'aviez pas encore.",
+      "proof_hint": "Screenshot du Slimepédia."
+    },
+    {
+      "id": "slime_rancher_med_1",
+      "game_id": "slime_rancher",
+      "difficulty": "medium",
+      "title": "Largo",
+      "description": "Créer un slime Largo (2 plorts différents).",
+      "proof_hint": "Screenshot de l'écran de fin / de victoire."
+    },
+    {
+      "id": "slime_rancher_med_2",
+      "game_id": "slime_rancher",
+      "difficulty": "medium",
+      "title": "Agrandissement",
+      "description": "Acheter une amélioration de ranch ou d'équipement.",
+      "proof_hint": "Screenshot de l'amélioration."
+    },
+    {
+      "id": "slime_rancher_med_3",
+      "game_id": "slime_rancher",
+      "difficulty": "medium",
+      "title": "Nouvelle zone",
+      "description": "Débloquer ou visiter une nouvelle zone.",
+      "proof_hint": "Screenshot de la zone."
+    },
+    {
+      "id": "slime_rancher_hard_1",
+      "game_id": "slime_rancher",
+      "difficulty": "hard",
+      "title": "Gordo",
+      "description": "Faire exploser un slime Gordo.",
+      "proof_hint": "Clip court ou screenshot."
+    },
+    {
+      "id": "subnautica_easy_1",
+      "game_id": "subnautica",
+      "difficulty": "easy",
+      "title": "Plongeur",
+      "description": "Fabriquer un nouvel outil ou équipement (glisseur, palmes, scanner…).",
+      "proof_hint": "Screenshot de l'objet fabriqué."
+    },
+    {
+      "id": "subnautica_easy_2",
+      "game_id": "subnautica",
+      "difficulty": "easy",
+      "title": "Scanner",
+      "description": "Scanner 5 nouvelles espèces ou fragments.",
+      "proof_hint": "Screenshot de la base de données."
+    },
+    {
+      "id": "subnautica_med_1",
+      "game_id": "subnautica",
+      "difficulty": "medium",
+      "title": "Habitat",
+      "description": "Construire une base avec au moins 2 modules.",
+      "proof_hint": "Screenshot de la base."
+    },
+    {
+      "id": "subnautica_med_2",
+      "game_id": "subnautica",
+      "difficulty": "medium",
+      "title": "Profondeurs",
+      "description": "Atteindre 200 m de profondeur.",
+      "proof_hint": "Screenshot avec la jauge de profondeur."
+    },
+    {
+      "id": "subnautica_med_3",
+      "game_id": "subnautica",
+      "difficulty": "medium",
+      "title": "Véhicule",
+      "description": "Construire un véhicule (Seamoth, Seatruck, ou véhicule de Subnautica 2).",
+      "proof_hint": "Screenshot du véhicule."
+    },
+    {
+      "id": "subnautica_hard_1",
+      "game_id": "subnautica",
+      "difficulty": "hard",
+      "title": "Abysses",
+      "description": "Atteindre 500 m de profondeur OU construire le Cyclope / l'exosquelette PRAWN.",
+      "proof_hint": "Screenshot avec la profondeur ou le véhicule."
+    },
+    {
+      "id": "ea_fc_easy_1",
+      "game_id": "ea_fc",
+      "difficulty": "easy",
+      "title": "Coup d'envoi",
+      "description": "Gagner un match en Coup d'envoi, Rush ou Clubs (n'importe quelle difficulté).",
+      "proof_hint": "Screenshot du score final."
+    },
+    {
+      "id": "ea_fc_easy_2",
+      "game_id": "ea_fc",
+      "difficulty": "easy",
+      "title": "Buteur",
+      "description": "Marquer au moins 2 buts dans un même match.",
+      "proof_hint": "Screenshot du score final."
+    },
+    {
+      "id": "ea_fc_med_1",
+      "game_id": "ea_fc",
+      "difficulty": "medium",
+      "title": "Clean sheet",
+      "description": "Gagner un match sans encaisser de but (difficulté Pro ou plus, ou en ligne).",
+      "proof_hint": "Screenshot du score final."
+    },
+    {
+      "id": "ea_fc_med_2",
+      "game_id": "ea_fc",
+      "difficulty": "medium",
+      "title": "Ultimate Team",
+      "description": "Gagner un match de Squad Battles ou de Rivals en Ultimate Team.",
+      "proof_hint": "Screenshot du score final."
+    },
+    {
+      "id": "ea_fc_med_3",
+      "game_id": "ea_fc",
+      "difficulty": "medium",
+      "title": "Coup du chapeau",
+      "description": "Réaliser un triplé avec le même joueur.",
+      "proof_hint": "Screenshot des stats du match."
+    },
+    {
+      "id": "ea_fc_hard_1",
+      "game_id": "ea_fc",
+      "difficulty": "hard",
+      "title": "Victoire en ligne",
+      "description": "Gagner un match en ligne (Rivals, Saisons, Rush ou Clubs) par au moins 2 buts d'écart.",
+      "proof_hint": "Screenshot du score final."
+    },
+    {
+      "id": "super_mario_easy_1",
+      "game_id": "super_mario",
+      "difficulty": "easy",
+      "title": "Étoiles du jour",
+      "description": "Récupérer 3 Étoiles (64), 5 Lunes (Odyssey) ou 3 Graines prodige (Wonder) que vous n'aviez pas.",
+      "proof_hint": "Screenshot du compteur avant / après."
+    },
+    {
+      "id": "super_mario_easy_2",
+      "game_id": "super_mario",
+      "difficulty": "easy",
+      "title": "Niveau terminé",
+      "description": "Terminer un niveau / royaume / monde jamais fini.",
+      "proof_hint": "Screenshot de l'écran de fin / de victoire."
+    },
+    {
+      "id": "super_mario_med_1",
+      "game_id": "super_mario",
+      "difficulty": "medium",
+      "title": "100 pièces",
+      "description": "Mario 64 : obtenir l'étoile des 100 pièces d'un niveau. Odyssey / Wonder : récupérer toutes les pièces violettes / médailles d'un niveau.",
+      "proof_hint": "Screenshot de l'écran de fin / de victoire."
+    },
+    {
+      "id": "super_mario_med_2",
+      "game_id": "super_mario",
+      "difficulty": "medium",
+      "title": "Bowser",
+      "description": "Vaincre un combat de Bowser (ou boss de monde dans Wonder / Odyssey).",
+      "proof_hint": "Screenshot de l'écran de fin / de victoire."
+    },
+    {
+      "id": "super_mario_med_3",
+      "game_id": "super_mario",
+      "difficulty": "medium",
+      "title": "Course à l'étoile",
+      "description": "Mario 64 : obtenir une étoile en moins de 2 minutes (chrono IGT ou vidéo). Wonder : terminer un niveau sans prendre de dégât.",
+      "proof_hint": "Clip ou screenshot."
+    },
+    {
+      "id": "super_mario_hard_1",
+      "game_id": "super_mario",
+      "difficulty": "hard",
+      "title": "Collectionneur",
+      "description": "Mario 64 : atteindre 50 étoiles au total. Odyssey : 300 lunes. Wonder : terminer un niveau Spécial.",
+      "proof_hint": "Screenshot du compteur."
+    },
+    {
+      "id": "clair_obscur_easy_1",
+      "game_id": "clair_obscur",
+      "difficulty": "easy",
+      "title": "Parade",
+      "description": "Réussir 5 parades parfaites dans un même combat.",
+      "proof_hint": "Clip court du combat."
+    },
+    {
+      "id": "clair_obscur_easy_2",
+      "game_id": "clair_obscur",
+      "difficulty": "easy",
+      "title": "Gestral",
+      "description": "Terminer un défi ou un mini-jeu de la Plage des Gestrals (ou tout mini-jeu annexe).",
+      "proof_hint": "Screenshot de l'écran de fin / de victoire."
+    },
+    {
+      "id": "clair_obscur_med_1",
+      "game_id": "clair_obscur",
+      "difficulty": "medium",
+      "title": "Nevron chromatique",
+      "description": "Vaincre un Nevron chromatique.",
+      "proof_hint": "Screenshot de l'écran de fin / de victoire."
+    },
+    {
+      "id": "clair_obscur_med_2",
+      "game_id": "clair_obscur",
+      "difficulty": "medium",
+      "title": "Contre-attaque",
+      "description": "Vaincre un boss en réussissant au moins 1 contre-attaque de groupe (parade de toute la séquence).",
+      "proof_hint": "Clip court du combat."
+    },
+    {
+      "id": "clair_obscur_med_3",
+      "game_id": "clair_obscur",
+      "difficulty": "medium",
+      "title": "Expédition",
+      "description": "Terminer une nouvelle zone principale de l'histoire.",
+      "proof_hint": "Screenshot de l'écran de fin / de victoire."
+    },
+    {
+      "id": "clair_obscur_hard_1",
+      "game_id": "clair_obscur",
+      "difficulty": "hard",
+      "title": "Boss majeur",
+      "description": "Vaincre un boss majeur de l'histoire jamais battu (Axon ou fin d'Acte).",
+      "proof_hint": "Screenshot de l'écran de fin / de victoire."
+    },
+    {
+      "id": "undertale_easy_1",
+      "game_id": "undertale",
+      "difficulty": "easy",
+      "title": "Pacifiste",
+      "description": "Épargner 5 monstres dans la journée (Undertale) ou recruter 3 ennemis (Deltarune).",
+      "proof_hint": "Screenshot des monstres épargnés / recrutés."
+    },
+    {
+      "id": "undertale_easy_2",
+      "game_id": "undertale",
+      "difficulty": "easy",
+      "title": "Blagueur",
+      "description": "Undertale : faire la rencontre de Sans. Deltarune : terminer une salle de puzzle.",
+      "proof_hint": "Screenshot de l'écran de fin / de victoire."
+    },
+    {
+      "id": "undertale_med_1",
+      "game_id": "undertale",
+      "difficulty": "medium",
+      "title": "Combat de boss",
+      "description": "Vaincre ou épargner un boss (Toriel, Papyrus, Lancer, Jevil, Spamton…).",
+      "proof_hint": "Screenshot de l'écran de fin / de victoire."
+    },
+    {
+      "id": "undertale_med_2",
+      "game_id": "undertale",
+      "difficulty": "medium",
+      "title": "Chapitre",
+      "description": "Terminer un chapitre de Deltarune ou une zone d'Undertale (Ruines, Snowdin, Waterfall…).",
+      "proof_hint": "Screenshot de l'écran de fin / de victoire."
+    },
+    {
+      "id": "undertale_med_3",
+      "game_id": "undertale",
+      "difficulty": "medium",
+      "title": "Secret",
+      "description": "Trouver un boss / combat secret (Jevil, Spamton NEO, Mettaton EX…) ou un objet secret.",
+      "proof_hint": "Screenshot de l'écran de fin / de victoire."
+    },
+    {
+      "id": "undertale_hard_1",
+      "game_id": "undertale",
+      "difficulty": "hard",
+      "title": "Grand final",
+      "description": "Terminer une fin d'Undertale (Neutre, Pacifiste) OU vaincre un boss secret de Deltarune.",
+      "proof_hint": "Screenshot de l'écran de fin / de victoire."
+    },
+    {
+      "id": "cult_lamb_easy_1",
+      "game_id": "cult_lamb",
+      "difficulty": "easy",
+      "title": "Croisade",
+      "description": "Terminer une croisade (atteindre le boss de fin ou ressortir vivant).",
+      "proof_hint": "Screenshot de l'écran de fin / de victoire."
+    },
+    {
+      "id": "cult_lamb_easy_2",
+      "game_id": "cult_lamb",
+      "difficulty": "easy",
+      "title": "Nouvel adepte",
+      "description": "Recruter un nouvel adepte dans votre culte.",
+      "proof_hint": "Screenshot de l'écran de fin / de victoire."
+    },
+    {
+      "id": "cult_lamb_med_1",
+      "game_id": "cult_lamb",
+      "difficulty": "medium",
+      "title": "Rituel",
+      "description": "Accomplir un rituel (Festin, Sacrifice, Mariage…).",
+      "proof_hint": "Screenshot de l'écran de fin / de victoire."
+    },
+    {
+      "id": "cult_lamb_med_2",
+      "game_id": "cult_lamb",
+      "difficulty": "medium",
+      "title": "Osselets",
+      "description": "Gagner une partie d'Osselets (Knucklebones) contre un PNJ.",
+      "proof_hint": "Screenshot de l'écran de fin / de victoire."
+    },
+    {
+      "id": "cult_lamb_med_3",
+      "game_id": "cult_lamb",
+      "difficulty": "medium",
+      "title": "Prospérité",
+      "description": "Construire un nouveau bâtiment dans votre culte.",
+      "proof_hint": "Screenshot de l'écran de fin / de victoire."
+    },
+    {
+      "id": "cult_lamb_hard_1",
+      "game_id": "cult_lamb",
+      "difficulty": "hard",
+      "title": "Évêque déchu",
+      "description": "Vaincre un des Évêques de l'Ancienne Foi (ou un boss de zone jamais battu).",
+      "proof_hint": "Screenshot de l'écran de fin / de victoire."
+    },
+    {
+      "id": "among_us_easy_1",
+      "game_id": "among_us",
+      "difficulty": "easy",
+      "title": "Bon équipier",
+      "description": "Terminer toutes ses tâches en tant que Crewmate dans une partie.",
+      "proof_hint": "Screenshot de l'écran de fin / de victoire."
+    },
+    {
+      "id": "among_us_easy_2",
+      "game_id": "among_us",
+      "difficulty": "easy",
+      "title": "Soirée Among",
+      "description": "Jouer 3 parties dans un lobby avec au moins 3 membres du Discord.",
+      "proof_hint": "Screenshot du lobby."
+    },
+    {
+      "id": "among_us_med_1",
+      "game_id": "among_us",
+      "difficulty": "medium",
+      "title": "Détective",
+      "description": "Gagner une partie en tant que Crewmate en ayant voté pour l'imposteur éjecté.",
+      "proof_hint": "Screenshot de l'écran de fin / de victoire."
+    },
+    {
+      "id": "among_us_med_2",
+      "game_id": "among_us",
+      "difficulty": "medium",
+      "title": "Rôle spécial",
+      "description": "Gagner une partie avec un rôle spécial (Shérif, Ingénieur, Ange gardien, Scientifique…).",
+      "proof_hint": "Screenshot de l'écran de fin / de victoire."
+    },
+    {
+      "id": "among_us_med_3",
+      "game_id": "among_us",
+      "difficulty": "medium",
+      "title": "Survivant",
+      "description": "Survivre jusqu'à la fin d'une partie sans être tué ni éjecté.",
+      "proof_hint": "Screenshot de l'écran de fin / de victoire."
+    },
+    {
+      "id": "among_us_hard_1",
+      "game_id": "among_us",
+      "difficulty": "hard",
+      "title": "Imposteur",
+      "description": "Gagner une partie en tant qu'Imposteur.",
+      "proof_hint": "Screenshot de l'écran de fin / de victoire."
+    },
+    {
+      "id": "nintendo_land_easy_1",
+      "game_id": "nintendo_land",
+      "difficulty": "easy",
+      "title": "Visiteur",
+      "description": "Jouer à 3 attractions différentes.",
+      "proof_hint": "Screenshot ou photo des attractions."
+    },
+    {
+      "id": "nintendo_land_easy_2",
+      "game_id": "nintendo_land",
+      "difficulty": "easy",
+      "title": "Mario Chase",
+      "description": "Gagner une partie de Mario Chase (Course-poursuite Mario) en multi local.",
+      "proof_hint": "Screenshot de l'écran de fin / de victoire."
+    },
+    {
+      "id": "nintendo_land_med_1",
+      "game_id": "nintendo_land",
+      "difficulty": "medium",
+      "title": "Médaille",
+      "description": "Obtenir au moins une médaille / un tampon nouveau dans une attraction solo.",
+      "proof_hint": "Screenshot de l'écran de fin / de victoire."
+    },
+    {
+      "id": "nintendo_land_med_2",
+      "game_id": "nintendo_land",
+      "difficulty": "medium",
+      "title": "Animal Crossing Sweet Day",
+      "description": "Gagner une partie d'Animal Crossing : Sweet Day (Goûter de la jungle).",
+      "proof_hint": "Screenshot de l'écran de fin / de victoire."
+    },
+    {
+      "id": "nintendo_land_med_3",
+      "game_id": "nintendo_land",
+      "difficulty": "medium",
+      "title": "Zelda Battle Quest",
+      "description": "Terminer un niveau de Zelda Battle Quest.",
+      "proof_hint": "Screenshot de l'écran de fin / de victoire."
+    },
+    {
+      "id": "nintendo_land_hard_1",
+      "game_id": "nintendo_land",
+      "difficulty": "hard",
+      "title": "Donkey Kong's Crash Course",
+      "description": "Atteindre le 5e checkpoint de Donkey Kong's Crash Course.",
+      "proof_hint": "Screenshot de l'écran de fin / de victoire."
+    },
+    {
+      "id": "sims_easy_1",
+      "game_id": "sims",
+      "difficulty": "easy",
+      "title": "Promotion",
+      "description": "Obtenir une promotion dans une carrière.",
+      "proof_hint": "Screenshot de la notification."
+    },
+    {
+      "id": "sims_easy_2",
+      "game_id": "sims",
+      "difficulty": "easy",
+      "title": "Fête",
+      "description": "Organiser une fête et obtenir au moins la médaille de bronze.",
+      "proof_hint": "Screenshot de l'écran de fin / de victoire."
+    },
+    {
+      "id": "sims_med_1",
+      "game_id": "sims",
+      "difficulty": "medium",
+      "title": "Compétent",
+      "description": "Monter une compétence au niveau 5 (ou gagner 2 niveaux dans la journée).",
+      "proof_hint": "Screenshot du panneau des compétences."
+    },
+    {
+      "id": "sims_med_2",
+      "game_id": "sims",
+      "difficulty": "medium",
+      "title": "Architecte",
+      "description": "Construire une maison complète (au moins 4 pièces meublées) depuis un terrain vide.",
+      "proof_hint": "Screenshots de la maison."
+    },
+    {
+      "id": "sims_med_3",
+      "game_id": "sims",
+      "difficulty": "medium",
+      "title": "Romance",
+      "description": "Faire passer 2 Sims au statut de partenaires / fiancés.",
+      "proof_hint": "Screenshot de la relation."
+    },
+    {
+      "id": "sims_hard_1",
+      "game_id": "sims",
+      "difficulty": "hard",
+      "title": "Aspiration",
+      "description": "Terminer un palier d'aspiration complet (tous les objectifs d'un niveau).",
+      "proof_hint": "Screenshot de l'aspiration."
+    },
+    {
+      "id": "stardew_easy_1",
+      "game_id": "stardew",
+      "difficulty": "easy",
+      "title": "Expédition",
+      "description": "Expédier au moins 1 000 g de marchandises en une journée.",
+      "proof_hint": "Screenshot du résumé d'expédition."
+    },
+    {
+      "id": "stardew_easy_2",
+      "game_id": "stardew",
+      "difficulty": "easy",
+      "title": "Pêcheur",
+      "description": "Attraper 3 poissons différents dans la journée.",
+      "proof_hint": "Screenshot de l'inventaire."
+    },
+    {
+      "id": "stardew_med_1",
+      "game_id": "stardew",
+      "difficulty": "medium",
+      "title": "Lot",
+      "description": "Compléter un lot (bundle) du Centre communautaire.",
+      "proof_hint": "Screenshot du lot complété."
+    },
+    {
+      "id": "stardew_med_2",
+      "game_id": "stardew",
+      "difficulty": "medium",
+      "title": "Mineur",
+      "description": "Atteindre un nouveau palier de la mine (tous les 10 étages) ou de la caverne du Crâne.",
+      "proof_hint": "Screenshot de l'étage."
+    },
+    {
+      "id": "stardew_med_3",
+      "game_id": "stardew",
+      "difficulty": "medium",
+      "title": "Ami du village",
+      "description": "Monter l'amitié d'un villageois d'au moins 1 cœur dans la journée.",
+      "proof_hint": "Screenshot avant / après."
+    },
+    {
+      "id": "stardew_hard_1",
+      "game_id": "stardew",
+      "difficulty": "hard",
+      "title": "Pièce complète",
+      "description": "Terminer une pièce entière du Centre communautaire OU atteindre l'étage 120 de la mine.",
+      "proof_hint": "Screenshot de l'écran de fin / de victoire."
+    },
+    {
+      "id": "hollow_knight_easy_1",
+      "game_id": "hollow_knight",
+      "difficulty": "easy",
+      "title": "Explorateur",
+      "description": "Acheter ou compléter la carte d'une nouvelle zone.",
+      "proof_hint": "Screenshot de la carte."
+    },
+    {
+      "id": "hollow_knight_easy_2",
+      "game_id": "hollow_knight",
+      "difficulty": "easy",
+      "title": "Collecte",
+      "description": "Obtenir un nouveau charme, outil ou fragment de masque.",
+      "proof_hint": "Screenshot de l'écran de fin / de victoire."
+    },
+    {
+      "id": "hollow_knight_med_1",
+      "game_id": "hollow_knight",
+      "difficulty": "medium",
+      "title": "Boss",
+      "description": "Vaincre un boss jamais battu.",
+      "proof_hint": "Screenshot de l'écran de fin / de victoire."
+    },
+    {
+      "id": "hollow_knight_med_2",
+      "game_id": "hollow_knight",
+      "difficulty": "medium",
+      "title": "Quête",
+      "description": "Terminer une quête / requête de PNJ (Silksong) ou libérer 5 larves (Hollow Knight).",
+      "proof_hint": "Screenshot de l'écran de fin / de victoire."
+    },
+    {
+      "id": "hollow_knight_med_3",
+      "game_id": "hollow_knight",
+      "difficulty": "medium",
+      "title": "Aptitude",
+      "description": "Obtenir une nouvelle capacité de déplacement.",
+      "proof_hint": "Screenshot de l'écran de fin / de victoire."
+    },
+    {
+      "id": "hollow_knight_hard_1",
+      "game_id": "hollow_knight",
+      "difficulty": "hard",
+      "title": "Boss majeur",
+      "description": "Vaincre un boss majeur (Hornet, Soul Master, Lace, Dernière Juge…) jamais battu.",
+      "proof_hint": "Screenshot de l'écran de fin / de victoire."
+    },
+    {
+      "id": "balatro_easy_1",
+      "game_id": "balatro",
+      "difficulty": "easy",
+      "title": "Ante 4",
+      "description": "Atteindre l'Ante 4 dans une partie.",
+      "proof_hint": "Screenshot de l'écran de fin / de victoire."
+    },
+    {
+      "id": "balatro_easy_2",
+      "game_id": "balatro",
+      "difficulty": "easy",
+      "title": "Nouveau Joker",
+      "description": "Débloquer ou découvrir un nouveau Joker.",
+      "proof_hint": "Screenshot de la collection."
+    },
+    {
+      "id": "balatro_med_1",
+      "game_id": "balatro",
+      "difficulty": "medium",
+      "title": "Ante 6",
+      "description": "Atteindre l'Ante 6 dans une partie.",
+      "proof_hint": "Screenshot de l'écran de fin / de victoire."
+    },
+    {
+      "id": "balatro_med_2",
+      "game_id": "balatro",
+      "difficulty": "medium",
+      "title": "Grosse main",
+      "description": "Marquer au moins 50 000 points en une seule main.",
+      "proof_hint": "Screenshot du score de la main."
+    },
+    {
+      "id": "balatro_med_3",
+      "game_id": "balatro",
+      "difficulty": "medium",
+      "title": "Défi",
+      "description": "Battre un Boss Blind « Finisher » (Ante 8) ou terminer un défi (Challenge).",
+      "proof_hint": "Screenshot de l'écran de fin / de victoire."
+    },
+    {
+      "id": "balatro_hard_1",
+      "game_id": "balatro",
+      "difficulty": "hard",
+      "title": "Victoire",
+      "description": "Gagner une partie (battre l'Ante 8) avec n'importe quel deck et mise.",
+      "proof_hint": "Screenshot de l'écran de fin / de victoire."
+    },
+    {
+      "id": "hades_easy_1",
+      "game_id": "hades",
+      "difficulty": "easy",
+      "title": "Premier biome",
+      "description": "Battre le boss du premier biome (Furies / Hécate).",
+      "proof_hint": "Screenshot de l'écran de fin / de victoire."
+    },
+    {
+      "id": "hades_easy_2",
+      "game_id": "hades",
+      "difficulty": "easy",
+      "title": "Faveurs divines",
+      "description": "Prendre des Bienfaits d'au moins 4 dieux différents dans une même run.",
+      "proof_hint": "Screenshot de l'écran des Bienfaits."
+    },
+    {
+      "id": "hades_med_1",
+      "game_id": "hades",
+      "difficulty": "medium",
+      "title": "Deuxième biome",
+      "description": "Battre le boss du deuxième biome.",
+      "proof_hint": "Screenshot de l'écran de fin / de victoire."
+    },
+    {
+      "id": "hades_med_2",
+      "game_id": "hades",
+      "difficulty": "medium",
+      "title": "Arme nouvelle",
+      "description": "Faire une run complète avec une arme que vous n'utilisez jamais.",
+      "proof_hint": "Screenshot de l'écran de fin / de victoire."
+    },
+    {
+      "id": "hades_med_3",
+      "game_id": "hades",
+      "difficulty": "medium",
+      "title": "Duo",
+      "description": "Obtenir un Bienfait Duo ou Légendaire.",
+      "proof_hint": "Screenshot de l'écran de fin / de victoire."
+    },
+    {
+      "id": "hades_hard_1",
+      "game_id": "hades",
+      "difficulty": "hard",
+      "title": "Évasion",
+      "description": "Terminer une run complète (s'échapper des Enfers / vaincre le boss final d'une route).",
+      "proof_hint": "Screenshot de l'écran de fin / de victoire."
+    },
+    {
+      "id": "mario_party_easy_1",
+      "game_id": "mario_party",
+      "difficulty": "easy",
+      "title": "Mini-jeux",
+      "description": "Gagner 3 mini-jeux dans la journée.",
+      "proof_hint": "Screenshot de l'écran de fin / de victoire."
+    },
+    {
+      "id": "mario_party_easy_2",
+      "game_id": "mario_party",
+      "difficulty": "easy",
+      "title": "Soirée plateau",
+      "description": "Jouer une partie complète de plateau avec au moins 1 membre du Discord.",
+      "proof_hint": "Screenshot de fin de partie."
+    },
+    {
+      "id": "mario_party_med_1",
+      "game_id": "mario_party",
+      "difficulty": "medium",
+      "title": "Étoile",
+      "description": "Obtenir au moins 2 Étoiles dans une partie de plateau.",
+      "proof_hint": "Screenshot des résultats."
+    },
+    {
+      "id": "mario_party_med_2",
+      "game_id": "mario_party",
+      "difficulty": "medium",
+      "title": "Mode en ligne",
+      "description": "Terminer 1er d'une partie du mode en ligne / Survie.",
+      "proof_hint": "Screenshot de l'écran de fin / de victoire."
+    },
+    {
+      "id": "mario_party_med_3",
+      "game_id": "mario_party",
+      "difficulty": "medium",
+      "title": "Bonus",
+      "description": "Remporter une Étoile bonus en fin de partie.",
+      "proof_hint": "Screenshot de l'écran des bonus."
+    },
+    {
+      "id": "mario_party_hard_1",
+      "game_id": "mario_party",
+      "difficulty": "hard",
+      "title": "Superstar",
+      "description": "Gagner une partie de plateau d'au moins 10 tours.",
+      "proof_hint": "Screenshot du podium."
+    },
+    {
+      "id": "couch_coop_easy_1",
+      "game_id": "couch_coop",
+      "difficulty": "easy",
+      "title": "Service",
+      "description": "Terminer 3 niveaux d'Overcooked 2 OU 1 chapitre de Split Fiction / It Takes Two.",
+      "proof_hint": "Screenshot de l'écran de fin / de victoire."
+    },
+    {
+      "id": "couch_coop_easy_2",
+      "game_id": "couch_coop",
+      "difficulty": "easy",
+      "title": "Duo",
+      "description": "Jouer une session coop d'au moins 30 min avec un membre du Discord.",
+      "proof_hint": "Screenshot de la session."
+    },
+    {
+      "id": "couch_coop_med_1",
+      "game_id": "couch_coop",
+      "difficulty": "medium",
+      "title": "Trois étoiles",
+      "description": "Obtenir 3 étoiles sur un niveau d'Overcooked 2.",
+      "proof_hint": "Screenshot de l'écran de fin / de victoire."
+    },
+    {
+      "id": "couch_coop_med_2",
+      "game_id": "couch_coop",
+      "difficulty": "medium",
+      "title": "Mini-jeu",
+      "description": "Gagner un mini-jeu compétitif d'It Takes Two / Split Fiction contre votre partenaire.",
+      "proof_hint": "Screenshot de l'écran de fin / de victoire."
+    },
+    {
+      "id": "couch_coop_med_3",
+      "game_id": "couch_coop",
+      "difficulty": "medium",
+      "title": "Histoire secondaire",
+      "description": "Terminer une histoire secondaire de Split Fiction.",
+      "proof_hint": "Screenshot de l'écran de fin / de victoire."
+    },
+    {
+      "id": "couch_coop_hard_1",
+      "game_id": "couch_coop",
+      "difficulty": "hard",
+      "title": "Boss coop",
+      "description": "Vaincre un boss de chapitre de Split Fiction / It Takes Two OU 3 étoiles sur un niveau du dernier monde d'Overcooked 2.",
+      "proof_hint": "Screenshot de l'écran de fin / de victoire."
+    },
+    {
+      "id": "coop_horror_easy_1",
+      "game_id": "coop_horror",
+      "difficulty": "easy",
+      "title": "Premier contrat",
+      "description": "Terminer un niveau de R.E.P.O., atteindre le quota d'un jour de Lethal Company ou terminer un contrat de Phasmophobia.",
+      "proof_hint": "Screenshot de l'écran de fin / de victoire."
+    },
+    {
+      "id": "coop_horror_easy_2",
+      "game_id": "coop_horror",
+      "difficulty": "easy",
+      "title": "En équipe",
+      "description": "Jouer une partie avec au moins 2 membres du Discord.",
+      "proof_hint": "Screenshot du lobby."
+    },
+    {
+      "id": "coop_horror_med_1",
+      "game_id": "coop_horror",
+      "difficulty": "medium",
+      "title": "Quota",
+      "description": "Atteindre le quota de fin de cycle (Lethal Company) OU 3 niveaux d'affilée (R.E.P.O.).",
+      "proof_hint": "Screenshot de l'écran de fin / de victoire."
+    },
+    {
+      "id": "coop_horror_med_2",
+      "game_id": "coop_horror",
+      "difficulty": "medium",
+      "title": "Chasseur de fantômes",
+      "description": "Identifier correctement le type de fantôme dans Phasmophobia (difficulté Amateur ou plus).",
+      "proof_hint": "Screenshot de l'écran de fin / de victoire."
+    },
+    {
+      "id": "coop_horror_med_3",
+      "game_id": "coop_horror",
+      "difficulty": "medium",
+      "title": "Survivant",
+      "description": "Survivre jusqu'à la fin d'une partie sans mourir.",
+      "proof_hint": "Screenshot de l'écran de fin / de victoire."
+    },
+    {
+      "id": "coop_horror_hard_1",
+      "game_id": "coop_horror",
+      "difficulty": "hard",
+      "title": "Expédition réussie",
+      "description": "R.E.P.O. : atteindre le niveau 6. Lethal Company : atteindre le 3e quota. Phasmophobia : réussir un contrat en Professionnel.",
+      "proof_hint": "Screenshot de l'écran de fin / de victoire."
+    },
+    {
+      "id": "helldivers_easy_1",
+      "game_id": "helldivers",
+      "difficulty": "easy",
+      "title": "Pour la démocratie",
+      "description": "Terminer une mission (n'importe quelle difficulté).",
+      "proof_hint": "Screenshot de l'écran de fin / de victoire."
+    },
+    {
+      "id": "helldivers_easy_2",
+      "game_id": "helldivers",
+      "difficulty": "easy",
+      "title": "Échantillons",
+      "description": "Extraire avec au moins 5 échantillons.",
+      "proof_hint": "Screenshot du récap de mission."
+    },
+    {
+      "id": "helldivers_med_1",
+      "game_id": "helldivers",
+      "difficulty": "medium",
+      "title": "Opération",
+      "description": "Terminer une opération complète (toutes les missions).",
+      "proof_hint": "Screenshot de l'écran de fin / de victoire."
+    },
+    {
+      "id": "helldivers_med_2",
+      "game_id": "helldivers",
+      "difficulty": "medium",
+      "title": "Difficulté 5",
+      "description": "Terminer une mission en difficulté 5 (Challenging) ou plus.",
+      "proof_hint": "Screenshot de l'écran de fin / de victoire."
+    },
+    {
+      "id": "helldivers_med_3",
+      "game_id": "helldivers",
+      "difficulty": "medium",
+      "title": "Escouade",
+      "description": "Terminer une mission avec au moins 2 membres du Discord.",
+      "proof_hint": "Screenshot de l'écran de fin / de victoire."
+    },
+    {
+      "id": "helldivers_hard_1",
+      "game_id": "helldivers",
+      "difficulty": "hard",
+      "title": "Difficulté 7",
+      "description": "Terminer une mission en difficulté 7 (Suicide Mission) ou plus avec extraction.",
+      "proof_hint": "Screenshot de l'écran de fin / de victoire."
+    },
+    {
+      "id": "terraria_easy_1",
+      "game_id": "terraria",
+      "difficulty": "easy",
+      "title": "Fondations",
+      "description": "Construire une maison valide et y installer un PNJ.",
+      "proof_hint": "Screenshot de l'écran de fin / de victoire."
+    },
+    {
+      "id": "terraria_easy_2",
+      "game_id": "terraria",
+      "difficulty": "easy",
+      "title": "Mineur",
+      "description": "Fabriquer une pioche ou une armure d'un métal nouveau.",
+      "proof_hint": "Screenshot de l'écran de fin / de victoire."
+    },
+    {
+      "id": "terraria_med_1",
+      "game_id": "terraria",
+      "difficulty": "medium",
+      "title": "Œil de Cthulhu",
+      "description": "Vaincre l'Œil de Cthulhu.",
+      "proof_hint": "Screenshot de l'écran de fin / de victoire."
+    },
+    {
+      "id": "terraria_med_2",
+      "game_id": "terraria",
+      "difficulty": "medium",
+      "title": "Boss",
+      "description": "Vaincre le Roi des slimes, le Dévoreur des mondes ou le Cerveau de Cthulhu.",
+      "proof_hint": "Screenshot de l'écran de fin / de victoire."
+    },
+    {
+      "id": "terraria_med_3",
+      "game_id": "terraria",
+      "difficulty": "medium",
+      "title": "Événement",
+      "description": "Survivre à un événement (Lune de sang, Invasion de gobelins…).",
+      "proof_hint": "Screenshot de l'écran de fin / de victoire."
+    },
+    {
+      "id": "terraria_hard_1",
+      "game_id": "terraria",
+      "difficulty": "hard",
+      "title": "Mur de chair",
+      "description": "Vaincre Skeletron OU le Mur de chair.",
+      "proof_hint": "Screenshot de l'écran de fin / de victoire."
+    },
+    {
+      "id": "animal_crossing_easy_1",
+      "game_id": "animal_crossing",
+      "difficulty": "easy",
+      "title": "Routine",
+      "description": "Parler à tous les habitants de l'île dans la journée.",
+      "proof_hint": "Screenshots des conversations."
+    },
+    {
+      "id": "animal_crossing_easy_2",
+      "game_id": "animal_crossing",
+      "difficulty": "easy",
+      "title": "Musée",
+      "description": "Donner 3 nouvelles pièces au musée (poisson, insecte, fossile, œuvre).",
+      "proof_hint": "Screenshot de l'écran de fin / de victoire."
+    },
+    {
+      "id": "animal_crossing_med_1",
+      "game_id": "animal_crossing",
+      "difficulty": "medium",
+      "title": "Navets",
+      "description": "Vendre des navets avec un bénéfice.",
+      "proof_hint": "Screenshot du prix de vente."
+    },
+    {
+      "id": "animal_crossing_med_2",
+      "game_id": "animal_crossing",
+      "difficulty": "medium",
+      "title": "Décorateur",
+      "description": "Réaménager une pièce de votre maison ou une zone de l'île (avant / après).",
+      "proof_hint": "Screenshots avant / après."
+    },
+    {
+      "id": "animal_crossing_med_3",
+      "game_id": "animal_crossing",
+      "difficulty": "medium",
+      "title": "Visite",
+      "description": "Visiter l'île d'un membre du Discord ou en recevoir un.",
+      "proof_hint": "Screenshot de l'écran de fin / de victoire."
+    },
+    {
+      "id": "animal_crossing_hard_1",
+      "game_id": "animal_crossing",
+      "difficulty": "hard",
+      "title": "Évaluation",
+      "description": "Obtenir au moins 4 étoiles d'évaluation pour votre île.",
+      "proof_hint": "Screenshot de l'évaluation."
+    },
+    {
+      "id": "rhythm_easy_1",
+      "game_id": "rhythm",
+      "difficulty": "easy",
+      "title": "Échauffement",
+      "description": "Terminer 3 chansons dans la journée.",
+      "proof_hint": "Screenshot de l'écran de fin / de victoire."
+    },
+    {
+      "id": "rhythm_easy_2",
+      "game_id": "rhythm",
+      "difficulty": "easy",
+      "title": "Danse en groupe",
+      "description": "Faire une chanson Just Dance à plusieurs OU une partie multijoueur osu!.",
+      "proof_hint": "Screenshot de l'écran de fin / de victoire."
+    },
+    {
+      "id": "rhythm_med_1",
+      "game_id": "rhythm",
+      "difficulty": "medium",
+      "title": "Étoiles",
+      "description": "Obtenir 4 étoiles sur Just Dance OU un rang A sur une map osu! 3★+ OU un rang A sur Beat Saber (Hard).",
+      "proof_hint": "Screenshot de l'écran de fin / de victoire."
+    },
+    {
+      "id": "rhythm_med_2",
+      "game_id": "rhythm",
+      "difficulty": "medium",
+      "title": "Nouvelle chanson",
+      "description": "Terminer une chanson jamais jouée en difficulté Hard / 3★+.",
+      "proof_hint": "Screenshot de l'écran de fin / de victoire."
+    },
+    {
+      "id": "rhythm_med_3",
+      "game_id": "rhythm",
+      "difficulty": "medium",
+      "title": "Marathon",
+      "description": "Jouer 20 minutes d'affilée.",
+      "proof_hint": "Screenshot du récap ou de l'historique."
+    },
+    {
+      "id": "rhythm_hard_1",
+      "game_id": "rhythm",
+      "difficulty": "hard",
+      "title": "Superstar",
+      "description": "Obtenir 5 étoiles sur Just Dance OU un rang S sur une map osu! 4★+ OU un Full Combo en Beat Saber (Hard).",
+      "proof_hint": "Screenshot de l'écran de fin / de victoire."
+    },
+    {
+      "id": "celeste_easy_1",
+      "game_id": "celeste",
+      "difficulty": "easy",
+      "title": "Ascension",
+      "description": "Terminer un chapitre que vous n'aviez jamais fini.",
+      "proof_hint": "Screenshot de l'écran de fin / de victoire."
+    },
+    {
+      "id": "celeste_easy_2",
+      "game_id": "celeste",
+      "difficulty": "easy",
+      "title": "Fraises",
+      "description": "Récupérer 5 fraises dans la journée.",
+      "proof_hint": "Screenshot du compteur avant / après."
+    },
+    {
+      "id": "celeste_med_1",
+      "game_id": "celeste",
+      "difficulty": "medium",
+      "title": "Cassette",
+      "description": "Trouver la cassette d'un chapitre.",
+      "proof_hint": "Screenshot de l'écran de fin / de victoire."
+    },
+    {
+      "id": "celeste_med_2",
+      "game_id": "celeste",
+      "difficulty": "medium",
+      "title": "Cœur de cristal",
+      "description": "Récupérer le cœur de cristal d'un chapitre.",
+      "proof_hint": "Screenshot de l'écran de fin / de victoire."
+    },
+    {
+      "id": "celeste_med_3",
+      "game_id": "celeste",
+      "difficulty": "medium",
+      "title": "Chapitre propre",
+      "description": "Terminer un chapitre avec moins de 100 morts.",
+      "proof_hint": "Screenshot du compteur de morts."
+    },
+    {
+      "id": "celeste_hard_1",
+      "game_id": "celeste",
+      "difficulty": "hard",
+      "title": "Sommet",
+      "description": "Atteindre le sommet (fin du chapitre 7) OU terminer une Face B.",
+      "proof_hint": "Screenshot de l'écran de fin / de victoire."
+    },
+    {
+      "id": "sea_of_thieves_easy_1",
+      "game_id": "sea_of_thieves",
+      "difficulty": "easy",
+      "title": "Voyage",
+      "description": "Terminer un voyage (n'importe quelle compagnie).",
+      "proof_hint": "Screenshot de l'écran de fin / de victoire."
+    },
+    {
+      "id": "sea_of_thieves_easy_2",
+      "game_id": "sea_of_thieves",
+      "difficulty": "easy",
+      "title": "Équipage",
+      "description": "Naviguer avec au moins 1 membre du Discord.",
+      "proof_hint": "Screenshot de l'écran de fin / de victoire."
+    },
+    {
+      "id": "sea_of_thieves_med_1",
+      "game_id": "sea_of_thieves",
+      "difficulty": "medium",
+      "title": "Butin",
+      "description": "Vendre pour au moins 10 000 pièces d'or en une session.",
+      "proof_hint": "Screenshot du compteur avant / après."
+    },
+    {
+      "id": "sea_of_thieves_med_2",
+      "game_id": "sea_of_thieves",
+      "difficulty": "medium",
+      "title": "Tall Tale",
+      "description": "Terminer un chapitre de Tall Tale / Aventure.",
+      "proof_hint": "Screenshot de l'écran de fin / de victoire."
+    },
+    {
+      "id": "sea_of_thieves_med_3",
+      "game_id": "sea_of_thieves",
+      "difficulty": "medium",
+      "title": "Combat naval",
+      "description": "Couler un navire squelette ou un autre joueur.",
+      "proof_hint": "Clip court."
+    },
+    {
+      "id": "sea_of_thieves_hard_1",
+      "game_id": "sea_of_thieves",
+      "difficulty": "hard",
+      "title": "Forteresse",
+      "description": "Terminer un fort squelette, une forteresse ou vaincre un Kraken / Mégalodon.",
+      "proof_hint": "Screenshot de l'écran de fin / de victoire."
+    },
+    {
+      "id": "dk_bananza_easy_1",
+      "game_id": "dk_bananza",
+      "difficulty": "easy",
+      "title": "Bananes",
+      "description": "Récupérer 5 Banandium Gems dans la journée.",
+      "proof_hint": "Screenshot du compteur avant / après."
+    },
+    {
+      "id": "dk_bananza_easy_2",
+      "game_id": "dk_bananza",
+      "difficulty": "easy",
+      "title": "Destruction",
+      "description": "Détruire un grand élément de décor (montagne, bâtiment).",
+      "proof_hint": "Clip court."
+    },
+    {
+      "id": "dk_bananza_med_1",
+      "game_id": "dk_bananza",
+      "difficulty": "medium",
+      "title": "Couche",
+      "description": "Terminer une nouvelle couche (Layer).",
+      "proof_hint": "Screenshot de l'écran de fin / de victoire."
+    },
+    {
+      "id": "dk_bananza_med_2",
+      "game_id": "dk_bananza",
+      "difficulty": "medium",
+      "title": "Transformation",
+      "description": "Utiliser une transformation Bananza pour résoudre un défi.",
+      "proof_hint": "Clip court."
+    },
+    {
+      "id": "dk_bananza_med_3",
+      "game_id": "dk_bananza",
+      "difficulty": "medium",
+      "title": "Défi",
+      "description": "Terminer un défi / niveau de challenge.",
+      "proof_hint": "Screenshot de l'écran de fin / de victoire."
+    },
+    {
+      "id": "dk_bananza_hard_1",
+      "game_id": "dk_bananza",
+      "difficulty": "hard",
+      "title": "Boss",
+      "description": "Vaincre un boss jamais battu.",
+      "proof_hint": "Screenshot de l'écran de fin / de victoire."
+    },
+    {
+      "id": "kirby_easy_1",
+      "game_id": "kirby",
+      "difficulty": "easy",
+      "title": "Gloutonnerie",
+      "description": "Terminer 2 niveaux jamais finis.",
+      "proof_hint": "Screenshot de l'écran de fin / de victoire."
+    },
+    {
+      "id": "kirby_easy_2",
+      "game_id": "kirby",
+      "difficulty": "easy",
+      "title": "Air Riders",
+      "description": "Terminer une course ou un City Trial dans Kirby Air Riders.",
+      "proof_hint": "Screenshot de l'écran de fin / de victoire."
+    },
+    {
+      "id": "kirby_med_1",
+      "game_id": "kirby",
+      "difficulty": "medium",
+      "title": "Podium",
+      "description": "Terminer dans le Top 3 d'une course ou d'un City Trial dans Air Riders (en ligne ou contre l'IA).",
+      "proof_hint": "Screenshot de l'écran de fin / de victoire."
+    },
+    {
+      "id": "kirby_med_2",
+      "game_id": "kirby",
+      "difficulty": "medium",
+      "title": "Collection",
+      "description": "Récupérer tous les Waddle Dee / objets cachés d'un niveau.",
+      "proof_hint": "Screenshot de l'écran de fin / de victoire."
+    },
+    {
+      "id": "kirby_med_3",
+      "game_id": "kirby",
+      "difficulty": "medium",
+      "title": "Coop",
+      "description": "Terminer un niveau ou une course avec un membre du Discord.",
+      "proof_hint": "Screenshot de l'écran de fin / de victoire."
+    },
+    {
+      "id": "kirby_hard_1",
+      "game_id": "kirby",
+      "difficulty": "hard",
+      "title": "Boss",
+      "description": "Vaincre un boss de monde jamais battu OU gagner une course en ligne d'Air Riders.",
+      "proof_hint": "Screenshot de l'écran de fin / de victoire."
+    }
   ]
 }

@@ -41,7 +41,7 @@ Règles appliquées à la refonte :
 | Brawlhalla | 3-stock · 2 spikes | 2-stock · 1 spike |
 | Web | 195 ms · 85 / 105 WPM · 40 lignes en 1:05 | 250 ms · 60 / 80 WPM · 40 lignes en 1:45 |
 
-## Nouveaux jeux (12)
+## Nouveaux jeux — lot 1 (12)
 
 🏁 Mario Kart World · 🪂 Fortnite · 🧱 Minecraft · 🦸 Marvel Rivals · ⚽ Rematch · 🪖 Battlefield 6 / REDSEC · 🧙 League of Legends / TFT · 👑 Clash Royale / Brawl Stars · 🤖 ARC Raiders · 🏔️ PEAK · 💣 Counter-Strike 2 · 🌴 GTA VI (solo, sorti le 19/11/2026)
 
@@ -49,6 +49,24 @@ Chaque jeu a 2 défis faciles, 3 à 4 moyens et 1 difficile, plus un défi Acte 
 Le Fil Rouge Web gagne Cémantix, Pédantix et Lichess (puzzle du jour et partie gagnée).
 
 Jeux renommés : Splatoon 3 / Raiders, Pokémon (Champions / Showdown / PokéRogue / Légendes Z-A), Call of Duty (MW4 / BO7 / Warzone).
+
+
+## Nouveaux jeux — lot 2 (43 jeux, 6 défis chacun)
+
+**Demandés** : 🛡️ Overwatch · 🐉 Monster Hunter Wilds · 🛹 Bomb Rush Cyberfunk · ⛳ Golf With Your Friends · 🗡️ Soulslike (Sekiro / Elden Ring / Nightreign) · 🧝 Zelda (OoT Remake / BotW / TotK) · 🔺 Apex Legends · 🏝️ Tomodachi Life : Living the Dream · 🥋 Jeux de combat (SF6 / Tekken 8 / GG Strive) · ✨ Genshin · 🚂 Star Rail · 🌊 Wuthering Waves · 🐰 Mario + Lapins Crétins · 💪 Ring Fit Adventure · 💎 Final Fantasy (toute la saga) · 💥 Smash Ultimate · 🧚 Rayman Legends Retold · 🔑 PICO PARK · 🟢 Slime Rancher · 🐠 Subnautica (1 / BZ / 2) · 🏟️ EA FC 27 · ⭐ Super Mario (64 / Odyssey / Wonder) · 🎨 Clair Obscur · ❤️ Undertale / Deltarune · 🐑 Cult of the Lamb · 🔪 Among Us · 🎡 Nintendo Land · 🏠 Sims 4
+
+**Idées en plus** : 🌾 Stardew Valley · 🪡 Hollow Knight / Silksong · 🃏 Balatro · 🔥 Hades / Hades II · 🎲 Mario Party · 🍳 Coop canapé (Overcooked 2 / Split Fiction / It Takes Two) · 👻 Horreur coop (R.E.P.O. / Lethal Company / Phasmophobia) · 🪐 Helldivers 2 · 🌳 Terraria · 🍃 Animal Crossing · 💃 Rythme (Just Dance / osu! / Beat Saber) · 🍓 Celeste · 🏴‍☠️ Sea of Thieves · 🍌 DK Bananza · 🌟 Kirby (Air Riders…)
+
+**Ajouts à des jeux existants** :
+- Splatoon : Octo Expansion, Tour de l'Ordre, mode Héros.
+- Call of Duty : DMZ.
+- Mario Kart : le jeu devient « Mario Kart (World / 8 Deluxe) » et gagne des défis MK8 DX + mode Bataille.
+- Web : Gartic Phone, skribbl.io, Framed.
+
+Les jeux exigeants (Soulslike, Celeste, Hollow Knight) gardent des défis accessibles : battre un boss jamais vaincu, et non un no-hit.
+Les jeux proches sont regroupés (combat, gachas séparés par jeu, coop canapé, horreur coop) pour que les défis restent valables quel que soit le jeu choisi.
+
+**Total après import** : 59 jeux dans le fichier, 419 défis (dont 65 remaniés).
 
 ## Import
 
