@@ -535,12 +535,43 @@ async function runTests() {
     assert.equal(normalizeJoinUrl('tmtp://#join=hgw_srv'), 'tmtp://#join=hgw_srv');
     assert.equal(normalizeJoinUrl('https://trackmania.io/room'), 'https://trackmania.io/room');
 
-    // Replay GBX sans <player login="..."/> doit être rejeté (plus de fallback 'unknown_driver')
-    const noPlayerXml = `<header type="replay" exever="2.11.26"><challenge uid="TEST_UID" name="Map"/><times best="25000" respawns="0"/></header>`;
-    const noPlayerBuf = Buffer.concat([Buffer.from('GBX\x06\x00BUCR'), Buffer.from(noPlayerXml, 'utf8'), Buffer.alloc(128, 0xaa)]);
-    const parsedNoPlayer = parseReplayGbx(noPlayerBuf);
-    assert.equal(parsedNoPlayer.valid, false);
-    assert.match(parsedNoPlayer.error || '', /login/i);
+    // Vrai replay TMNF (enregistré en jeu) : le login vit dans le chunk binaire 0x03093000, pas dans le XML
+    const realReplay = fs.readFileSync(path.join(import.meta.dirname, 'fixtures', 'A01-Race_hextaz66.Replay.Gbx'));
+    const parsedReal = parseReplayGbx(realReplay);
+    assert.equal(parsedReal.valid, true, parsedReal.error);
+    assert.equal(parsedReal.mapUid, 'BeySZdnfuSh4nHY5xztiXLmlrXe');
+    assert.equal(parsedReal.bestTimeMs, 24640);
+    assert.equal(parsedReal.formattedTime, '0:24.640');
+    assert.equal(parsedReal.playerLogin, 'hextaz66');
+    assert.equal(parsedReal.playerNickname, 'hextaz66');
+    assert.equal(parsedReal.respawns, 0);
+    assert.equal(parsedReal.stuntScore, 33);
+    assert.equal(parsedReal.environment, 'Stadium');
+
+    // Chrono du XML falsifié (≠ chrono binaire) : rejet
+    const tampered = Buffer.from(realReplay);
+    const bestIdx = tampered.indexOf('best="24640"', 0, 'latin1');
+    tampered.write('best="19640"', bestIdx, 'latin1');
+    const parsedTampered = parseReplayGbx(tampered);
+    assert.equal(parsedTampered.valid, false);
+    assert.match(parsedTampered.error || '', /incohérent/i);
+
+    // Login binaire absent (chunk 0x03093000 version < 6) : rejet (plus de fallback 'unknown_driver')
+    const noLoginBuf = buildSampleReplayGbx({ mapUid: 'TEST_UID', bestTimeMs: 25000, playerLogin: 'x', chunkVersion: 5 });
+    const parsedNoLogin = parseReplayGbx(noLoginBuf);
+    assert.equal(parsedNoLogin.valid, false);
+    assert.match(parsedNoLogin.error || '', /login/i);
+
+    // En-tête tronqué : rejet propre, sans exception
+    const truncated = parseReplayGbx(realReplay.subarray(0, 90));
+    assert.equal(truncated.valid, false);
+
+    // Une map .Challenge.gbx déposée comme replay : rejet explicite
+    const asReplay = parseReplayGbx(
+      buildSampleChallengeGbx({ mapUid: 'M', name: 'M', authorMs: 1, goldMs: 2, silverMs: 3, bronzeMs: 4 })
+    );
+    assert.equal(asReplay.valid, false);
+    assert.match(asReplay.error || '', /Challenge/);
 
     const corruptRes = parseReplayGbx(Buffer.from('NOT_A_GBX_FILE'));
     assert.equal(corruptRes.valid, false);
