@@ -30,6 +30,8 @@ const CHUNK_REPLAY_XML = 0x03093001;
 const MAX_HEADER_CHUNKS = 64;
 const MAX_STRING_BYTES = 0x10000;
 const MIN_BODY_BYTES = 16;
+/** Chrono maximal accepté : 3 h (E05-Endurance, la plus longue piste officielle, dépasse 1 h). */
+const MAX_REPLAY_TIME_MS = 3 * 3600_000;
 
 /** Erreur de format attendue (fichier invalide) : son message est destiné au joueur. */
 class GbxFormatError extends Error {}
@@ -235,7 +237,7 @@ function readReplay(buffer: Buffer): Omit<ParsedGbxReplay, 'valid' | 'sha256'> {
 
   if (!mapUid) throw new GbxFormatError('UID de la map introuvable dans le replay.');
   if (!playerLogin) throw new GbxFormatError('Login joueur introuvable dans l’en-tête du replay .Replay.gbx.');
-  if (bestTimeMs <= 1000 || bestTimeMs > 3600000) {
+  if (bestTimeMs <= 1000 || bestTimeMs > MAX_REPLAY_TIME_MS) {
     throw new GbxFormatError(`Chrono invalide ou hors limites (${bestTimeMs} ms).`);
   }
 

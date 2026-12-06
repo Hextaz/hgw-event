@@ -1,4 +1,5 @@
 import type Database from 'better-sqlite3';
+import { findOfficialTrackByNumber } from './tmnfCatalog.js';
 
 export interface SeedGame {
   id: string;
@@ -855,6 +856,9 @@ export const QUESTS_CATALOG: SeedQuest[] = [
   },
 ];
 
+/** Numéros des pistes officielles seedées comme épreuves à médailles d'une nouvelle installation. */
+const SEEDED_OFFICIAL_TRACK_NUMBERS = ['A01', 'A02', 'A06', 'A07', 'B02', 'B05', 'B08', 'C04'];
+
 export const TMNF_MAPS_CATALOG = [
   {
     id: 'weekly_hgw',
@@ -869,110 +873,24 @@ export const TMNF_MAPS_CATALOG = [
     bronze_ms: 56000,
     sort_order: 0,
   },
-  {
-    id: 'medal_1',
-    code: 'A01-Race',
-    name: 'A01-Race (Sprint)',
-    uid: '622_5r252525252525252525252_A01',
-    environment: 'Stadium',
-    is_weekly: 0,
-    author_ms: 23780,
-    gold_ms: 24500,
-    silver_ms: 26000,
-    bronze_ms: 30000,
-    sort_order: 1,
-  },
-  {
-    id: 'medal_2',
-    code: 'A02-Race',
-    name: 'A02-Race (Virages)',
-    uid: '622_5r252525252525252525252_A02',
-    environment: 'Stadium',
-    is_weekly: 0,
-    author_ms: 18590,
-    gold_ms: 20000,
-    silver_ms: 22000,
-    bronze_ms: 27000,
-    sort_order: 2,
-  },
-  {
-    id: 'medal_3',
-    code: 'A06-Obstacle',
-    name: 'A06-Obstacle (Sauts)',
-    uid: '622_5r252525252525252525252_A06',
-    environment: 'Stadium',
-    is_weekly: 0,
-    author_ms: 28070,
-    gold_ms: 30000,
-    silver_ms: 34000,
-    bronze_ms: 42000,
-    sort_order: 3,
-  },
-  {
-    id: 'medal_4',
-    code: 'A07-Race',
-    name: 'A07-Race (Dirt & Loops)',
-    uid: '622_5r252525252525252525252_A07',
-    environment: 'Stadium',
-    is_weekly: 0,
-    author_ms: 28880,
-    gold_ms: 31000,
-    silver_ms: 35000,
-    bronze_ms: 43000,
-    sort_order: 4,
-  },
-  {
-    id: 'medal_5',
-    code: 'B02-Race',
-    name: 'B02-Race (Tech Rapide)',
-    uid: '622_5r252525252525252525252_B02',
-    environment: 'Stadium',
-    is_weekly: 0,
-    author_ms: 26630,
-    gold_ms: 28500,
-    silver_ms: 32000,
-    bronze_ms: 40000,
-    sort_order: 5,
-  },
-  {
-    id: 'medal_6',
-    code: 'B05-Race',
-    name: 'B05-Race (Fullspeed & Wallride)',
-    uid: '622_5r252525252525252525252_B05',
-    environment: 'Stadium',
-    is_weekly: 0,
-    author_ms: 24910,
-    gold_ms: 26500,
-    silver_ms: 29500,
-    bronze_ms: 36000,
-    sort_order: 6,
-  },
-  {
-    id: 'medal_7',
-    code: 'B08-Obstacle',
-    name: 'B08-Obstacle (Précision)',
-    uid: '622_5r252525252525252525252_B08',
-    environment: 'Stadium',
-    is_weekly: 0,
-    author_ms: 30150,
-    gold_ms: 32000,
-    silver_ms: 36000,
-    bronze_ms: 44000,
-    sort_order: 7,
-  },
-  {
-    id: 'medal_8',
-    code: 'C04-Race',
-    name: 'C04-Race (Grand Prix Rouge)',
-    uid: '622_5r252525252525252525252_C04',
-    environment: 'Stadium',
-    is_weekly: 0,
-    author_ms: 37420,
-    gold_ms: 40000,
-    silver_ms: 45000,
-    bronze_ms: 54000,
-    sort_order: 8,
-  },
+  // Pistes à médailles : campagne officielle Nadeo (vrais UID et médailles, cf. src/tmnfCatalog.ts)
+  ...SEEDED_OFFICIAL_TRACK_NUMBERS.map((number, index) => {
+    const track = findOfficialTrackByNumber(number);
+    if (!track) throw new Error(`Piste officielle TMNF inconnue dans le seed : ${number}`);
+    return {
+      id: `medal_${index + 1}`,
+      code: track.code,
+      name: track.code,
+      uid: track.uid,
+      environment: 'Stadium',
+      is_weekly: 0,
+      author_ms: track.author_ms,
+      gold_ms: track.gold_ms,
+      silver_ms: track.silver_ms,
+      bronze_ms: track.bronze_ms,
+      sort_order: index + 1,
+    };
+  }),
 ];
 
 export const TOURNAMENTS_CATALOG = [

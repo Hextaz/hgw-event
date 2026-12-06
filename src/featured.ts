@@ -9,6 +9,7 @@ import {
 } from './config.js';
 import { formatTmTime, parseReplayGbx } from './gbx.js';
 import { slugify } from './catalog.js';
+import { TMNF_OFFICIAL_TRACKS, TMNF_SERIES_LABELS } from './tmnfCatalog.js';
 import type {
   FeaturedItemRow,
   FeaturedLadderEntry,
@@ -312,6 +313,53 @@ export function deleteFeaturedItem(db: Database.Database, id: string): { deleted
   }
   db.prepare(`DELETE FROM featured_items WHERE id = ?`).run(id);
   return { deleted: true };
+}
+
+/**
+ * Ajoute à l'édition des pistes de la campagne officielle TMNF (UID et médailles Nadeo pré-remplis).
+ * Les pistes dont l'UID est déjà présent (active ou non) sont ignorées et listées dans `skipped`.
+ * Tout code inconnu fait échouer l'import entier : rien n'est créé (transaction).
+ */
+export function importOfficialTmnfTracks(
+  db: Database.Database,
+  codes: unknown
+): { added: HydratedFeaturedItem[]; skipped: string[] } {
+  const cfg = getEventConfig(db).featured;
+  if (cfg.connector !== 'tmnf_gbx') {
+    throw new Error('La bibliothèque TMNF n’est disponible qu’avec le connecteur Trackmania (.Replay.gbx).');
+  }
+  if (!Array.isArray(codes) || codes.length === 0 || codes.length > TMNF_OFFICIAL_TRACKS.length) {
+    throw new Error('Sélectionne au moins une piste officielle à ajouter.');
+  }
+  const requested = new Set(codes.map((c) => String(c).trim()));
+  const unknown = [...requested].filter((c) => !TMNF_OFFICIAL_TRACKS.some((t) => t.code === c));
+  if (unknown.length > 0) throw new Error(`Piste(s) officielle(s) inconnue(s) : ${unknown.join(', ')}.`);
+
+  const uidTaken = db.prepare(`SELECT 1 FROM featured_items WHERE external_uid = ?`);
+  const added: HydratedFeaturedItem[] = [];
+  const skipped: string[] = [];
+  const tx = db.transaction(() => {
+    for (const track of TMNF_OFFICIAL_TRACKS) {
+      if (!requested.has(track.code)) continue;
+      if (uidTaken.get(track.uid)) {
+        skipped.push(track.code);
+        continue;
+      }
+      added.push(
+        createFeaturedItem(db, {
+          code: track.code,
+          name: track.code,
+          description: `Piste officielle · ${TMNF_SERIES_LABELS[track.series]} · ${track.type}`,
+          is_ladder: false,
+          external_uid: track.uid,
+          thresholds: { author: track.author_ms, gold: track.gold_ms, silver: track.silver_ms, bronze: track.bronze_ms },
+          metadata: { environment: 'Stadium', official: true, tmx_id: track.tmx_id },
+        })
+      );
+    }
+  });
+  tx();
+  return { added, skipped };
 }
 
 // ---------------------------------------------------------------------------

@@ -48,6 +48,7 @@ import {
   getFeaturedItemLeaderboard,
   getFeaturedLadder,
   getUserFeaturedSummary,
+  importOfficialTmnfTracks,
   listFeaturedItems,
   listPendingFeaturedProofs,
   recalculateAllFeaturedStages,
@@ -60,6 +61,7 @@ import {
   type UserFeaturedItemSummary,
 } from './featured.js';
 import { buildSampleReplayGbx, parseChallengeGbx } from './gbx.js';
+import { TMNF_OFFICIAL_TRACKS, TMNF_SERIES_LABELS } from './tmnfCatalog.js';
 import {
   createTournament,
   deleteTournament,
@@ -1182,6 +1184,30 @@ app.post('/api/admin/featured/parse-gbx', requireAdmin, gbxUpload.single('file')
     return;
   }
   res.json({ ok: true, parsed });
+});
+
+// Bibliothèque des 65 pistes officielles TMNF (UID + médailles Nadeo) : consultation et import groupé
+app.get('/api/admin/featured/tmnf-library', requireAdmin, (_req: AuthedRequest, res) => {
+  const usedUids = new Set(
+    (db.prepare(`SELECT external_uid FROM featured_items WHERE external_uid IS NOT NULL`).all() as { external_uid: string }[]).map(
+      (r) => r.external_uid
+    )
+  );
+  res.json({
+    ok: true,
+    series: TMNF_SERIES_LABELS,
+    tracks: TMNF_OFFICIAL_TRACKS.map((t) => ({ ...t, in_edition: usedUids.has(t.uid) })),
+  });
+});
+
+app.post('/api/admin/featured/tmnf-library/import', requireAdmin, (req: AuthedRequest, res) => {
+  try {
+    const out = importOfficialTmnfTracks(db, req.body?.codes);
+    broadcastRealtimeEvent('featured_updated');
+    res.json({ ok: true, added: out.added.map((it) => it.code), skipped: out.skipped });
+  } catch (err: unknown) {
+    res.status(400).json({ error: errorMessage(err) });
+  }
 });
 
 app.post('/api/admin/featured/items', requireAdmin, (req: AuthedRequest, res) => {

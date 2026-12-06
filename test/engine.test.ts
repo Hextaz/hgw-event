@@ -17,6 +17,7 @@ import {
 } from '../src/catalog.js';
 import { getEventConfig, normalizeJoinUrl, normalizeProofUrl, updateEventConfig } from '../src/config.js';
 import { initDb } from '../src/db.js';
+import { TMNF_OFFICIAL_TRACKS } from '../src/tmnfCatalog.js';
 import { archiveCurrentEdition, listArchivedEditions, startNewEdition } from '../src/editions.js';
 import {
   drawDailyQuestsForUser,
@@ -39,6 +40,7 @@ import {
 import {
   createFeaturedItem,
   deleteFeaturedItem,
+  importOfficialTmnfTracks,
   getFeaturedLadder,
   listFeaturedItems,
   listPendingFeaturedProofs,
@@ -804,6 +806,88 @@ async function runTests() {
 
     secDb.close();
     console.log('✅ Régression sécurité, phases, concurrence atomique, CQS, config, import & tournois OK');
+  }
+
+  // 17. Bibliothèque des 65 pistes TMNF officielles : seed réel, migration des UID fictifs, import admin
+  {
+    const libDir = fs.mkdtempSync(path.join(os.tmpdir(), 'hgw-tmnf-lib-'));
+    const lib = initDb(libDir);
+    const officialUids = new Set(TMNF_OFFICIAL_TRACKS.map((t) => t.uid));
+    assert.equal(TMNF_OFFICIAL_TRACKS.length, 65);
+    assert.equal(officialUids.size, 65);
+
+    // Seed : les pistes à médailles d'une nouvelle installation portent les vrais UID et médailles Nadeo
+    const seededStages = lib.db
+      .prepare(`SELECT code, external_uid, thresholds_json FROM featured_items WHERE is_ladder = 0`)
+      .all() as { code: string; external_uid: string; thresholds_json: string }[];
+    assert.ok(seededStages.length > 0);
+    for (const st of seededStages) assert.ok(officialUids.has(st.external_uid), `UID réel attendu pour ${st.code}`);
+    const seededA01 = seededStages.find((st) => st.code === 'A01-Race');
+    assert.deepEqual(JSON.parse(seededA01!.thresholds_json), { author: 24540, gold: 25870, silver: 29190, bronze: 38030 });
+
+    // Migration : une épreuve encore porteuse d'un UID fictif (sans soumission) est corrigée au redémarrage
+    lib.db
+      .prepare(
+        `UPDATE featured_items SET external_uid = '622_5r252525252525252525252_B08', code = 'B08-Obstacle', name = 'B08-Obstacle (Précision)', thresholds_json = '{"author":30150}' WHERE code = 'B08-Endurance'`
+      )
+      .run();
+    lib.db
+      .prepare(
+        `INSERT INTO featured_items (id, code, name, description, is_ladder, external_uid, thresholds_json, metadata_json, active, sort_order)
+         VALUES ('fake_used', 'C04-Race', 'C04 utilisée', '', 0, '622_5r252525252525252525252_C04', '{"author":1}', '{}', 1, 99)`
+      )
+      .run();
+    lib.db
+      .prepare(
+        `INSERT INTO users (id, username, display_name) VALUES ('lib_u', 'lib', 'Lib')`
+      )
+      .run();
+    lib.db
+      .prepare(
+        `INSERT INTO featured_submissions (user_id, item_id, metric_value, status, external_hash) VALUES ('lib_u', 'fake_used', 40000, 'validated', 'h_fake_used')`
+      )
+      .run();
+    lib.db.close();
+    const relaunched = initDb(libDir);
+    const migrated = relaunched.db
+      .prepare(`SELECT code, name, external_uid, thresholds_json FROM featured_items WHERE id = 'medal_7'`)
+      .get() as { code: string; name: string; external_uid: string; thresholds_json: string };
+    assert.equal(migrated.external_uid, 'u8RcNHvafbeKfHcNvgye0uq_jpb');
+    assert.equal(migrated.code, 'B08-Endurance');
+    assert.equal(migrated.name, 'B08-Endurance');
+    assert.deepEqual(JSON.parse(migrated.thresholds_json), { author: 102500, gold: 107960, silver: 122440, bronze: 153670 });
+    // Une épreuve fictive qui a déjà des soumissions n'est pas réécrite (historique préservé)
+    const untouched = relaunched.db.prepare(`SELECT external_uid FROM featured_items WHERE id = 'fake_used'`).get() as {
+      external_uid: string;
+    };
+    assert.equal(untouched.external_uid, '622_5r252525252525252525252_C04');
+
+    // Import admin : ajoute les pistes choisies, ignore celles déjà présentes, refuse les codes inconnus
+    const before = (relaunched.db.prepare(`SELECT COUNT(*) AS c FROM featured_items`).get() as { c: number }).c;
+    const imported = importOfficialTmnfTracks(relaunched.db, ['E05-Endurance', 'D15-Endurance', 'B08-Endurance']);
+    assert.deepEqual(imported.added.map((it) => it.code), ['D15-Endurance', 'E05-Endurance']);
+    assert.deepEqual(imported.skipped, ['B08-Endurance']);
+    const e05 = imported.added.find((it) => it.code === 'E05-Endurance')!;
+    assert.equal(e05.external_uid, 'eMBnCjky7WmlP9G0R9xOrNFQV7c');
+    assert.equal(e05.is_ladder, 0);
+    assert.deepEqual(e05.thresholds, { author: 3605940, gold: 3900000, silver: 4500000, bronze: 6000000 });
+    assert.equal((relaunched.db.prepare(`SELECT COUNT(*) AS c FROM featured_items`).get() as { c: number }).c, before + 2);
+    assert.throws(() => importOfficialTmnfTracks(relaunched.db, ['A01-Race', 'Z99-Fake']), /Z99-Fake/);
+    assert.equal(
+      (relaunched.db.prepare(`SELECT COUNT(*) AS c FROM featured_items`).get() as { c: number }).c,
+      before + 2,
+      'un import refusé ne doit rien créer (transaction)'
+    );
+
+    // E05-Endurance dure plus d'une heure : son replay doit rester accepté par le parser
+    const e05Replay = parseReplayGbx(
+      buildSampleReplayGbx({ mapUid: e05.external_uid!, bestTimeMs: 3605940, playerLogin: 'endurance_tm' })
+    );
+    assert.equal(e05Replay.valid, true, e05Replay.error);
+    assert.equal(e05Replay.formattedTime, '60:05.940');
+
+    relaunched.db.close();
+    console.log('✅ Bibliothèque TMNF officielle : seed réel, migration des UID fictifs & import admin OK');
   }
 
   console.log('🎉 Tous les tests unitaires, modulaires et de migration HGW sont passés avec succès !');
