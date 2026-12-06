@@ -70,7 +70,7 @@ async function runTests() {
   db.prepare(`INSERT INTO users (id, username, display_name, is_admin) VALUES ('u1', 'hextaz', 'Hextaz', 1)`).run();
 
   assert.throws(
-    () => saveUserSelectedGames(db, 'u1', ['rocket_league', 'tmnf', 'valorant']),
+    () => saveUserSelectedGames(db, 'u1', ['rocket_league', 'tmnf', 'valorant'], new Date('2026-11-16T12:00:00Z')),
     /au moins 4 jeux/,
     'Moins de 4 jeux doit être refusé'
   );
