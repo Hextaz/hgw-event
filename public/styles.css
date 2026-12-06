@@ -250,6 +250,7 @@ body { background: var(--bg-canvas); color: var(--ink-1); font-family: var(--fon
 .hgw-files { display: flex; flex-direction: column; gap: var(--space-1); margin-top: var(--space-3); }
 .hgw-file { display: grid; grid-template-columns: 1fr auto; gap: var(--space-2); align-items: center; padding: var(--space-2) var(--space-3); background: var(--bg-raised); border-radius: var(--radius-sm); font-size: 13px; }
 .hgw-file__name { font-family: var(--font-mono); font-size: 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hgw-file__error { grid-column: 1 / -1; color: var(--danger-500); font-size: 12px; line-height: 1.4; white-space: normal; overflow-wrap: anywhere; }
 
 /* PROOF REVIEW (admin) */
 .hgw-review { display: grid; grid-template-columns: 220px 1fr; gap: var(--space-5); background: var(--bg-surface); border: 1px solid var(--line-subtle); border-radius: var(--radius-lg); padding: var(--space-5); }
@@ -427,6 +428,12 @@ svg.i { width: 18px; height: 18px; flex: none; }
 .switch input:checked { background: var(--danger-500); border-color: var(--danger-500); }
 .switch input:checked::after { transform: translateX(18px); background: var(--ink-1); }
 .check { width: 18px; height: 18px; accent-color: var(--gold-500); }
+.tl-series__head { display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); margin-top: var(--space-2); }
+.tl-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: var(--space-1); }
+.tl-track { display: flex; align-items: center; gap: var(--space-2); padding: var(--space-2); background: var(--bg-raised); border: 1px solid var(--line-subtle); border-radius: var(--radius-sm); cursor: pointer; min-width: 0; }
+.tl-track:has(input:checked) { border-color: var(--gold-500); }
+.tl-track.is-in { opacity: .55; cursor: default; }
+.tl-track__meta { min-width: 0; display: flex; flex-direction: column; gap: 2px; }
 .preview-line { font-size: 14px; padding: var(--space-3); border-radius: var(--radius-sm); background: var(--bg-raised); }
 .hgw-input.compact { height: 32px; font-size: 13px; padding: 0 var(--space-2); }
 .danger-zone { border-color: var(--danger-500); }

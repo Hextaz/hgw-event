@@ -33,6 +33,8 @@ const REJECT_REASONS = [
   'Lien inaccessible : vérifie qu’il est public.',
 ];
 
+// Bibliothèque TMNF officielle : pistes reçues de l'API, sélection en cours et filtre de type
+const tmnfLib = { tracks: [], series: {}, selected: new Set(), type: 'all' };
 let ctx = null; // { getState, getRoute, fetchState, scheduleFetch, renderUser, openTeamsStage, openTombolaStage, phaseInfo }
 
 // État local Admin
@@ -79,6 +81,7 @@ export function initAdmin(context) {
   bindModeration();
   bindCatalog();
   bindFeaturedItemDialog();
+  bindTmnfLibraryDialog();
   bindTourneyDialog();
   bindNewEditionDialog();
   bindManualPoints();
@@ -747,9 +750,12 @@ function renderFeaturedAdmin() {
           <div class="hgw-card__head">
             <div>
               <h2 class="hgw-card__title">Épreuves / Pistes configurées (${items.length})</h2>
-              <p class="hgw-card__desc">${f.connector === 'tmnf_gbx' ? 'Choisis librement tes pistes : glisse un .Challenge.gbx dans la fenêtre d’ajout pour importer UID et médailles.' : 'Ajoute les épreuves de paliers et/ou l’épreuve du Ladder.'}</p>
+              <p class="hgw-card__desc">${f.connector === 'tmnf_gbx' ? 'Ajoute les pistes officielles depuis la Bibliothèque TMNF, ou une map perso en glissant son .Challenge.gbx dans « Nouvelle épreuve ».' : 'Ajoute les épreuves de paliers et/ou l’épreuve du Ladder.'}</p>
             </div>
-            <button type="button" class="hgw-btn hgw-btn--primary hgw-btn--sm" id="fc-add-item">${icon('plus')}Nouvelle épreuve</button>
+            <div class="row">
+              ${f.connector === 'tmnf_gbx' ? `<button type="button" class="hgw-btn hgw-btn--secondary hgw-btn--sm" id="fc-tmnf-lib">${icon('flag')}Bibliothèque TMNF</button>` : ''}
+              <button type="button" class="hgw-btn hgw-btn--primary hgw-btn--sm" id="fc-add-item">${icon('plus')}Nouvelle épreuve</button>
+            </div>
           </div>
           <div class="stack-sm" id="fc-items-list"></div>
         </div>
@@ -844,6 +850,7 @@ function renderFeaturedAdmin() {
     });
 
     $('fc-add-item').addEventListener('click', () => openFeaturedItemDialog(null));
+    $('fc-tmnf-lib')?.addEventListener('click', openTmnfLibrary);
   }
 
   // Toujours rafraîchir la liste des épreuves
@@ -931,6 +938,111 @@ function openFeaturedItemDialog(id) {
   $('fi-delete').disabled = Boolean(item && item.submission_count > 0);
   $('feat-item-dialog').showModal();
   $('fi-code').focus();
+}
+
+async function openTmnfLibrary() {
+  const { ok, data } = await api('/api/admin/featured/tmnf-library');
+  if (!ok) return toastError(data);
+  tmnfLib.tracks = data.tracks || [];
+  tmnfLib.series = data.series || {};
+  tmnfLib.selected = new Set();
+  tmnfLib.type = 'all';
+  $('tl-error').textContent = '';
+  renderTmnfLibrary();
+  $('tmnf-lib-dialog').showModal();
+}
+
+function renderTmnfLibrary() {
+  const types = [...new Set(tmnfLib.tracks.map((t) => t.type))];
+  $('tl-types').innerHTML = ['all', ...types]
+    .map((ty) => {
+      const n = ty === 'all' ? tmnfLib.tracks.length : tmnfLib.tracks.filter((t) => t.type === ty).length;
+      return `<button type="button" data-tl-type="${esc(ty)}" aria-pressed="${tmnfLib.type === ty}">${ty === 'all' ? 'Toutes' : esc(ty)} <span class="hgw-seg__n">${n}</span></button>`;
+    })
+    .join('');
+
+  const visible = tmnfLib.tracks.filter((t) => tmnfLib.type === 'all' || t.type === tmnfLib.type);
+  const bySeries = Object.keys(tmnfLib.series)
+    .map((s) => ({ s, tracks: visible.filter((t) => t.series === s) }))
+    .filter((g) => g.tracks.length);
+  $('tl-list').innerHTML = bySeries.length
+    ? bySeries
+        .map(
+          ({ s, tracks }) => `<div class="tl-series">
+            <div class="tl-series__head">
+              <b>${esc(tmnfLib.series[s])}</b>
+              <button type="button" class="hgw-btn hgw-btn--ghost hgw-btn--sm" data-tl-series="${esc(s)}">Tout cocher</button>
+            </div>
+            <div class="tl-grid">
+              ${tracks
+                .map(
+                  (t) => `<label class="tl-track ${t.in_edition ? 'is-in' : ''}">
+                    <input type="checkbox" class="check" data-tl-code="${esc(t.code)}" ${t.in_edition ? 'disabled' : ''} ${tmnfLib.selected.has(t.code) ? 'checked' : ''} />
+                    <span class="tl-track__meta">
+                      <b class="mono">${esc(t.code)}</b>
+                      <span class="small muted">${t.in_edition ? 'Déjà dans l’édition' : `Auteur ${esc(formatMetric(t.author_ms, 'time_asc'))} · Or ${esc(formatMetric(t.gold_ms, 'time_asc'))}`}</span>
+                    </span>
+                  </label>`
+                )
+                .join('')}
+            </div>
+          </div>`
+        )
+        .join('')
+    : emptyCard('Aucune piste', 'Aucune piste officielle pour ce filtre.');
+  updateTmnfLibraryCount();
+}
+
+function updateTmnfLibraryCount() {
+  const n = tmnfLib.selected.size;
+  $('tl-count').textContent = `${n} piste${n > 1 ? 's' : ''} sélectionnée${n > 1 ? 's' : ''}`;
+  $('tl-submit').disabled = n === 0;
+  $('tl-submit').textContent = n ? `Ajouter ${n} piste${n > 1 ? 's' : ''}` : 'Ajouter';
+}
+
+function bindTmnfLibraryDialog() {
+  const dialog = $('tmnf-lib-dialog');
+  dialog.addEventListener('click', (e) => {
+    const typeBtn = e.target.closest('[data-tl-type]');
+    if (typeBtn) {
+      tmnfLib.type = typeBtn.dataset.tlType;
+      renderTmnfLibrary();
+      return;
+    }
+    const seriesBtn = e.target.closest('[data-tl-series]');
+    if (seriesBtn) {
+      const s = seriesBtn.dataset.tlSeries;
+      tmnfLib.tracks
+        .filter((t) => t.series === s && !t.in_edition && (tmnfLib.type === 'all' || t.type === tmnfLib.type))
+        .forEach((t) => tmnfLib.selected.add(t.code));
+      renderTmnfLibrary();
+    }
+  });
+  dialog.addEventListener('change', (e) => {
+    const box = e.target.closest('[data-tl-code]');
+    if (!box) return;
+    if (box.checked) tmnfLib.selected.add(box.dataset.tlCode);
+    else tmnfLib.selected.delete(box.dataset.tlCode);
+    updateTmnfLibraryCount();
+  });
+  $('tmnf-lib-form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (!tmnfLib.selected.size) return;
+    $('tl-submit').disabled = true;
+    const { ok, data } = await api('/api/admin/featured/tmnf-library/import', { json: { codes: [...tmnfLib.selected] } });
+    if (!ok) {
+      $('tl-error').textContent = plain(data.error) || 'Import impossible.';
+      updateTmnfLibraryCount();
+      return;
+    }
+    dialog.close();
+    toast({
+      title: `${data.added.length} piste${data.added.length > 1 ? 's' : ''} ajoutée${data.added.length > 1 ? 's' : ''}`,
+      text: data.skipped.length ? `Déjà présentes : ${data.skipped.join(', ')}` : data.added.join(', '),
+      type: 'success',
+    });
+    ctx.fetchState();
+  });
 }
 
 function bindFeaturedItemDialog() {

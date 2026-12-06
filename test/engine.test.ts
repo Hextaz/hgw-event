@@ -17,6 +17,7 @@ import {
 } from '../src/catalog.js';
 import { getEventConfig, normalizeJoinUrl, normalizeProofUrl, updateEventConfig } from '../src/config.js';
 import { initDb } from '../src/db.js';
+import { TMNF_OFFICIAL_TRACKS } from '../src/tmnfCatalog.js';
 import { archiveCurrentEdition, listArchivedEditions, startNewEdition } from '../src/editions.js';
 import {
   drawDailyQuestsForUser,
@@ -39,6 +40,7 @@ import {
 import {
   createFeaturedItem,
   deleteFeaturedItem,
+  importOfficialTmnfTracks,
   getFeaturedLadder,
   listFeaturedItems,
   listPendingFeaturedProofs,
@@ -68,7 +70,7 @@ async function runTests() {
   db.prepare(`INSERT INTO users (id, username, display_name, is_admin) VALUES ('u1', 'hextaz', 'Hextaz', 1)`).run();
 
   assert.throws(
-    () => saveUserSelectedGames(db, 'u1', ['rocket_league', 'tmnf', 'valorant']),
+    () => saveUserSelectedGames(db, 'u1', ['rocket_league', 'tmnf', 'valorant'], new Date('2026-11-16T12:00:00Z')),
     /au moins 4 jeux/,
     'Moins de 4 jeux doit être refusé'
   );
@@ -535,12 +537,43 @@ async function runTests() {
     assert.equal(normalizeJoinUrl('tmtp://#join=hgw_srv'), 'tmtp://#join=hgw_srv');
     assert.equal(normalizeJoinUrl('https://trackmania.io/room'), 'https://trackmania.io/room');
 
-    // Replay GBX sans <player login="..."/> doit être rejeté (plus de fallback 'unknown_driver')
-    const noPlayerXml = `<header type="replay" exever="2.11.26"><challenge uid="TEST_UID" name="Map"/><times best="25000" respawns="0"/></header>`;
-    const noPlayerBuf = Buffer.concat([Buffer.from('GBX\x06\x00BUCR'), Buffer.from(noPlayerXml, 'utf8'), Buffer.alloc(128, 0xaa)]);
-    const parsedNoPlayer = parseReplayGbx(noPlayerBuf);
-    assert.equal(parsedNoPlayer.valid, false);
-    assert.match(parsedNoPlayer.error || '', /login/i);
+    // Vrai replay TMNF (enregistré en jeu) : le login vit dans le chunk binaire 0x03093000, pas dans le XML
+    const realReplay = fs.readFileSync(path.join(import.meta.dirname, 'fixtures', 'A01-Race_hextaz66.Replay.Gbx'));
+    const parsedReal = parseReplayGbx(realReplay);
+    assert.equal(parsedReal.valid, true, parsedReal.error);
+    assert.equal(parsedReal.mapUid, 'BeySZdnfuSh4nHY5xztiXLmlrXe');
+    assert.equal(parsedReal.bestTimeMs, 24640);
+    assert.equal(parsedReal.formattedTime, '0:24.640');
+    assert.equal(parsedReal.playerLogin, 'hextaz66');
+    assert.equal(parsedReal.playerNickname, 'hextaz66');
+    assert.equal(parsedReal.respawns, 0);
+    assert.equal(parsedReal.stuntScore, 33);
+    assert.equal(parsedReal.environment, 'Stadium');
+
+    // Chrono du XML falsifié (≠ chrono binaire) : rejet
+    const tampered = Buffer.from(realReplay);
+    const bestIdx = tampered.indexOf('best="24640"', 0, 'latin1');
+    tampered.write('best="19640"', bestIdx, 'latin1');
+    const parsedTampered = parseReplayGbx(tampered);
+    assert.equal(parsedTampered.valid, false);
+    assert.match(parsedTampered.error || '', /incohérent/i);
+
+    // Login binaire absent (chunk 0x03093000 version < 6) : rejet (plus de fallback 'unknown_driver')
+    const noLoginBuf = buildSampleReplayGbx({ mapUid: 'TEST_UID', bestTimeMs: 25000, playerLogin: 'x', chunkVersion: 5 });
+    const parsedNoLogin = parseReplayGbx(noLoginBuf);
+    assert.equal(parsedNoLogin.valid, false);
+    assert.match(parsedNoLogin.error || '', /login/i);
+
+    // En-tête tronqué : rejet propre, sans exception
+    const truncated = parseReplayGbx(realReplay.subarray(0, 90));
+    assert.equal(truncated.valid, false);
+
+    // Une map .Challenge.gbx déposée comme replay : rejet explicite
+    const asReplay = parseReplayGbx(
+      buildSampleChallengeGbx({ mapUid: 'M', name: 'M', authorMs: 1, goldMs: 2, silverMs: 3, bronzeMs: 4 })
+    );
+    assert.equal(asReplay.valid, false);
+    assert.match(asReplay.error || '', /Challenge/);
 
     const corruptRes = parseReplayGbx(Buffer.from('NOT_A_GBX_FILE'));
     assert.equal(corruptRes.valid, false);
@@ -773,6 +806,88 @@ async function runTests() {
 
     secDb.close();
     console.log('✅ Régression sécurité, phases, concurrence atomique, CQS, config, import & tournois OK');
+  }
+
+  // 17. Bibliothèque des 65 pistes TMNF officielles : seed réel, migration des UID fictifs, import admin
+  {
+    const libDir = fs.mkdtempSync(path.join(os.tmpdir(), 'hgw-tmnf-lib-'));
+    const lib = initDb(libDir);
+    const officialUids = new Set(TMNF_OFFICIAL_TRACKS.map((t) => t.uid));
+    assert.equal(TMNF_OFFICIAL_TRACKS.length, 65);
+    assert.equal(officialUids.size, 65);
+
+    // Seed : les pistes à médailles d'une nouvelle installation portent les vrais UID et médailles Nadeo
+    const seededStages = lib.db
+      .prepare(`SELECT code, external_uid, thresholds_json FROM featured_items WHERE is_ladder = 0`)
+      .all() as { code: string; external_uid: string; thresholds_json: string }[];
+    assert.ok(seededStages.length > 0);
+    for (const st of seededStages) assert.ok(officialUids.has(st.external_uid), `UID réel attendu pour ${st.code}`);
+    const seededA01 = seededStages.find((st) => st.code === 'A01-Race');
+    assert.deepEqual(JSON.parse(seededA01!.thresholds_json), { author: 24540, gold: 25870, silver: 29190, bronze: 38030 });
+
+    // Migration : une épreuve encore porteuse d'un UID fictif (sans soumission) est corrigée au redémarrage
+    lib.db
+      .prepare(
+        `UPDATE featured_items SET external_uid = '622_5r252525252525252525252_B08', code = 'B08-Obstacle', name = 'B08-Obstacle (Précision)', thresholds_json = '{"author":30150}' WHERE code = 'B08-Endurance'`
+      )
+      .run();
+    lib.db
+      .prepare(
+        `INSERT INTO featured_items (id, code, name, description, is_ladder, external_uid, thresholds_json, metadata_json, active, sort_order)
+         VALUES ('fake_used', 'C04-Race', 'C04 utilisée', '', 0, '622_5r252525252525252525252_C04', '{"author":1}', '{}', 1, 99)`
+      )
+      .run();
+    lib.db
+      .prepare(
+        `INSERT INTO users (id, username, display_name) VALUES ('lib_u', 'lib', 'Lib')`
+      )
+      .run();
+    lib.db
+      .prepare(
+        `INSERT INTO featured_submissions (user_id, item_id, metric_value, status, external_hash) VALUES ('lib_u', 'fake_used', 40000, 'validated', 'h_fake_used')`
+      )
+      .run();
+    lib.db.close();
+    const relaunched = initDb(libDir);
+    const migrated = relaunched.db
+      .prepare(`SELECT code, name, external_uid, thresholds_json FROM featured_items WHERE id = 'medal_7'`)
+      .get() as { code: string; name: string; external_uid: string; thresholds_json: string };
+    assert.equal(migrated.external_uid, 'u8RcNHvafbeKfHcNvgye0uq_jpb');
+    assert.equal(migrated.code, 'B08-Endurance');
+    assert.equal(migrated.name, 'B08-Endurance');
+    assert.deepEqual(JSON.parse(migrated.thresholds_json), { author: 102500, gold: 107960, silver: 122440, bronze: 153670 });
+    // Une épreuve fictive qui a déjà des soumissions n'est pas réécrite (historique préservé)
+    const untouched = relaunched.db.prepare(`SELECT external_uid FROM featured_items WHERE id = 'fake_used'`).get() as {
+      external_uid: string;
+    };
+    assert.equal(untouched.external_uid, '622_5r252525252525252525252_C04');
+
+    // Import admin : ajoute les pistes choisies, ignore celles déjà présentes, refuse les codes inconnus
+    const before = (relaunched.db.prepare(`SELECT COUNT(*) AS c FROM featured_items`).get() as { c: number }).c;
+    const imported = importOfficialTmnfTracks(relaunched.db, ['E05-Endurance', 'D15-Endurance', 'B08-Endurance']);
+    assert.deepEqual(imported.added.map((it) => it.code), ['D15-Endurance', 'E05-Endurance']);
+    assert.deepEqual(imported.skipped, ['B08-Endurance']);
+    const e05 = imported.added.find((it) => it.code === 'E05-Endurance')!;
+    assert.equal(e05.external_uid, 'eMBnCjky7WmlP9G0R9xOrNFQV7c');
+    assert.equal(e05.is_ladder, 0);
+    assert.deepEqual(e05.thresholds, { author: 3605940, gold: 3900000, silver: 4500000, bronze: 6000000 });
+    assert.equal((relaunched.db.prepare(`SELECT COUNT(*) AS c FROM featured_items`).get() as { c: number }).c, before + 2);
+    assert.throws(() => importOfficialTmnfTracks(relaunched.db, ['A01-Race', 'Z99-Fake']), /Z99-Fake/);
+    assert.equal(
+      (relaunched.db.prepare(`SELECT COUNT(*) AS c FROM featured_items`).get() as { c: number }).c,
+      before + 2,
+      'un import refusé ne doit rien créer (transaction)'
+    );
+
+    // E05-Endurance dure plus d'une heure : son replay doit rester accepté par le parser
+    const e05Replay = parseReplayGbx(
+      buildSampleReplayGbx({ mapUid: e05.external_uid!, bestTimeMs: 3605940, playerLogin: 'endurance_tm' })
+    );
+    assert.equal(e05Replay.valid, true, e05Replay.error);
+    assert.equal(e05Replay.formattedTime, '60:05.940');
+
+    relaunched.db.close();
+    console.log('✅ Bibliothèque TMNF officielle : seed réel, migration des UID fictifs & import admin OK');
   }
 
   console.log('🎉 Tous les tests unitaires, modulaires et de migration HGW sont passés avec succès !');

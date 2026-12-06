@@ -466,6 +466,31 @@
       </form>
     </dialog>
 
+    <!-- DIALOGUE : BIBLIOTHÈQUE TMNF OFFICIELLE (admin) -->
+    <dialog class="hgw-modal hgw-modal--wide" id="tmnf-lib-dialog" aria-labelledby="tl-title">
+      <form id="tmnf-lib-form" novalidate>
+        <div class="hgw-modal__head">
+          <div>
+            <h2 class="hgw-modal__title" id="tl-title">Bibliothèque TMNF officielle</h2>
+            <p class="hgw-card__desc">Les 65 pistes de la campagne Nadeo, avec leur vrai UID et leurs médailles officielles. Coche celles de ton édition.</p>
+          </div>
+          <button type="button" class="hgw-btn hgw-btn--ghost hgw-btn--icon hgw-btn--sm" data-close aria-label="Fermer"><span data-icon="x"></span></button>
+        </div>
+        <div class="hgw-modal__body">
+          <div class="hgw-seg" id="tl-types" role="group" aria-label="Filtrer par type de piste"></div>
+          <div class="stack-sm" id="tl-list"></div>
+          <p class="hgw-field__help t-danger" id="tl-error" role="alert"></p>
+        </div>
+        <div class="hgw-modal__foot" style="justify-content: space-between">
+          <span class="small muted" id="tl-count" aria-live="polite">0 piste sélectionnée</span>
+          <div class="row">
+            <button type="button" class="hgw-btn hgw-btn--ghost" data-close>Annuler</button>
+            <button type="submit" class="hgw-btn hgw-btn--primary" id="tl-submit" disabled>Ajouter</button>
+          </div>
+        </div>
+      </form>
+    </dialog>
+
     <!-- DIALOGUE : TOURNOI (admin CRUD) -->
     <dialog class="hgw-modal hgw-modal--wide" id="tourney-dialog" aria-labelledby="tf-title">
       <form id="tourney-form" novalidate>

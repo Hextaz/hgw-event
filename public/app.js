@@ -49,6 +49,8 @@ let tombolaSpinning = false;
 let sseConnected = false;
 let fetchTimer = null;
 let pastedProofFile = null;
+// Résultat du dernier dépôt de replays : conservé pour survivre au re-rendu déclenché par fetchState()
+let gbxResultsHtml = '';
 
 const REPLAYS_PATH = '%USERPROFILE%\\Documents\\TrackMania\\Tracks\\Replays\\Replays';
 
@@ -865,7 +867,7 @@ function renderFeatured() {
           <span class="hgw-drop__hint">ou clique pour parcourir · jusqu’à 12 fichiers<br />Documents\\TrackMania\\Tracks\\Replays</span>
           <input type="file" id="gbx-input" accept=".gbx" multiple hidden />
         </label>
-        <div class="hgw-files" id="gbx-results" aria-live="polite"></div>
+        <div class="hgw-files" id="gbx-results" aria-live="polite">${gbxResultsHtml}</div>
         <form id="tmnf-login-form" class="hgw-field" style="margin-top: var(--space-5)">
           <label class="hgw-field__label" for="tmnf-login-input">Ton login Trackmania</label>
           <div class="row" style="flex-wrap: nowrap">
@@ -1008,28 +1010,40 @@ async function uploadReplays(files) {
   const list = Array.from(files || []).filter((f) => /\.gbx$/i.test(f.name));
   if (!list.length) return toast({ title: 'Aucun fichier .Replay.gbx', type: 'danger' });
   const box = $('gbx-results');
-  box.innerHTML = list
+  gbxResultsHtml = list
     .map((f) => `<div class="hgw-file"><span class="hgw-file__name">${esc(f.name)}</span><span class="hgw-badge hgw-badge--info"><span class="hgw-spinner" style="width:10px;height:10px"></span>Analyse</span></div>`)
     .join('');
+  box.innerHTML = gbxResultsHtml;
   const fd = new FormData();
   list.forEach((f) => fd.append('replays', f));
   const { ok, data } = await api('/api/tmnf/submit-replays-batch', { method: 'POST', body: fd });
   if (!ok) {
-    box.innerHTML = `<div class="banner banner--danger">${icon('alert')}<span>${esc(plain(data.error) || 'Envoi impossible.')}</span></div>`;
+    gbxResultsHtml = `<div class="banner banner--danger">${icon('alert')}<span>${esc(plain(data.error) || 'Envoi impossible.')}</span></div>`;
+    const failedBox = $('gbx-results');
+    if (failedBox) failedBox.innerHTML = gbxResultsHtml;
     return;
   }
-  box.innerHTML = (data.results || [])
+  gbxResultsHtml = (data.results || [])
     .map((r) =>
       r.ok
         ? `<div class="hgw-file"><span class="hgw-file__name">${esc(r.mapCode)} · ${esc(r.formattedTime)}</span><span class="hgw-badge ${r.deltaPoints > 0 ? 'hgw-badge--success' : ''}">${esc(r.medal)}${r.deltaPoints > 0 ? ` · +${r.deltaPoints}` : ' · pas mieux'}</span></div>`
-        : `<div class="hgw-file"><span class="hgw-file__name">${esc(r.fileName)}</span><span class="hgw-badge hgw-badge--danger" title="${esc(plain(r.error))}">${esc(plain(r.error)).slice(0, 48)}</span></div>`
+        : `<div class="hgw-file hgw-file--error"><span class="hgw-file__name">${esc(r.fileName)}</span><span class="hgw-badge hgw-badge--danger">Refusé</span><span class="hgw-file__error">${esc(plain(r.error))}</span></div>`
     )
     .join('');
+  const resultsBox = $('gbx-results');
+  if (resultsBox) resultsBox.innerHTML = gbxResultsHtml;
+  const firstError = (data.results || []).find((r) => !r.ok);
   toast({
-    title: data.totalDeltaPoints > 0 ? `+${data.totalDeltaPoints} pts · ${data.validCount} replay(s)` : `${data.validCount} replay(s) analysé(s)`,
+    title: data.errorCount
+      ? `${data.errorCount} replay(s) refusé(s)${data.validCount ? ` · ${data.validCount} validé(s)` : ''}`
+      : data.totalDeltaPoints > 0
+        ? `+${data.totalDeltaPoints} pts · ${data.validCount} replay(s)`
+        : `${data.validCount} replay(s) analysé(s)`,
+    text: data.errorCount === 1 && firstError ? plain(firstError.error) : data.errorCount > 1 ? 'Détail sous chaque fichier.' : '',
     type: data.errorCount ? 'danger' : data.totalDeltaPoints > 0 ? 'points' : 'success',
   });
-  $('gbx-input').value = '';
+  const input = $('gbx-input');
+  if (input) input.value = '';
   fetchState();
 }
 

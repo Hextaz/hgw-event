@@ -2,6 +2,7 @@ import Database from 'better-sqlite3';
 import fs from 'node:fs';
 import path from 'node:path';
 import { seedDatabase } from './seed.js';
+import { findOfficialTrackByNumber } from './tmnfCatalog.js';
 
 export interface DbContext {
   db: Database.Database;
@@ -55,6 +56,40 @@ function migratePointsLedgerConstraint(db: Database.Database): void {
   } finally {
     db.pragma('foreign_keys = ON');
   }
+}
+
+/** Préfixe des UID fictifs des anciennes versions du seed (`622_5r25…_A01`), suivi du numéro de piste. */
+const FAKE_TMNF_UID_PATTERN = /^622_5r[25]+_([A-E]\d{2})$/;
+
+/**
+ * Remplace les UID fictifs des anciennes versions du seed par ceux des pistes officielles Nadeo
+ * (UID, code, nom et médailles réels). Seules les épreuves sans aucune soumission sont réécrites :
+ * l'historique d'une épreuve déjà jouée n'est jamais modifié. Idempotent (un UID réel ne matche plus).
+ */
+function migrateFakeTmnfSeedUids(db: Database.Database): void {
+  const candidates = db
+    .prepare(
+      `SELECT fi.id, fi.external_uid FROM featured_items fi
+       WHERE fi.external_uid GLOB '622_5r25*'
+         AND NOT EXISTS (SELECT 1 FROM featured_submissions fs WHERE fs.item_id = fi.id)`
+    )
+    .all() as { id: string; external_uid: string }[];
+  if (candidates.length === 0) return;
+
+  const uidTaken = db.prepare(`SELECT 1 FROM featured_items WHERE external_uid = ?`);
+  const update = db.prepare(
+    `UPDATE featured_items SET external_uid = ?, code = ?, name = ?, thresholds_json = ? WHERE id = ?`
+  );
+  const tx = db.transaction(() => {
+    for (const c of candidates) {
+      const number = FAKE_TMNF_UID_PATTERN.exec(c.external_uid)?.[1];
+      const track = number ? findOfficialTrackByNumber(number) : undefined;
+      if (!track || uidTaken.get(track.uid)) continue;
+      const thresholds = { author: track.author_ms, gold: track.gold_ms, silver: track.silver_ms, bronze: track.bronze_ms };
+      update.run(track.uid, track.code, track.code, JSON.stringify(thresholds), c.id);
+    }
+  });
+  tx();
 }
 
 /**
@@ -405,6 +440,7 @@ export function initDb(customDataDir?: string): DbContext {
   migrateLegacyTmnfToFeatured(db);
 
   seedDatabase(db);
+  migrateFakeTmnfSeedUids(db);
 
   const ctx = { db, dataDir, proofsDir, replaysDir, logosDir };
   if (!customDataDir) {
