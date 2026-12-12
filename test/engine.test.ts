@@ -13,6 +13,7 @@ import {
   exportCatalog,
   importCatalog,
   listCatalog,
+  listPlayerGamesWithSubcategories,
   normalizeLogoUrl,
   updateGame,
   updateQuest,
@@ -29,6 +30,7 @@ import {
   getGlobalLeaderboard,
   getMapLeaderboard,
   getUserRegularitySummary,
+  listUserSelectedSubcategories,
   recordTmnfLiveServerFinish,
   rerollDailyAssignment,
   reviewDailyAssignment,
@@ -1099,12 +1101,88 @@ async function runTests() {
     }[];
     assert.deepEqual(u2SubRows.map((r) => r.subcategory_id), [octo.id]);
 
-    // listCatalog expose subcategories + stats
+    // listCatalog expose subcategories + stats et computeCatalogHealth vérifie packs & sous-catégories vides
+    const emptySubForHealth = createSubcategory(subDb, splat.id, { name: 'SousCat Vide' });
+    // Refus doublon insensible à la casse + sort_order null ne remet pas à 0
+    assert.throws(() => createSubcategory(subDb, splat.id, { name: 'octo expansion' }), /existe déjà|UNIQUE/i);
+    assert.throws(() => updateSubcategory(subDb, emptySubForHealth.id, { name: 'OCTO EXPANSION' }), /existe déjà|UNIQUE/i);
+    const prevOrder = emptySubForHealth.sort_order;
+    const afterNullOrder = updateSubcategory(subDb, emptySubForHealth.id, {
+      sort_order: null,
+    });
+    assert.equal(afterNullOrder.sort_order, prevOrder, 'sort_order: null ne doit pas écraser sort_order par 0');
+
     const catView = listCatalog(subDb);
     assert.ok(catView.subcategories.some((s) => s.id === octo.id));
     assert.ok(catView.subcategories.some((s) => s.id === lethal.id));
+    assert.ok(
+      catView.health.warnings.some((w) => w.message.includes('SousCat Vide') && w.message.includes('sans aucun défi actif')),
+      'computeCatalogHealth doit alerter sur une sous-catégorie active vide'
+    );
+    assert.ok(
+      catView.health.warnings.some((w) => w.message.includes('Phasmophobia') && w.message.includes('Acte I')),
+      'computeCatalogHealth doit signaler les difficultés Acte I manquantes par sous-catégorie sur un jeu pack'
+    );
 
-    // Export / Import JSON round-trip + rétrocompatibilité v1 sans sous-catégories
+    // Helpers domaine partagés : listPlayerGamesWithSubcategories & listUserSelectedSubcategories filtrent les sous-catégories vides
+    const playerGames = listPlayerGamesWithSubcategories(subDb);
+    const playerSplat = playerGames.find((g) => g.id === splat.id);
+    assert.ok(playerSplat);
+    assert.ok(!playerSplat.subcategories.some((s) => s.id === emptySubForHealth.id));
+    saveUserSelectedGames(subDb, 'sub_u2', [splat.id, game3.id], day4, [octo.id, emptySubForHealth.id]);
+    assert.deepEqual(listUserSelectedSubcategories(subDb, 'sub_u2'), [octo.id]);
+    deleteSubcategory(subDb, emptySubForHealth.id);
+
+    // submitDailyProof + reviewDailyAssignment retournent subcategory_id / subcategory_name et enrichissent points_ledger
+    assert.ok(drawnBDay4.length > 0);
+    const lethalTarget = drawnBDay4[0];
+    const submittedLethal = submitDailyProof(
+      subDb,
+      {
+        userId: 'sub_u2',
+        assignmentId: lethalTarget.id,
+        proofUrl: 'https://example.com/lethal-proof.png',
+      },
+      day4
+    );
+    assert.equal(submittedLethal.subcategory_id, lethal.id);
+    assert.equal(submittedLethal.subcategory_name, 'Lethal Company');
+    const reviewedLethal = reviewDailyAssignment(subDb, {
+      assignmentId: lethalTarget.id,
+      action: 'approve',
+      reviewerId: 'admin_test',
+    });
+    assert.equal(reviewedLethal.subcategory_id, lethal.id);
+    assert.equal(reviewedLethal.subcategory_name, 'Lethal Company');
+    const lethalLedger = subDb
+      .prepare(`SELECT label FROM points_ledger WHERE source_ref = ?`)
+      .get(`daily:${lethalTarget.id}`) as { label: string } | undefined;
+    assert.ok(lethalLedger?.label.includes('Lethal Company'));
+
+    // updateQuest changeant de game_id sans subcategory_id remet subcategory_id à null + deleteGame avec sous-catégories/défis ne viole pas les FK
+    const disposableGame = createGame(subDb, { name: 'Jeu Jetable', short_name: 'Jetable' });
+    const disposableSub = createSubcategory(subDb, disposableGame.id, { name: 'DLC Jetable' });
+    const disposableQuest = createQuest(subDb, {
+      game_id: disposableGame.id,
+      subcategory_id: disposableSub.id,
+      title: 'Quête Jetable',
+      description: 'Quête rattachée à une sous-catégorie pour test déplacement et suppression.',
+      difficulty: 'easy',
+    });
+    const movedQuest = updateQuest(subDb, disposableQuest.id, { game_id: game3.id });
+    assert.equal(movedQuest.game_id, game3.id);
+    assert.equal(movedQuest.subcategory_id, null);
+    // Remettre une quête sur disposableSub puis supprimer le jeu entier (transaction quests -> games)
+    createQuest(subDb, {
+      game_id: disposableGame.id,
+      subcategory_id: disposableSub.id,
+      title: 'Quête FK Delete',
+      description: 'Vérifie que deleteGame supprime proprement un jeu avec sous-catégories et défis.',
+      difficulty: 'medium',
+    });
+    assert.equal(deleteGame(subDb, disposableGame.id).deleted, true);
+
+    // Export / Import JSON round-trip + rétrocompatibilité v1 sans sous-catégories + overwrite_matching
     const exported = exportCatalog(subDb);
     const exportedSplat = exported.games.find((g) => g.id === splat.id);
     assert.ok(exportedSplat);
@@ -1122,6 +1200,53 @@ async function runTests() {
       subcategory_id: string | null;
     };
     assert.equal(impOctoQuest.subcategory_id, octo.id);
+
+    // overwrite_matching avec JSON v1 sans champ subcategory_id : DOIT préserver le subcategory_id existant (AUD-DAT-01)
+    const owLegacy = importCatalog(impDb, {
+      mode: 'overwrite_matching',
+      subcategories: [
+        { id: octo.id, game_id: splat.id, name: 'Octo Expansion Deluxe', active: true },
+        { name: 'Orpheline sans game_id' },
+      ],
+      quests: [
+        {
+          id: qOctoEasy.id,
+          game_id: splat.id,
+          title: 'Octo Easy MAJ',
+          description: 'Description mise à jour par un import JSON v1 sans champ subcategory_id.',
+          difficulty: 'easy',
+        },
+      ],
+    });
+    assert.equal(owLegacy.subcategoriesUpdated, 1);
+    assert.equal(owLegacy.questsUpdated, 1);
+    assert.equal(owLegacy.skipped, 1, 'Une entrée payload.subcategories sans game_id doit incrémenter skipped');
+    const afterOwLegacy = impDb.prepare(`SELECT title, subcategory_id FROM quests WHERE id = ?`).get(qOctoEasy.id) as {
+      title: string;
+      subcategory_id: string | null;
+    };
+    assert.equal(afterOwLegacy.title, 'Octo Easy MAJ');
+    assert.equal(afterOwLegacy.subcategory_id, octo.id, 'overwrite_matching v1 ne doit pas effacer subcategory_id');
+
+    // overwrite_matching avec subcategory_id: null explicite : DOIT repasser le défi en défi de base
+    const owReset = importCatalog(impDb, {
+      mode: 'overwrite_matching',
+      quests: [
+        {
+          id: qOctoEasy.id,
+          game_id: splat.id,
+          subcategory_id: null,
+          title: 'Octo Easy Base',
+          description: 'Réaffectation explicite vers la base du jeu via subcategory_id: null.',
+          difficulty: 'easy',
+        },
+      ],
+    });
+    assert.equal(owReset.questsUpdated, 1);
+    const afterOwReset = impDb.prepare(`SELECT subcategory_id FROM quests WHERE id = ?`).get(qOctoEasy.id) as {
+      subcategory_id: string | null;
+    };
+    assert.equal(afterOwReset.subcategory_id, null);
 
     // Import rétrocompatible v1 (sans champ subcategories ni subcategory_id) + rejet cross-game à l'import
     const legacyImp = importCatalog(impDb, {

@@ -250,6 +250,7 @@ export function initDb(customDataDir?: string): DbContext {
     );
 
     CREATE INDEX IF NOT EXISTS idx_game_subcat_game ON game_subcategories(game_id);
+    CREATE UNIQUE INDEX IF NOT EXISTS idx_game_subcat_game_name_nocase ON game_subcategories(game_id, LOWER(name));
 
     CREATE TABLE IF NOT EXISTS user_game_subcategories (
       user_id TEXT NOT NULL,

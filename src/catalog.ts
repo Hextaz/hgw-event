@@ -31,7 +31,7 @@ export interface SubcategoryInput {
   game_id?: string;
   name?: string;
   active?: boolean | number;
-  sort_order?: number;
+  sort_order?: number | string | null;
 }
 
 export interface GameInput {
@@ -117,6 +117,12 @@ function resolveQuestSubcategoryId(db: Database.Database, gameId: string, rawSub
   return sub.id;
 }
 
+function parseOptionalSortOrder(v: unknown, fallback: number): number {
+  if (v === undefined || v === null || v === '') return fallback;
+  const n = Number(v);
+  return Number.isFinite(n) ? Math.trunc(n) : fallback;
+}
+
 // ---------------------------------------------------------------------------
 // LECTURE & DIAGNOSTIC DE SANTÉ
 // ---------------------------------------------------------------------------
@@ -153,15 +159,30 @@ export function computeCatalogHealth(
       continue;
     }
     const baseQuests = accessible.filter((q) => !q.subcategory_id);
-    const coveragePool = baseQuests.length > 0 ? baseQuests : accessible;
-    const missingAct1 = DIFFICULTIES.filter((d) => !coveragePool.some((q) => q.difficulty === d && (q.unlock_week || 1) <= 1));
-    if (missingAct1.length > 0) {
-      const labels = missingAct1.map((d) => (d === 'easy' ? 'Facile' : d === 'medium' ? 'Moyen' : 'Difficile')).join(', ');
-      warnings.push({
-        level: 'warn',
-        gameId: g.id,
-        message: `${g.short_name} : aucun défi ${labels} ${baseQuests.length > 0 && g.subcategory_count > 0 ? 'de base ' : ''}disponible dès l'Acte I.`,
-      });
+    if (baseQuests.length > 0) {
+      const missingAct1 = DIFFICULTIES.filter((d) => !baseQuests.some((q) => q.difficulty === d && (q.unlock_week || 1) <= 1));
+      if (missingAct1.length > 0) {
+        const labels = missingAct1.map((d) => (d === 'easy' ? 'Facile' : d === 'medium' ? 'Moyen' : 'Difficile')).join(', ');
+        warnings.push({
+          level: 'warn',
+          gameId: g.id,
+          message: `${g.short_name} : aucun défi ${labels} ${g.subcategory_count > 0 ? 'de base ' : ''}disponible dès l'Acte I.`,
+        });
+      }
+    } else {
+      const playableSubs = subcategories.filter((s) => s.game_id === g.id && s.active && s.active_quest_count > 0);
+      for (const s of playableSubs) {
+        const subQuests = accessible.filter((q) => q.subcategory_id === s.id);
+        const missingAct1 = DIFFICULTIES.filter((d) => !subQuests.some((q) => q.difficulty === d && (q.unlock_week || 1) <= 1));
+        if (missingAct1.length > 0) {
+          const labels = missingAct1.map((d) => (d === 'easy' ? 'Facile' : d === 'medium' ? 'Moyen' : 'Difficile')).join(', ');
+          warnings.push({
+            level: 'warn',
+            gameId: g.id,
+            message: `${g.short_name} · ${s.name} : aucun défi ${labels} disponible dès l'Acte I.`,
+          });
+        }
+      }
     }
 
     const emptySubs = subcategories.filter((s) => s.game_id === g.id && s.active && s.active_quest_count === 0);
@@ -184,6 +205,43 @@ export function computeCatalogHealth(
     warnings,
     healthy: warnings.filter((w) => w.level === 'danger').length === 0,
   };
+}
+
+export function listPlayerGamesWithSubcategories(db: Database.Database) {
+  const rawGames = db
+    .prepare(
+      `SELECT g.*,
+         (SELECT COUNT(*) FROM quests q
+            LEFT JOIN game_subcategories gs ON gs.id = q.subcategory_id
+          WHERE q.game_id = g.id AND q.active = 1 AND (q.subcategory_id IS NULL OR gs.active = 1)) AS active_quest_count,
+         (SELECT COUNT(*) FROM quests q WHERE q.game_id = g.id AND q.active = 1 AND q.subcategory_id IS NULL) AS base_active_quest_count
+       FROM games g
+       ORDER BY g.sort_order ASC`
+    )
+    .all() as (GameRow & { active_quest_count: number; base_active_quest_count: number })[];
+
+  const activeSubcatRows = db
+    .prepare(
+      `SELECT gs.*,
+         (SELECT COUNT(*) FROM quests q WHERE q.subcategory_id = gs.id AND q.active = 1) AS active_quest_count
+       FROM game_subcategories gs
+       WHERE gs.active = 1
+       ORDER BY gs.game_id ASC, gs.sort_order ASC, gs.name ASC`
+    )
+    .all() as (GameSubcategoryRow & { active_quest_count: number })[];
+
+  const subcatsByGame = new Map<string, (GameSubcategoryRow & { active_quest_count: number })[]>();
+  for (const s of activeSubcatRows) {
+    if (s.active_quest_count <= 0) continue;
+    const list = subcatsByGame.get(s.game_id) || [];
+    list.push(s);
+    subcatsByGame.set(s.game_id, list);
+  }
+
+  return rawGames.map((g) => ({
+    ...g,
+    subcategories: g.is_universal ? [] : subcatsByGame.get(g.id) || [],
+  }));
 }
 
 export function listCatalog(db: Database.Database) {
@@ -391,7 +449,11 @@ export function importCatalog(
     if (Array.isArray(payload.subcategories)) {
       for (const sc of payload.subcategories) {
         const gameId = String(sc?.game_id || '').trim();
-        if (gameId) pendingSubcategories.push({ ...sc, game_id: gameId });
+        if (!gameId) {
+          skipped++;
+          continue;
+        }
+        pendingSubcategories.push({ ...sc, game_id: gameId });
       }
     }
 
@@ -439,10 +501,7 @@ export function importCatalog(
             skipped++;
             continue;
           }
-          const nextOrder =
-            sc?.sort_order !== undefined && Number.isFinite(Number(sc.sort_order))
-              ? Math.trunc(Number(sc.sort_order))
-              : existing.sort_order;
+          const nextOrder = parseOptionalSortOrder(sc?.sort_order, existing.sort_order);
           db.prepare(`UPDATE game_subcategories SET name = ?, active = ?, sort_order = ? WHERE id = ?`).run(
             name,
             active,
@@ -459,10 +518,7 @@ export function importCatalog(
             .prepare(`SELECT COALESCE(MAX(sort_order), 0) AS m FROM game_subcategories WHERE game_id = ?`)
             .get(gameId) as { m: number }
         ).m;
-        const nextOrder =
-          sc?.sort_order !== undefined && Number.isFinite(Number(sc.sort_order))
-            ? Math.trunc(Number(sc.sort_order))
-            : maxOrder + 1;
+        const nextOrder = parseOptionalSortOrder(sc?.sort_order, maxOrder + 1);
         const newId = uniqueId(db, 'game_subcategories', explicitId || `${gameId}_${slugify(name)}`);
         db.prepare(
           `INSERT INTO game_subcategories (id, game_id, name, active, sort_order) VALUES (?, ?, ?, ?, ?)`
@@ -488,8 +544,9 @@ export function importCatalog(
         continue;
       }
 
+      const hasSubField = q?.subcategory_id !== undefined;
       let subcategoryId: string | null = null;
-      const rawSubId = q?.subcategory_id !== undefined && q?.subcategory_id !== null ? String(q.subcategory_id).trim() : '';
+      const rawSubId = hasSubField && q?.subcategory_id !== null ? String(q.subcategory_id).trim() : '';
       if (rawSubId) {
         const candidateId = subIdRemap.get(rawSubId) || subIdRemap.get(slugify(rawSubId)) || rawSubId;
         const subRow = (db.prepare(`SELECT id, game_id FROM game_subcategories WHERE id = ?`).get(candidateId) ||
@@ -524,7 +581,7 @@ export function importCatalog(
           ).c > 0;
           const nextDifficulty = locked ? existing.difficulty : difficulty;
           const nextPoints = cfg.quest_points[nextDifficulty];
-          const nextSubId = existing.game_id === gameId ? subcategoryId : existing.subcategory_id;
+          const nextSubId = existing.game_id === gameId && hasSubField ? subcategoryId : existing.subcategory_id;
           db.prepare(
             `UPDATE quests SET title = ?, description = ?, difficulty = ?, points = ?, proof_hint = ?, unlock_week = ?, active = ?, subcategory_id = ? WHERE id = ?`
           ).run(title, description, nextDifficulty, nextPoints, proofHint, unlockWeek, active, nextSubId, existing.id);
@@ -657,10 +714,7 @@ export function createSubcategory(db: Database.Database, gameId: string, input: 
   const maxOrder = (
     db.prepare(`SELECT COALESCE(MAX(sort_order), 0) AS m FROM game_subcategories WHERE game_id = ?`).get(gid) as { m: number }
   ).m;
-  const sort_order =
-    input.sort_order !== undefined && Number.isFinite(Number(input.sort_order))
-      ? Math.trunc(Number(input.sort_order))
-      : maxOrder + 1;
+  const sort_order = parseOptionalSortOrder(input.sort_order, maxOrder + 1);
   const id = uniqueId(db, 'game_subcategories', slugify(input.id || `${gid}_${name}`));
 
   db.prepare(`INSERT INTO game_subcategories (id, game_id, name, active, sort_order) VALUES (?, ?, ?, ?, ?)`).run(
@@ -686,10 +740,7 @@ export function updateSubcategory(db: Database.Database, id: string, input: Subc
   }
 
   const nextActive = input.active !== undefined ? (input.active ? 1 : 0) : sub.active;
-  const nextOrder =
-    input.sort_order !== undefined && Number.isFinite(Number(input.sort_order))
-      ? Math.trunc(Number(input.sort_order))
-      : sub.sort_order;
+  const nextOrder = parseOptionalSortOrder(input.sort_order, sub.sort_order);
 
   db.prepare(`UPDATE game_subcategories SET name = ?, active = ?, sort_order = ? WHERE id = ?`).run(
     nextName,

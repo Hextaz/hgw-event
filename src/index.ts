@@ -18,6 +18,7 @@ import {
   exportCatalog,
   importCatalog,
   listCatalog,
+  listPlayerGamesWithSubcategories,
   updateGame,
   updateQuest,
   updateSubcategory,
@@ -37,6 +38,7 @@ import {
   getUserActGameCounts,
   getUserRegularitySummary,
   grantManualPoints,
+  listUserSelectedSubcategories,
   recalculateAllRegularityBonuses,
   rerollDailyAssignment,
   reviewDailyAssignment,
@@ -79,7 +81,6 @@ import {
   errorMessage,
   type DailyAssignmentDetailRow,
   type GameRow,
-  type GameSubcategoryRow,
   type PointsLedgerRow,
   type RegularitySummary,
   type TournamentRow,
@@ -484,39 +485,7 @@ app.get('/api/state', (req: AuthedRequest, res) => {
     return;
   }
 
-  const rawGames = db
-    .prepare(
-      `SELECT g.*,
-         (SELECT COUNT(*) FROM quests q
-            LEFT JOIN game_subcategories gs ON gs.id = q.subcategory_id
-          WHERE q.game_id = g.id AND q.active = 1 AND (q.subcategory_id IS NULL OR gs.active = 1)) AS active_quest_count,
-         (SELECT COUNT(*) FROM quests q WHERE q.game_id = g.id AND q.active = 1 AND q.subcategory_id IS NULL) AS base_active_quest_count
-       FROM games g ORDER BY g.sort_order ASC`
-    )
-    .all() as (GameRow & { active_quest_count: number; base_active_quest_count: number })[];
-
-  const activeSubcatRows = db
-    .prepare(
-      `SELECT gs.*,
-         (SELECT COUNT(*) FROM quests q WHERE q.subcategory_id = gs.id AND q.active = 1) AS active_quest_count
-       FROM game_subcategories gs
-       WHERE gs.active = 1
-       ORDER BY gs.game_id ASC, gs.sort_order ASC, gs.name ASC`
-    )
-    .all() as (GameSubcategoryRow & { active_quest_count: number })[];
-
-  const subcatsByGame = new Map<string, (GameSubcategoryRow & { active_quest_count: number })[]>();
-  for (const s of activeSubcatRows) {
-    if (s.active_quest_count <= 0) continue;
-    const list = subcatsByGame.get(s.game_id) || [];
-    list.push(s);
-    subcatsByGame.set(s.game_id, list);
-  }
-
-  const games = rawGames.map((g) => ({
-    ...g,
-    subcategories: g.is_universal ? [] : subcatsByGame.get(g.id) || [],
-  }));
+  const games = listPlayerGamesWithSubcategories(db);
 
   const leaderboard = getGlobalLeaderboard(db);
   const featuredLadder = getFeaturedLadder(db);
@@ -551,16 +520,7 @@ app.get('/api/state', (req: AuthedRequest, res) => {
       db.prepare(`SELECT game_id FROM user_games WHERE user_id = ?`).all(req.user.id) as { game_id: string }[]
     ).map((r) => r.game_id);
 
-    mySelectedSubcategories = (
-      db
-        .prepare(
-          `SELECT ugs.subcategory_id
-           FROM user_game_subcategories ugs
-           JOIN game_subcategories gs ON gs.id = ugs.subcategory_id
-           WHERE ugs.user_id = ? AND gs.active = 1`
-        )
-        .all(req.user.id) as { subcategory_id: string }[]
-    ).map((r) => r.subcategory_id);
+    mySelectedSubcategories = listUserSelectedSubcategories(db, req.user.id);
 
     if (mySelectedGames.length >= eventConfig.min_selected_games && isPlayablePhase(eventConfig.effective_phase)) {
       myDailyQuests = drawDailyQuestsForUser(db, req.user.id);
@@ -751,13 +711,21 @@ app.post('/api/profile/tmnf-login', requireAuth, (req: AuthedRequest, res) => {
 
 app.post('/api/profile/games', requireAuth, (req: AuthedRequest, res) => {
   try {
-    const gameIds = Array.isArray(req.body.gameIds) ? req.body.gameIds.map(String) : [];
-    const subcategoryIds = Array.isArray(req.body.subcategoryIds) ? req.body.subcategoryIds.map(String) : [];
-    const tmnfLogin = typeof req.body.tmnfLogin === 'string' ? req.body.tmnfLogin : undefined;
-    if (tmnfLogin !== undefined) {
-      updateUserTmnfLogin(db, req.user!.id, tmnfLogin, { isAdmin: req.user!.is_admin === 1 });
+    const rawGameIds = Array.isArray(req.body?.gameIds) ? req.body.gameIds : [];
+    const rawSubIds = Array.isArray(req.body?.subcategoryIds) ? req.body.subcategoryIds : [];
+    if (rawGameIds.length > 200 || rawSubIds.length > 500) {
+      res.status(400).json({ error: 'Sélection trop volumineuse.' });
+      return;
     }
-    const result = saveUserSelectedGames(db, req.user!.id, gameIds, new Date(), subcategoryIds);
+    const gameIds = rawGameIds.map(String);
+    const subcategoryIds = rawSubIds.map(String);
+    const tmnfLogin = typeof req.body?.tmnfLogin === 'string' ? req.body.tmnfLogin : undefined;
+    const result = db.transaction(() => {
+      if (tmnfLogin !== undefined) {
+        updateUserTmnfLogin(db, req.user!.id, tmnfLogin, { isAdmin: req.user!.is_admin === 1 });
+      }
+      return saveUserSelectedGames(db, req.user!.id, gameIds, new Date(), subcategoryIds);
+    })();
     const quests = drawDailyQuestsForUser(db, req.user!.id);
     res.json({ ok: true, ...result, quests });
   } catch (err: unknown) {
@@ -1749,7 +1717,8 @@ app.delete('/api/admin/subcategories/:id', requireAdmin, (req: AuthedRequest, re
     catalogChanged();
     res.json({ ok: true });
   } catch (err: unknown) {
-    res.status(409).json({ error: errorMessage(err) });
+    const msg = errorMessage(err);
+    res.status(/introuvable/i.test(msg) ? 404 : 409).json({ error: msg });
   }
 });
 

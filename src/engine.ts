@@ -225,6 +225,24 @@ export function getUserActGameCounts(
 }
 
 /**
+ * Retourne les sous-catégories actives (et jouables) cochées par un joueur.
+ */
+export function listUserSelectedSubcategories(db: Database.Database, userId: string): string[] {
+  return (
+    db
+      .prepare(
+        `SELECT ugs.subcategory_id
+         FROM user_game_subcategories ugs
+         JOIN game_subcategories gs ON gs.id = ugs.subcategory_id
+         WHERE ugs.user_id = ?
+           AND gs.active = 1
+           AND EXISTS (SELECT 1 FROM quests q WHERE q.subcategory_id = gs.id AND q.active = 1)`
+      )
+      .all(userId) as { subcategory_id: string }[]
+  ).map((r) => r.subcategory_id);
+}
+
+/**
  * Sauvegarde les jeux et sous-catégories cochés par un joueur (min configuré hors Fil Rouge)
  * et tire ses premiers défis du jour si l'édition est active.
  */
@@ -273,7 +291,7 @@ export function saveUserSelectedGames(
     new Set(
       (subcategoryIds || []).filter((sid) => {
         const sub = activeSubMap.get(sid);
-        return Boolean(sub && selectedSet.has(sub.game_id));
+        return Boolean(sub && sub.active_quest_count > 0 && selectedSet.has(sub.game_id));
       })
     )
   );
@@ -283,7 +301,7 @@ export function saveUserSelectedGames(
     if (game.base_active_count === 0) {
       const hasPlayableSub = cleanedSubcategories.some((sid) => {
         const sub = activeSubMap.get(sid);
-        return Boolean(sub && sub.game_id === gid && sub.active_quest_count > 0);
+        return Boolean(sub && sub.game_id === gid);
       });
       if (!hasPlayableSub) {
         throw new Error(
@@ -831,7 +849,7 @@ export function reviewDailyAssignment(
         row.user_id,
         sourceRef,
         row.points,
-        `${row.game_emoji} Défi ${row.game_name} — ${row.title} (+${row.points} pts)`
+        `${row.game_emoji} Défi ${row.game_name}${row.subcategory_name ? ` · ${row.subcategory_name}` : ''} — ${row.title} (+${row.points} pts)`
       );
     } else {
       const res = db
@@ -855,10 +873,12 @@ export function reviewDailyAssignment(
 
   return db
     .prepare(
-      `SELECT da.*, q.title, q.description, q.points, q.difficulty, q.game_id, g.name AS game_name, g.emoji AS game_emoji, u.display_name
+      `SELECT da.*, q.title, q.description, q.points, q.difficulty, q.game_id, q.subcategory_id, gs.name AS subcategory_name,
+              g.name AS game_name, g.emoji AS game_emoji, u.display_name
        FROM daily_assignments da
        JOIN quests q ON q.id = da.quest_id
        JOIN games g ON g.id = q.game_id
+       LEFT JOIN game_subcategories gs ON gs.id = q.subcategory_id
        JOIN users u ON u.id = da.user_id
        WHERE da.id = ?`
     )

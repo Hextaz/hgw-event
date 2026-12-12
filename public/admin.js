@@ -1722,11 +1722,11 @@ function renderCatalogDetail() {
         <button type="button" class="hgw-btn hgw-btn--primary hgw-btn--sm" id="cat-add-quest">${icon('plus')}Nouveau défi</button>
       </div>
     </div>
-    <div class="coverage" title="Défis actifs pouvant être tirés, par difficulté et par acte">
+    <div class="coverage" title="${subs.length > 0 ? (g.base_active_quest_count > 0 ? 'Défis de base actifs pouvant être tirés, par difficulté et par acte (hors sous-catégories)' : 'Défis actifs cumulés des sous-catégories, par difficulté et par acte') : 'Défis actifs pouvant être tirés, par difficulté et par acte'}">
       <span></span>${DIFFS.map((d) => `<span class="coverage__h">${DIFF_LABEL[d]} · ${pts[d]} pts</span>`).join('')}
       ${covRows}
     </div>
-    ${g.active && cov[1].some((c) => c === 0) ? `<div class="banner banner--info" style="margin-bottom: var(--space-4)">${icon('alert')}<span>Prévois au moins un défi facile, moyen et difficile dès l’Acte I pour éviter les répétitions.</span></div>` : ''}
+    ${g.active && cov[1].some((c) => c === 0) ? `<div class="banner banner--info" style="margin-bottom: var(--space-4)">${icon('alert')}<span>Prévois au moins un défi ${g.base_active_quest_count > 0 && subs.length > 0 ? 'de base ' : ''}facile, moyen et difficile dès l’Acte I pour éviter les répétitions.</span></div>` : ''}
     ${subcatsSection}
     ${subFilterBar}
     <div class="row" style="justify-content: space-between; margin-bottom: var(--space-3)">
@@ -1750,25 +1750,33 @@ function renderCatalogDetail() {
   box.querySelector('#cat-add-quest').addEventListener('click', () => openQuestDialog(null));
   box.querySelector('#cat-add-subcat')?.addEventListener('submit', async (e) => {
     e.preventDefault();
+    const form = e.currentTarget;
+    const submitBtn = form.querySelector('button[type="submit"]');
+    if (submitBtn?.disabled) return;
     const input = box.querySelector('#cat-new-subcat');
     const name = input.value.trim();
     if (name.length < 2) return toast({ title: 'Nom trop court', text: 'Au moins 2 caractères.', type: 'danger' });
-    const { ok, data } = await api(`/api/admin/games/${encodeURIComponent(g.id)}/subcategories`, {
-      json: { name },
-    });
-    if (!ok) return toastError(data);
-    toast({ title: 'Sous-catégorie ajoutée', text: data.subcategory.name, type: 'success' });
-    await loadCatalog();
-    ctx.fetchState();
+    if (submitBtn) submitBtn.disabled = true;
+    try {
+      const { ok, data } = await api(`/api/admin/games/${encodeURIComponent(g.id)}/subcategories`, {
+        json: { name },
+      });
+      if (!ok) return toastError(data);
+      toast({ title: 'Sous-catégorie ajoutée', text: data.subcategory.name, type: 'success' });
+      await loadCatalog();
+      ctx.fetchState();
+    } finally {
+      if (submitBtn) submitBtn.disabled = false;
+    }
   });
   box.querySelectorAll('[data-sub-rename]').forEach((b) =>
     b.addEventListener('click', () => renameSubcategory(b.dataset.subRename))
   );
   box.querySelectorAll('[data-sub-toggle]').forEach((b) =>
-    b.addEventListener('click', () => toggleSubcategory(b.dataset.subToggle))
+    b.addEventListener('click', () => toggleSubcategory(b.dataset.subToggle, b))
   );
   box.querySelectorAll('[data-sub-delete]').forEach((b) =>
-    b.addEventListener('click', () => removeSubcategory(b.dataset.subDelete))
+    b.addEventListener('click', () => removeSubcategory(b.dataset.subDelete, b))
   );
   box.querySelectorAll('#cat-sub-filter [data-sf]').forEach((b) =>
     b.addEventListener('click', () => {
@@ -1810,34 +1818,44 @@ async function renameSubcategory(id) {
   ctx.fetchState();
 }
 
-async function toggleSubcategory(id) {
+async function toggleSubcategory(id, btn) {
   const s = catSubcategoryById(id);
-  if (!s) return;
-  const { ok, data } = await api(`/api/admin/subcategories/${encodeURIComponent(id)}`, {
-    method: 'PUT',
-    json: { active: !s.active },
-  });
-  if (!ok) return toastError(data);
-  toast({ title: s.active ? 'Sous-catégorie désactivée' : 'Sous-catégorie réactivée', type: 'success' });
-  await loadCatalog();
-  ctx.fetchState();
+  if (!s || btn?.disabled) return;
+  if (btn) btn.disabled = true;
+  try {
+    const { ok, data } = await api(`/api/admin/subcategories/${encodeURIComponent(id)}`, {
+      method: 'PUT',
+      json: { active: !s.active },
+    });
+    if (!ok) return toastError(data);
+    toast({ title: s.active ? 'Sous-catégorie désactivée' : 'Sous-catégorie réactivée', type: 'success' });
+    await loadCatalog();
+    ctx.fetchState();
+  } finally {
+    if (btn) btn.disabled = false;
+  }
 }
 
-async function removeSubcategory(id) {
+async function removeSubcategory(id, btn) {
   const s = catSubcategoryById(id);
-  if (!s) return;
+  if (!s || btn?.disabled) return;
   const confirmed = await confirmDialog({
     title: 'Supprimer cette sous-catégorie ?',
     message: `Supprimer définitivement « ${plain(s.name)} » ?`,
     confirmLabel: 'Supprimer',
   });
   if (!confirmed) return;
-  const { ok, data } = await api(`/api/admin/subcategories/${encodeURIComponent(id)}`, { method: 'DELETE' });
-  if (!ok) return toastError(data);
-  if (catSubFilter === id) catSubFilter = 'all';
-  toast({ title: 'Sous-catégorie supprimée', type: 'success' });
-  await loadCatalog();
-  ctx.fetchState();
+  if (btn) btn.disabled = true;
+  try {
+    const { ok, data } = await api(`/api/admin/subcategories/${encodeURIComponent(id)}`, { method: 'DELETE' });
+    if (!ok) return toastError(data);
+    if (catSubFilter === id) catSubFilter = 'all';
+    toast({ title: 'Sous-catégorie supprimée', type: 'success' });
+    await loadCatalog();
+    ctx.fetchState();
+  } finally {
+    if (btn) btn.disabled = false;
+  }
 }
 
 function renderCatalogRows() {
