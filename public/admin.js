@@ -52,6 +52,7 @@ let catalogStale = true;
 let catalogLoading = false;
 let catGameId = null;
 let catFilter = 'all';
+let catSubFilter = 'all';
 let catSearch = '';
 let gameEdit = null;
 let questEdit = null;
@@ -170,7 +171,7 @@ function renderReview() {
     <div class="hgw-review">
       ${media}
       <div>
-        <div class="hgw-review__meta">${avatar(p)}<b style="color:var(--ink-1)">${esc(p.display_name)}</b><span>· ${esc(p.game_name)} · ${esc(timeAgo(p.submitted_at))}</span>
+        <div class="hgw-review__meta">${avatar(p)}<b style="color:var(--ink-1)">${esc(p.display_name)}</b><span>· ${esc(p.game_name)}${p.subcategory_name ? ` · ${esc(p.subcategory_name)}` : ''} · ${esc(timeAgo(p.submitted_at))}</span>
           ${badges}
           <span class="hgw-review__queue" style="margin-left:auto">${reviewIndex + 1} / ${list.length}</span></div>
         <h3 class="hgw-review__title">${esc(plain(p.title))}</h3>
@@ -1551,14 +1552,26 @@ function catGame(id = catGameId) {
   return adminCatalog?.games.find((g) => g.id === id) || null;
 }
 
+function catSubcategories(gameId = catGameId) {
+  return (adminCatalog?.subcategories || []).filter((s) => s.game_id === gameId);
+}
+
+function catSubcategoryById(id) {
+  if (!id) return null;
+  return (adminCatalog?.subcategories || []).find((s) => s.id === id) || null;
+}
+
 function catQuests(gameId = catGameId) {
   return (adminCatalog?.quests || []).filter((q) => q.game_id === gameId);
 }
 
 function coverage(gameId) {
   const actsCount = adminCatalog?.actsCount || 2;
-  const qs = catQuests(gameId).filter((q) => q.active);
-  const count = (act, d) => qs.filter((q) => q.difficulty === d && (q.unlock_week || 1) <= act).length;
+  const activeSubIds = new Set(catSubcategories(gameId).filter((s) => s.active).map((s) => s.id));
+  const qs = catQuests(gameId).filter((q) => q.active && (!q.subcategory_id || activeSubIds.has(q.subcategory_id)));
+  const base = qs.filter((q) => !q.subcategory_id);
+  const pool = base.length > 0 ? base : qs;
+  const count = (act, d) => pool.filter((q) => q.difficulty === d && (q.unlock_week || 1) <= act).length;
   const out = {};
   for (let a = 1; a <= actsCount; a++) out[a] = DIFFS.map((d) => count(a, d));
   return out;
@@ -1594,14 +1607,14 @@ function renderCatalog() {
 
   const games = adminCatalog.games;
   const activeCount = games.filter((g) => g.active).length;
-  $('cat-games-desc').textContent = `${activeCount} actif${activeCount > 1 ? 's' : ''} · ${adminCatalog.quests.filter((q) => q.active).length} défis tirables`;
+  $('cat-games-desc').textContent = `${activeCount} actif${activeCount > 1 ? 's' : ''} · ${adminCatalog.health?.totalActiveQuests ?? adminCatalog.quests.filter((q) => q.active).length} défis tirables`;
   $('cat-games').innerHTML = games
     .map(
       (g) => `<button type="button" role="option" class="cat-game ${g.active ? '' : 'is-off'}" data-cat-game="${esc(g.id)}" aria-selected="${g.id === catGameId}">
         ${monogram(g)}
         <span style="min-width: 0">
           <span class="cat-game__name">${esc(g.short_name)}</span>
-          <span class="cat-game__meta">${g.active_quest_count} défi${g.active_quest_count > 1 ? 's' : ''} · ${g.is_universal ? 'tous' : `${g.player_count} joueur${g.player_count > 1 ? 's' : ''}`}${g.active ? '' : ' · inactif'}</span>
+          <span class="cat-game__meta">${g.active_quest_count} défi${g.active_quest_count > 1 ? 's' : ''}${g.subcategory_count > 0 ? ` · ${g.subcategory_count} sous-cat.` : ''} · ${g.is_universal ? 'tous' : `${g.player_count} joueur${g.player_count > 1 ? 's' : ''}`}${g.active ? '' : ' · inactif'}</span>
         </span>
         ${hasCoverageHole(g) ? `<span class="cat-game__warn" title="Il manque une difficulté dès l’Acte I">${icon('alert')}</span>` : ''}
       </button>`
@@ -1613,6 +1626,7 @@ function renderCatalog() {
     .forEach((b) =>
       b.addEventListener('click', () => {
         catGameId = b.dataset.catGame;
+        catSubFilter = 'all';
         catSearch = '';
         renderCatalog();
       })
@@ -1632,6 +1646,10 @@ function renderCatalogDetail() {
   const cov = coverage(g.id);
   const pts = adminCatalog.pointsByDifficulty;
   const all = catQuests(g.id);
+  const subs = catSubcategories(g.id);
+  if (catSubFilter !== 'all' && catSubFilter !== 'base' && !subs.some((s) => s.id === catSubFilter)) {
+    catSubFilter = 'all';
+  }
   const covRows = Array.from({ length: actsCount }, (_, i) => {
     const a = i + 1;
     const label = acts[i]?.name || `Acte ${a}`;
@@ -1643,6 +1661,52 @@ function renderCatalogDetail() {
     ...Array.from({ length: actsCount }, (_, i) => [`w${i + 1}`, acts[i]?.name || `Acte ${i + 1}`, all.filter((q) => q.unlock_week === i + 1 && q.active).length]),
     ['off', 'Archivés', all.filter((q) => !q.active).length],
   ];
+
+  const subcatsSection = g.is_universal
+    ? ''
+    : `<div class="cat-subcats">
+        <div class="cat-subcats__head">
+          <span class="cat-subcats__title">Sous-catégories (${subs.length})</span>
+          <span class="small faint">Optionnel : DLC, opus ou sous-jeux que le joueur coche en plus.</span>
+        </div>
+        ${
+          subs.length
+            ? `<div class="cat-subcats__list">${subs
+                .map(
+                  (s) => `<div class="cat-subcat-chip ${s.active ? '' : 'is-off'}">
+                    <span class="cat-subcat-chip__name">${esc(s.name)}</span>
+                    <span class="cat-subcat-chip__meta">${s.active_quest_count} défi${s.active_quest_count > 1 ? 's' : ''} · ${s.player_count} j.${s.active ? '' : ' · off'}</span>
+                    <span class="cat-subcat-chip__actions">
+                      <button type="button" class="hgw-btn hgw-btn--ghost hgw-btn--icon hgw-btn--sm" data-sub-rename="${esc(s.id)}" title="Renommer">${icon('edit')}</button>
+                      <button type="button" class="hgw-btn hgw-btn--ghost hgw-btn--icon hgw-btn--sm" data-sub-toggle="${esc(s.id)}" title="${s.active ? 'Désactiver' : 'Réactiver'}">${icon(s.active ? 'archive' : 'restore')}</button>
+                      ${s.quest_count === 0 ? `<button type="button" class="hgw-btn hgw-btn--ghost hgw-btn--icon hgw-btn--sm" data-sub-delete="${esc(s.id)}" title="Supprimer">${icon('trash')}</button>` : ''}
+                    </span>
+                  </div>`
+                )
+                .join('')}</div>`
+            : ''
+        }
+        <form class="cat-subcats__form" id="cat-add-subcat">
+          <label class="hgw-sr" for="cat-new-subcat">Nouvelle sous-catégorie</label>
+          <input id="cat-new-subcat" class="hgw-input" maxlength="60" placeholder="ex. Octo Expansion, Tour de l'Ordre, Lethal Company…" autocomplete="off" />
+          <button type="submit" class="hgw-btn hgw-btn--secondary hgw-btn--sm">${icon('plus')}Ajouter</button>
+        </form>
+      </div>`;
+
+  const subFilterBar = subs.length
+    ? `<div class="row" style="margin-bottom: var(--space-3)">
+        <div class="hgw-seg" role="group" aria-label="Filtrer par sous-catégorie" id="cat-sub-filter">
+          <button type="button" data-sf="all" aria-pressed="${catSubFilter === 'all'}">Toutes <span class="hgw-seg__n">${all.length}</span></button>
+          <button type="button" data-sf="base" aria-pressed="${catSubFilter === 'base'}">Base du jeu <span class="hgw-seg__n">${all.filter((q) => !q.subcategory_id).length}</span></button>
+          ${subs
+            .map(
+              (s) =>
+                `<button type="button" data-sf="${esc(s.id)}" aria-pressed="${catSubFilter === s.id}">${esc(s.name)} <span class="hgw-seg__n">${all.filter((q) => q.subcategory_id === s.id).length}</span></button>`
+            )
+            .join('')}
+        </div>
+      </div>`
+    : '';
 
   box.innerHTML = `
     <div class="hgw-card__head">
@@ -1658,11 +1722,13 @@ function renderCatalogDetail() {
         <button type="button" class="hgw-btn hgw-btn--primary hgw-btn--sm" id="cat-add-quest">${icon('plus')}Nouveau défi</button>
       </div>
     </div>
-    <div class="coverage" title="Défis actifs pouvant être tirés, par difficulté et par acte">
+    <div class="coverage" title="${subs.length > 0 ? (g.base_active_quest_count > 0 ? 'Défis de base actifs pouvant être tirés, par difficulté et par acte (hors sous-catégories)' : 'Défis actifs cumulés des sous-catégories, par difficulté et par acte') : 'Défis actifs pouvant être tirés, par difficulté et par acte'}">
       <span></span>${DIFFS.map((d) => `<span class="coverage__h">${DIFF_LABEL[d]} · ${pts[d]} pts</span>`).join('')}
       ${covRows}
     </div>
-    ${g.active && cov[1].some((c) => c === 0) ? `<div class="banner banner--info" style="margin-bottom: var(--space-4)">${icon('alert')}<span>Prévois au moins un défi facile, moyen et difficile dès l’Acte I pour éviter les répétitions.</span></div>` : ''}
+    ${g.active && cov[1].some((c) => c === 0) ? `<div class="banner banner--info" style="margin-bottom: var(--space-4)">${icon('alert')}<span>Prévois au moins un défi ${g.base_active_quest_count > 0 && subs.length > 0 ? 'de base ' : ''}facile, moyen et difficile dès l’Acte I pour éviter les répétitions.</span></div>` : ''}
+    ${subcatsSection}
+    ${subFilterBar}
     <div class="row" style="justify-content: space-between; margin-bottom: var(--space-3)">
       <div class="hgw-seg" role="group" aria-label="Filtrer les défis" id="cat-filter">
         ${filterButtons.map(([k, l, c]) => `<button type="button" data-f="${k}" aria-pressed="${catFilter === k}">${esc(l)} <span class="hgw-seg__n">${c}</span></button>`).join('')}
@@ -1682,6 +1748,42 @@ function renderCatalogDetail() {
 
   box.querySelector('#cat-edit-game').addEventListener('click', () => openGameDialog(g.id));
   box.querySelector('#cat-add-quest').addEventListener('click', () => openQuestDialog(null));
+  box.querySelector('#cat-add-subcat')?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const form = e.currentTarget;
+    const submitBtn = form.querySelector('button[type="submit"]');
+    if (submitBtn?.disabled) return;
+    const input = box.querySelector('#cat-new-subcat');
+    const name = input.value.trim();
+    if (name.length < 2) return toast({ title: 'Nom trop court', text: 'Au moins 2 caractères.', type: 'danger' });
+    if (submitBtn) submitBtn.disabled = true;
+    try {
+      const { ok, data } = await api(`/api/admin/games/${encodeURIComponent(g.id)}/subcategories`, {
+        json: { name },
+      });
+      if (!ok) return toastError(data);
+      toast({ title: 'Sous-catégorie ajoutée', text: data.subcategory.name, type: 'success' });
+      await loadCatalog();
+      ctx.fetchState();
+    } finally {
+      if (submitBtn) submitBtn.disabled = false;
+    }
+  });
+  box.querySelectorAll('[data-sub-rename]').forEach((b) =>
+    b.addEventListener('click', () => renameSubcategory(b.dataset.subRename))
+  );
+  box.querySelectorAll('[data-sub-toggle]').forEach((b) =>
+    b.addEventListener('click', () => toggleSubcategory(b.dataset.subToggle, b))
+  );
+  box.querySelectorAll('[data-sub-delete]').forEach((b) =>
+    b.addEventListener('click', () => removeSubcategory(b.dataset.subDelete, b))
+  );
+  box.querySelectorAll('#cat-sub-filter [data-sf]').forEach((b) =>
+    b.addEventListener('click', () => {
+      catSubFilter = b.dataset.sf;
+      renderCatalogDetail();
+    })
+  );
   box.querySelectorAll('#cat-filter [data-f]').forEach((b) =>
     b.addEventListener('click', () => {
       catFilter = b.dataset.f;
@@ -1695,6 +1797,67 @@ function renderCatalogDetail() {
   renderCatalogRows();
 }
 
+async function renameSubcategory(id) {
+  const s = catSubcategoryById(id);
+  if (!s) return;
+  const name = await promptDialog({
+    title: 'Renommer la sous-catégorie',
+    message: 'Le nouveau nom sera visible côté joueurs et sur les défis associés.',
+    label: 'Nom',
+    value: s.name,
+    confirmLabel: 'Enregistrer',
+  });
+  if (!name || name.trim() === s.name) return;
+  const { ok, data } = await api(`/api/admin/subcategories/${encodeURIComponent(id)}`, {
+    method: 'PUT',
+    json: { name: name.trim() },
+  });
+  if (!ok) return toastError(data);
+  toast({ title: 'Sous-catégorie renommée', type: 'success' });
+  await loadCatalog();
+  ctx.fetchState();
+}
+
+async function toggleSubcategory(id, btn) {
+  const s = catSubcategoryById(id);
+  if (!s || btn?.disabled) return;
+  if (btn) btn.disabled = true;
+  try {
+    const { ok, data } = await api(`/api/admin/subcategories/${encodeURIComponent(id)}`, {
+      method: 'PUT',
+      json: { active: !s.active },
+    });
+    if (!ok) return toastError(data);
+    toast({ title: s.active ? 'Sous-catégorie désactivée' : 'Sous-catégorie réactivée', type: 'success' });
+    await loadCatalog();
+    ctx.fetchState();
+  } finally {
+    if (btn) btn.disabled = false;
+  }
+}
+
+async function removeSubcategory(id, btn) {
+  const s = catSubcategoryById(id);
+  if (!s || btn?.disabled) return;
+  const confirmed = await confirmDialog({
+    title: 'Supprimer cette sous-catégorie ?',
+    message: `Supprimer définitivement « ${plain(s.name)} » ?`,
+    confirmLabel: 'Supprimer',
+  });
+  if (!confirmed) return;
+  if (btn) btn.disabled = true;
+  try {
+    const { ok, data } = await api(`/api/admin/subcategories/${encodeURIComponent(id)}`, { method: 'DELETE' });
+    if (!ok) return toastError(data);
+    if (catSubFilter === id) catSubFilter = 'all';
+    toast({ title: 'Sous-catégorie supprimée', type: 'success' });
+    await loadCatalog();
+    ctx.fetchState();
+  } finally {
+    if (btn) btn.disabled = false;
+  }
+}
+
 function renderCatalogRows() {
   const tbody = $('cat-quests');
   if (!tbody) return;
@@ -1704,7 +1867,12 @@ function renderCatalogRows() {
     if (catFilter === 'w2' && (q.unlock_week !== 2 || !q.active)) return false;
     if (catFilter === 'w3' && (q.unlock_week !== 3 || !q.active)) return false;
     if (catFilter === 'off' && q.active) return false;
-    if (term && !`${q.title} ${q.description}`.toLowerCase().includes(term)) return false;
+    if (catSubFilter === 'base' && q.subcategory_id) return false;
+    if (catSubFilter !== 'all' && catSubFilter !== 'base' && q.subcategory_id !== catSubFilter) return false;
+    if (term) {
+      const subName = catSubcategoryById(q.subcategory_id)?.name || '';
+      if (!`${q.title} ${q.description} ${subName}`.toLowerCase().includes(term)) return false;
+    }
     return true;
   });
   if (!rows.length) {
@@ -1713,18 +1881,22 @@ function renderCatalogRows() {
   }
   const roman = { 1: 'I', 2: 'II', 3: 'III' };
   tbody.innerHTML = rows
-    .map(
-      (q) => `<tr data-quest="${esc(q.id)}" class="${q.active ? '' : 'is-archived'}">
+    .map((q) => {
+      const sub = catSubcategoryById(q.subcategory_id);
+      const subBadge = sub
+        ? `<span class="hgw-badge ${sub.active ? 'hgw-badge--info' : ''} cat-quest-sub">${esc(sub.name)}${sub.active ? '' : ' (off)'}</span>`
+        : '';
+      return `<tr data-quest="${esc(q.id)}" class="${q.active ? '' : 'is-archived'}">
         <td>${diffPips(q.difficulty)}</td>
-        <td><div class="cat-quest-title">${esc(plain(q.title))}</div><div class="cat-quest-desc">${esc(plain(q.description))}</div></td>
+        <td><div class="cat-quest-title">${esc(plain(q.title))}${subBadge}</div><div class="cat-quest-desc">${esc(plain(q.description))}</div></td>
         <td>${roman[q.unlock_week] || q.unlock_week}</td>
         <td class="r mono" style="white-space: nowrap">${q.usage_count}<span class="faint"> / ${q.validated_count}</span></td>
         <td class="r" style="white-space: nowrap">
           <button type="button" class="hgw-btn hgw-btn--ghost hgw-btn--icon hgw-btn--sm" data-q-toggle="${esc(q.id)}" title="${q.active ? 'Archiver' : 'Réactiver'}">${icon(q.active ? 'archive' : 'restore')}</button>
           ${q.usage_count === 0 ? `<button type="button" class="hgw-btn hgw-btn--ghost hgw-btn--icon hgw-btn--sm" data-q-delete="${esc(q.id)}" title="Supprimer">${icon('trash')}</button>` : ''}
         </td>
-      </tr>`
-    )
+      </tr>`;
+    })
     .join('');
 
   tbody.querySelectorAll('tr[data-quest]').forEach((tr) =>
@@ -1934,6 +2106,23 @@ function renderQuestSegs() {
     );
 }
 
+function populateQuestSubcategories(gameId, selectedSubId = '') {
+  const subs = catSubcategories(gameId);
+  const wrap = $('qf-subcat-wrap');
+  const sel = $('qf-subcat');
+  if (!subs.length) {
+    wrap.hidden = true;
+    sel.innerHTML = '<option value="">Base du jeu (tous les joueurs)</option>';
+    sel.value = '';
+    return;
+  }
+  wrap.hidden = false;
+  sel.innerHTML =
+    '<option value="">Base du jeu (tous les joueurs)</option>' +
+    subs.map((s) => `<option value="${esc(s.id)}">${esc(s.name)}${s.active ? '' : ' (désactivée)'}</option>`).join('');
+  sel.value = subs.some((s) => s.id === selectedSubId) ? selectedSubId : '';
+}
+
 function openQuestDialog(id) {
   const q = id ? adminCatalog.quests.find((x) => x.id === id) : null;
   questEdit = { id: q?.id || null, difficulty: q?.difficulty || 'easy', unlock_week: q?.unlock_week || 1 };
@@ -1944,7 +2133,10 @@ function openQuestDialog(id) {
   $('qf-game').innerHTML = adminCatalog.games
     .map((g) => `<option value="${esc(g.id)}">${esc(g.short_name)}${g.active ? '' : ' (inactif)'}</option>`)
     .join('');
-  $('qf-game').value = q?.game_id || catGameId;
+  const gameId = q?.game_id || catGameId;
+  $('qf-game').value = gameId;
+  const defaultSubId = q ? q.subcategory_id || '' : catSubFilter !== 'all' && catSubFilter !== 'base' ? catSubFilter : '';
+  populateQuestSubcategories(gameId, defaultSubId);
   $('qf-title').value = q?.title || '';
   $('qf-desc').value = q?.description || '';
   $('qf-proof').value = q?.proof_hint || '';
@@ -1968,6 +2160,7 @@ async function submitQuest(e) {
   $('qf-error').textContent = '';
   const payload = {
     game_id: $('qf-game').value,
+    subcategory_id: $('qf-subcat').value || null,
     title: $('qf-title').value,
     description: $('qf-desc').value,
     proof_hint: $('qf-proof').value || undefined,
@@ -2018,9 +2211,12 @@ function bindCatalog() {
       return;
     }
     $('cat-import-dialog').close();
+    const subCreated = data.subcategoriesCreated || 0;
+    const subUpdated = data.subcategoriesUpdated || 0;
+    const subPart = subCreated > 0 ? `, +${subCreated} sous-cat.` : '';
     toast({
       title: 'Catalogue importé',
-      text: `+${data.gamesCreated} jeux, +${data.questsCreated} défis (${data.gamesUpdated + data.questsUpdated} mis à jour, ${data.skipped} ignorés).`,
+      text: `+${data.gamesCreated} jeux${subPart}, +${data.questsCreated} défis (${data.gamesUpdated + subUpdated + data.questsUpdated} mis à jour, ${data.skipped} ignorés).`,
       type: 'success',
     });
     await loadCatalog();
@@ -2029,6 +2225,7 @@ function bindCatalog() {
 
   $('game-form').addEventListener('submit', submitGame);
   $('quest-form').addEventListener('submit', submitQuest);
+  $('qf-game').addEventListener('change', (e) => populateQuestSubcategories(e.target.value, ''));
   ['gf-logo-url', 'gf-name', 'gf-short'].forEach((id) =>
     $(id).addEventListener('input', () => {
       if (id === 'gf-logo-url' && gameEdit) {

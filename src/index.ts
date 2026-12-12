@@ -11,13 +11,17 @@ import { HgwDiscordBot } from './bot.js';
 import {
   createGame,
   createQuest,
+  createSubcategory,
   deleteGame,
   deleteQuest,
+  deleteSubcategory,
   exportCatalog,
   importCatalog,
   listCatalog,
+  listPlayerGamesWithSubcategories,
   updateGame,
   updateQuest,
+  updateSubcategory,
 } from './catalog.js';
 import { getEventConfig, isPlayablePhase, updateEventConfig } from './config.js';
 import { initDb } from './db.js';
@@ -34,6 +38,7 @@ import {
   getUserActGameCounts,
   getUserRegularitySummary,
   grantManualPoints,
+  listUserSelectedSubcategories,
   recalculateAllRegularityBonuses,
   rerollDailyAssignment,
   reviewDailyAssignment,
@@ -458,6 +463,7 @@ app.get('/api/state', (req: AuthedRequest, res) => {
       tombolaThreshold: eventConfig.tombola_threshold,
       user: req.user || null,
       mySelectedGames: [],
+      mySelectedSubcategories: [],
       myDailyQuests: [],
       myWeeklyGameCounts: {},
       myRegularity: { activeDaysCount: 0, totalBonusPoints: 0, tiers: [] },
@@ -479,12 +485,7 @@ app.get('/api/state', (req: AuthedRequest, res) => {
     return;
   }
 
-  const games = db
-    .prepare(
-      `SELECT g.*, (SELECT COUNT(*) FROM quests q WHERE q.game_id = g.id AND q.active = 1) AS active_quest_count
-       FROM games g ORDER BY g.sort_order ASC`
-    )
-    .all() as (GameRow & { active_quest_count: number })[];
+  const games = listPlayerGamesWithSubcategories(db);
 
   const leaderboard = getGlobalLeaderboard(db);
   const featuredLadder = getFeaturedLadder(db);
@@ -502,6 +503,7 @@ app.get('/api/state', (req: AuthedRequest, res) => {
     .all() as (PointsLedgerRow & { display_name: string; avatar: string | null })[];
 
   let mySelectedGames: string[] = [];
+  let mySelectedSubcategories: string[] = [];
   let myDailyQuests: DailyAssignmentDetailRow[] = [];
   const myWeeklyGameCounts: Record<string, number> = {};
   let myRegularity: RegularitySummary = {
@@ -517,6 +519,8 @@ app.get('/api/state', (req: AuthedRequest, res) => {
     mySelectedGames = (
       db.prepare(`SELECT game_id FROM user_games WHERE user_id = ?`).all(req.user.id) as { game_id: string }[]
     ).map((r) => r.game_id);
+
+    mySelectedSubcategories = listUserSelectedSubcategories(db, req.user.id);
 
     if (mySelectedGames.length >= eventConfig.min_selected_games && isPlayablePhase(eventConfig.effective_phase)) {
       myDailyQuests = drawDailyQuestsForUser(db, req.user.id);
@@ -545,10 +549,12 @@ app.get('/api/state', (req: AuthedRequest, res) => {
     const dailyPending = (
       db
         .prepare(
-          `SELECT da.*, q.title, q.description, q.difficulty, q.points, q.game_id, g.name AS game_name, g.emoji AS game_emoji, u.display_name, u.username, u.avatar
+          `SELECT da.*, q.title, q.description, q.difficulty, q.points, q.game_id, q.subcategory_id, gs.name AS subcategory_name,
+                  g.name AS game_name, g.emoji AS game_emoji, u.display_name, u.username, u.avatar
            FROM daily_assignments da
            JOIN quests q ON q.id = da.quest_id
            JOIN games g ON g.id = q.game_id
+           LEFT JOIN game_subcategories gs ON gs.id = q.subcategory_id
            JOIN users u ON u.id = da.user_id
            WHERE da.status = 'submitted'
            ORDER BY da.submitted_at ASC`
@@ -615,6 +621,7 @@ app.get('/api/state', (req: AuthedRequest, res) => {
     tombolaThreshold: eventConfig.tombola_threshold,
     user: req.user || null,
     mySelectedGames,
+    mySelectedSubcategories,
     myDailyQuests,
     myWeeklyGameCounts,
     myRegularity,
@@ -704,12 +711,21 @@ app.post('/api/profile/tmnf-login', requireAuth, (req: AuthedRequest, res) => {
 
 app.post('/api/profile/games', requireAuth, (req: AuthedRequest, res) => {
   try {
-    const gameIds = Array.isArray(req.body.gameIds) ? req.body.gameIds.map(String) : [];
-    const tmnfLogin = typeof req.body.tmnfLogin === 'string' ? req.body.tmnfLogin : undefined;
-    if (tmnfLogin !== undefined) {
-      updateUserTmnfLogin(db, req.user!.id, tmnfLogin, { isAdmin: req.user!.is_admin === 1 });
+    const rawGameIds = Array.isArray(req.body?.gameIds) ? req.body.gameIds : [];
+    const rawSubIds = Array.isArray(req.body?.subcategoryIds) ? req.body.subcategoryIds : [];
+    if (rawGameIds.length > 200 || rawSubIds.length > 500) {
+      res.status(400).json({ error: 'Sélection trop volumineuse.' });
+      return;
     }
-    const result = saveUserSelectedGames(db, req.user!.id, gameIds);
+    const gameIds = rawGameIds.map(String);
+    const subcategoryIds = rawSubIds.map(String);
+    const tmnfLogin = typeof req.body?.tmnfLogin === 'string' ? req.body.tmnfLogin : undefined;
+    const result = db.transaction(() => {
+      if (tmnfLogin !== undefined) {
+        updateUserTmnfLogin(db, req.user!.id, tmnfLogin, { isAdmin: req.user!.is_admin === 1 });
+      }
+      return saveUserSelectedGames(db, req.user!.id, gameIds, new Date(), subcategoryIds);
+    })();
     const quests = drawDailyQuestsForUser(db, req.user!.id);
     res.json({ ok: true, ...result, quests });
   } catch (err: unknown) {
@@ -1675,6 +1691,37 @@ app.post('/api/admin/games/:id/logo-import', requireAdmin, requireLogoSearch, as
   }
 });
 
+app.post('/api/admin/games/:id/subcategories', requireAdmin, (req: AuthedRequest, res) => {
+  try {
+    const subcategory = createSubcategory(db, String(req.params.id), req.body || {});
+    catalogChanged();
+    res.json({ ok: true, subcategory });
+  } catch (err: unknown) {
+    res.status(400).json({ error: errorMessage(err) });
+  }
+});
+
+app.put('/api/admin/subcategories/:id', requireAdmin, (req: AuthedRequest, res) => {
+  try {
+    const subcategory = updateSubcategory(db, String(req.params.id), req.body || {});
+    catalogChanged();
+    res.json({ ok: true, subcategory });
+  } catch (err: unknown) {
+    res.status(400).json({ error: errorMessage(err) });
+  }
+});
+
+app.delete('/api/admin/subcategories/:id', requireAdmin, (req: AuthedRequest, res) => {
+  try {
+    deleteSubcategory(db, String(req.params.id));
+    catalogChanged();
+    res.json({ ok: true });
+  } catch (err: unknown) {
+    const msg = errorMessage(err);
+    res.status(/introuvable/i.test(msg) ? 404 : 409).json({ error: msg });
+  }
+});
+
 app.post('/api/admin/quests', requireAdmin, (req: AuthedRequest, res) => {
   try {
     const quest = createQuest(db, req.body || {});
@@ -1730,6 +1777,8 @@ app.get('/api/admin/backup/json', requireAdmin, (_req: AuthedRequest, res) => {
     leaderboard: getGlobalLeaderboard(db),
     users: db.prepare(`SELECT * FROM users`).all(),
     pointsLedger: db.prepare(`SELECT * FROM points_ledger ORDER BY id ASC`).all(),
+    gameSubcategories: db.prepare(`SELECT * FROM game_subcategories ORDER BY game_id ASC, sort_order ASC`).all(),
+    userGameSubcategories: db.prepare(`SELECT * FROM user_game_subcategories`).all(),
     featuredItems: db.prepare(`SELECT * FROM featured_items ORDER BY sort_order ASC`).all(),
     featuredSubmissions: db.prepare(`SELECT * FROM featured_submissions ORDER BY id ASC`).all(),
     tournaments: db.prepare(`SELECT * FROM tournaments ORDER BY sort_order ASC`).all(),

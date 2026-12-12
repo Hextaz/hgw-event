@@ -239,9 +239,34 @@ export function initDb(customDataDir?: string): DbContext {
       FOREIGN KEY (game_id) REFERENCES games(id) ON DELETE CASCADE
     );
 
+    CREATE TABLE IF NOT EXISTS game_subcategories (
+      id TEXT PRIMARY KEY,
+      game_id TEXT NOT NULL,
+      name TEXT NOT NULL,
+      active INTEGER NOT NULL DEFAULT 1,
+      sort_order INTEGER NOT NULL DEFAULT 0,
+      UNIQUE (game_id, name),
+      FOREIGN KEY (game_id) REFERENCES games(id) ON DELETE CASCADE
+    );
+
+    CREATE INDEX IF NOT EXISTS idx_game_subcat_game ON game_subcategories(game_id);
+    CREATE UNIQUE INDEX IF NOT EXISTS idx_game_subcat_game_name_nocase ON game_subcategories(game_id, LOWER(name));
+
+    CREATE TABLE IF NOT EXISTS user_game_subcategories (
+      user_id TEXT NOT NULL,
+      subcategory_id TEXT NOT NULL,
+      created_at TEXT NOT NULL DEFAULT (datetime('now')),
+      PRIMARY KEY (user_id, subcategory_id),
+      FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE,
+      FOREIGN KEY (subcategory_id) REFERENCES game_subcategories(id) ON DELETE CASCADE
+    );
+
+    CREATE INDEX IF NOT EXISTS idx_user_game_subcat_user ON user_game_subcategories(user_id);
+
     CREATE TABLE IF NOT EXISTS quests (
       id TEXT PRIMARY KEY,
       game_id TEXT NOT NULL,
+      subcategory_id TEXT,
       title TEXT NOT NULL,
       description TEXT NOT NULL,
       difficulty TEXT NOT NULL CHECK (difficulty IN ('easy', 'medium', 'hard')),
@@ -249,7 +274,8 @@ export function initDb(customDataDir?: string): DbContext {
       proof_hint TEXT NOT NULL DEFAULT 'Screenshot de fin de partie ou clip vidéo (15s)',
       unlock_week INTEGER NOT NULL DEFAULT 1,
       active INTEGER NOT NULL DEFAULT 1,
-      FOREIGN KEY (game_id) REFERENCES games(id) ON DELETE CASCADE
+      FOREIGN KEY (game_id) REFERENCES games(id) ON DELETE CASCADE,
+      FOREIGN KEY (subcategory_id) REFERENCES game_subcategories(id)
     );
 
     CREATE TABLE IF NOT EXISTS daily_assignments (
@@ -398,6 +424,10 @@ export function initDb(customDataDir?: string): DbContext {
   if (!hasColumn(db, 'quests', 'unlock_week')) {
     db.exec(`ALTER TABLE quests ADD COLUMN unlock_week INTEGER NOT NULL DEFAULT 1`);
   }
+  if (!hasColumn(db, 'quests', 'subcategory_id')) {
+    db.exec(`ALTER TABLE quests ADD COLUMN subcategory_id TEXT REFERENCES game_subcategories(id)`);
+  }
+  db.exec(`CREATE INDEX IF NOT EXISTS idx_quests_subcat ON quests(subcategory_id)`);
   if (!hasColumn(db, 'games', 'logo_url')) {
     db.exec(`ALTER TABLE games ADD COLUMN logo_url TEXT`);
   }

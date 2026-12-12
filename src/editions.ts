@@ -238,6 +238,7 @@ export function startNewEdition(
     // Remise à zéro des données de la session uniquement
     db.prepare(`DELETE FROM points_ledger`).run();
     db.prepare(`DELETE FROM daily_assignments`).run();
+    db.prepare(`DELETE FROM user_game_subcategories`).run();
     db.prepare(`DELETE FROM user_games`).run();
     db.prepare(`DELETE FROM featured_submissions`).run();
     db.prepare(`DELETE FROM tournament_registrations`).run();

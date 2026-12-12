@@ -28,9 +28,25 @@ export interface GameRow {
   active: number;
 }
 
+export interface GameSubcategoryRow {
+  id: string;
+  game_id: string;
+  name: string;
+  active: number;
+  sort_order: number;
+}
+
+export interface GameSubcategoryWithStatsRow extends GameSubcategoryRow {
+  quest_count: number;
+  active_quest_count: number;
+  player_count: number;
+}
+
 export interface GameWithStatsRow extends GameRow {
   quest_count: number;
   active_quest_count: number;
+  base_active_quest_count: number;
+  subcategory_count: number;
   player_count: number;
   usage_count: number;
 }
@@ -38,6 +54,7 @@ export interface GameWithStatsRow extends GameRow {
 export interface QuestRow {
   id: string;
   game_id: string;
+  subcategory_id: string | null;
   title: string;
   description: string;
   difficulty: Difficulty;
@@ -80,6 +97,8 @@ export interface DailyAssignmentDetailRow extends DailyAssignmentRow {
   difficulty: Difficulty;
   points: number;
   game_id: string;
+  subcategory_id?: string | null;
+  subcategory_name?: string | null;
   proof_hint?: string;
   unlock_week?: number;
   game_name: string;
