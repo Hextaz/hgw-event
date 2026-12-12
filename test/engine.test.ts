@@ -6,14 +6,17 @@ import path from 'node:path';
 import {
   createGame,
   createQuest,
+  createSubcategory,
   deleteGame,
   deleteQuest,
+  deleteSubcategory,
   exportCatalog,
   importCatalog,
   listCatalog,
   normalizeLogoUrl,
   updateGame,
   updateQuest,
+  updateSubcategory,
 } from '../src/catalog.js';
 import { getEventConfig, normalizeJoinUrl, normalizeProofUrl, updateEventConfig } from '../src/config.js';
 import { initDb } from '../src/db.js';
@@ -888,6 +891,309 @@ async function runTests() {
 
     relaunched.db.close();
     console.log('✅ Bibliothèque TMNF officielle : seed réel, migration des UID fictifs & import admin OK');
+  }
+
+  // 18. Sous-catégories par jeu : CRUD, intégrité, tirage/reroll, jeu pack sans défi de base, nouvelle édition, JSON & migration
+  {
+    const subDir = fs.mkdtempSync(path.join(os.tmpdir(), 'hgw-subcat-'));
+    const { db: subDb } = initDb(subDir);
+    updateEventConfig(subDb, {
+      status_mode: 'manual',
+      manual_phase: 'act1',
+      min_selected_games: 2,
+      max_quests_per_game_per_act: 2,
+      daily_quests_count: 3,
+      daily_rerolls_max: 5,
+    });
+    const playDate = new Date('2026-11-17T12:00:00Z');
+
+    // Désactiver les jeux seedés non universels pour maîtriser exactement le pool de test
+    subDb.prepare(`UPDATE games SET active = 0 WHERE is_universal = 0`).run();
+    subDb.prepare(`UPDATE quests SET active = 0 WHERE game_id IN (SELECT id FROM games WHERE is_universal = 1)`).run();
+
+    // Jeu 1 : Splatoon (défis de base + 2 sous-catégories DLC)
+    const splat = createGame(subDb, { name: 'Splatoon Test', short_name: 'SplatTest' });
+    const octo = createSubcategory(subDb, splat.id, { name: 'Octo Expansion' });
+    const order = createSubcategory(subDb, splat.id, { name: "Tour de l'Ordre" });
+
+    // Refus sur Fil Rouge (universel)
+    const universal = subDb.prepare(`SELECT id FROM games WHERE is_universal = 1`).get() as { id: string };
+    assert.throws(() => createSubcategory(subDb, universal.id, { name: 'Interdit' }), /Fil Rouge|universel/i);
+
+    // Refus doublon de nom sur le même jeu
+    assert.throws(() => createSubcategory(subDb, splat.id, { name: 'Octo Expansion' }), /existe déjà|UNIQUE/i);
+
+    // Jeu 2 : Pack Horreur Coop (0 défi de base, uniquement des sous-catégories)
+    const horror = createGame(subDb, { name: 'Horreur Coop', short_name: 'Horreur' });
+    const lethal = createSubcategory(subDb, horror.id, { name: 'Lethal Company' });
+    const phasmo = createSubcategory(subDb, horror.id, { name: 'Phasmophobia' });
+
+    // Refus cross-game : un défi d'un jeu ne peut pas pointer vers une sous-catégorie d'un autre jeu
+    assert.throws(
+      () =>
+        createQuest(subDb, {
+          game_id: horror.id,
+          subcategory_id: octo.id,
+          title: 'Cross game interdit',
+          description: 'Une sous-catégorie d un autre jeu doit être refusée.',
+          difficulty: 'easy',
+        }),
+      /sous-catégorie/i
+    );
+
+    // Création défis de base + DLC sur Splatoon
+    const qSplatBaseEasy = createQuest(subDb, {
+      game_id: splat.id,
+      title: 'Base Easy Splat',
+      description: 'Défi de base facile Splatoon accessible sans DLC.',
+      difficulty: 'easy',
+    });
+    const qSplatBaseMed = createQuest(subDb, {
+      game_id: splat.id,
+      title: 'Base Med Splat',
+      description: 'Défi de base moyen Splatoon accessible sans DLC.',
+      difficulty: 'medium',
+    });
+    const qSplatBaseHard = createQuest(subDb, {
+      game_id: splat.id,
+      title: 'Base Hard Splat',
+      description: 'Défi de base difficile Splatoon accessible sans DLC.',
+      difficulty: 'hard',
+    });
+    const qOctoEasy = createQuest(subDb, {
+      game_id: splat.id,
+      subcategory_id: octo.id,
+      title: 'Octo Easy',
+      description: 'Défi DLC Octo Expansion facile pour test.',
+      difficulty: 'easy',
+    });
+    const qOrderHard = createQuest(subDb, {
+      game_id: splat.id,
+      subcategory_id: order.id,
+      title: 'Tour Ordre Hard',
+      description: 'Défi DLC Tour de l Ordre difficile pour test.',
+      difficulty: 'hard',
+    });
+
+    // Création défis uniquement en sous-catégories sur Horreur Coop
+    const qLethalEasy = createQuest(subDb, {
+      game_id: horror.id,
+      subcategory_id: lethal.id,
+      title: 'Quota Lethal',
+      description: 'Atteindre le premier quota dans Lethal Company.',
+      difficulty: 'easy',
+    });
+    const qLethalMed = createQuest(subDb, {
+      game_id: horror.id,
+      subcategory_id: lethal.id,
+      title: 'Quota Lethal Med',
+      description: 'Survivre à une lune brumeuse dans Lethal Company.',
+      difficulty: 'medium',
+    });
+    const qLethalHard = createQuest(subDb, {
+      game_id: horror.id,
+      subcategory_id: lethal.id,
+      title: 'Quota Lethal Hard',
+      description: 'Survivre à une éclipse sur Titan dans Lethal Company.',
+      difficulty: 'hard',
+    });
+    const qPhasmoEasy = createQuest(subDb, {
+      game_id: horror.id,
+      subcategory_id: phasmo.id,
+      title: 'Fantôme Phasmo',
+      description: 'Identifier un fantôme en Cauchemar sur Phasmophobia.',
+      difficulty: 'easy',
+    });
+
+    // Refus de suppression d'une sous-catégorie tant que des défis y sont rattachés
+    assert.throws(() => deleteSubcategory(subDb, octo.id), /défi|rattaché/i);
+
+    // Renommage + suppression d'une sous-catégorie vide
+    const tempSub = createSubcategory(subDb, splat.id, { name: 'Temporaire' });
+    const renamedSub = updateSubcategory(subDb, tempSub.id, { name: 'Temporaire Renommée' });
+    assert.equal(renamedSub.name, 'Temporaire Renommée');
+    assert.deepEqual(deleteSubcategory(subDb, tempSub.id), { deleted: true });
+
+    // Refus updateQuest cross-game subcategory
+    assert.throws(() => updateQuest(subDb, qSplatBaseEasy.id, { subcategory_id: lethal.id }), /sous-catégorie/i);
+
+    // Joueur A : coche Horreur Coop SANS sous-catégorie -> doit être refusé (0 défi de base)
+    subDb.prepare(`INSERT INTO users (id, username, display_name) VALUES ('sub_u1', 'ink', 'Inkling')`).run();
+    assert.throws(
+      () => saveUserSelectedGames(subDb, 'sub_u1', [splat.id, horror.id], playDate, []),
+      /sous-catégorie/i,
+      'Un jeu pack sans défi de base ne peut pas être coché sans sous-catégorie'
+    );
+
+    // Joueur A coche Splatoon (sans DLC) + Horreur Coop (uniquement Lethal Company) + envoie une sous-catégorie orpheline/inexistante
+    const savedA = saveUserSelectedGames(subDb, 'sub_u1', [splat.id, horror.id], playDate, [lethal.id, 'inexistante']);
+    assert.deepEqual(savedA.selectedGames.sort(), [horror.id, splat.id].sort());
+    assert.deepEqual(savedA.selectedSubcategories, [lethal.id]);
+
+    // Vérifier tirage initial + reroll : aucun défi Octo, Tour de l'Ordre ou Phasmophobia ne doit JAMAIS sortir
+    const forbiddenIds = new Set([qOctoEasy.id, qOrderHard.id, qPhasmoEasy.id]);
+    const drawnA = drawDailyQuestsForUser(subDb, 'sub_u1', playDate);
+    assert.equal(drawnA.length, 3);
+    for (const a of drawnA) {
+      assert.ok(!forbiddenIds.has(a.quest_id), `Défi non coché tiré par erreur: ${a.quest_id}`);
+      if (a.quest_id === qLethalEasy.id || a.quest_id === qLethalMed.id || a.quest_id === qLethalHard.id) {
+        assert.equal(a.subcategory_id, lethal.id);
+        assert.equal(a.subcategory_name, 'Lethal Company');
+      }
+    }
+
+    // Reroll d'un défi easy : ne doit JAMAIS tomber sur Octo Easy ni Phasmo Easy
+    const easySlot = drawnA.find((a) => a.difficulty === 'easy')!;
+    const afterRerollA = rerollDailyAssignment(subDb, 'sub_u1', easySlot.id, playDate);
+    for (const a of afterRerollA) {
+      assert.ok(!forbiddenIds.has(a.quest_id), `Défi non coché tiré lors d'un reroll: ${a.quest_id}`);
+    }
+
+    // Joueur B coche Splatoon + Octo Expansion + Horreur + Lethal, mais on désactive tous les autres easy pour prouver qu'Octo Easy est bien tirable
+    subDb.prepare(`INSERT INTO users (id, username, display_name) VALUES ('sub_u2', 'octo', 'Octaling')`).run();
+    saveUserSelectedGames(subDb, 'sub_u2', [splat.id, horror.id], playDate, [octo.id, lethal.id]);
+    // Désactiver les 2 autres easy temporairement et tirer un nouveau jour -> Octo Easy DOIT sortir
+    updateQuest(subDb, qSplatBaseEasy.id, { active: false });
+    updateQuest(subDb, qLethalEasy.id, { active: false });
+    const day2 = new Date('2026-11-18T12:00:00Z');
+    const drawnB = drawDailyQuestsForUser(subDb, 'sub_u2', day2);
+    const octoDrawn = drawnB.find((a) => a.quest_id === qOctoEasy.id);
+    assert.ok(octoDrawn, 'Le défi de sous-catégorie cochée Octo Expansion doit être tiré');
+    assert.equal(octoDrawn.subcategory_name, 'Octo Expansion');
+
+    // Désactivation de la sous-catégorie Octo -> exclue du tirage même si cochée par le joueur B
+    updateSubcategory(subDb, octo.id, { active: false });
+    const day3 = new Date('2026-11-19T12:00:00Z');
+    const drawnBDay3 = drawDailyQuestsForUser(subDb, 'sub_u2', day3);
+    assert.ok(
+      !drawnBDay3.some((a) => a.quest_id === qOctoEasy.id),
+      'Une sous-catégorie désactivée ne doit plus être tirée'
+    );
+    updateSubcategory(subDb, octo.id, { active: true });
+    updateQuest(subDb, qSplatBaseEasy.id, { active: true });
+    updateQuest(subDb, qLethalEasy.id, { active: true });
+
+    // Plafond max_quests_per_game_per_act partagé entre base + sous-catégories d'un même jeu
+    // Valider 1 base Splatoon + 1 Octo Expansion -> quota Splatoon = 2/2 atteint
+    const splatAsgn1 = subDb
+      .prepare(`INSERT INTO daily_assignments (user_id, quest_id, day_key, week_key, status) VALUES ('sub_u2', ?, '2026-11-17', '2026-W47', 'validated')`)
+      .run(qSplatBaseMed.id);
+    assert.ok(splatAsgn1.changes === 1);
+    const splatAsgn2 = subDb
+      .prepare(`INSERT INTO daily_assignments (user_id, quest_id, day_key, week_key, status) VALUES ('sub_u2', ?, '2026-11-17', '2026-W47', 'validated')`)
+      .run(qOctoEasy.id);
+    assert.ok(splatAsgn2.changes === 1);
+    const day4 = new Date('2026-11-20T12:00:00Z');
+    const drawnBDay4 = drawDailyQuestsForUser(subDb, 'sub_u2', day4);
+    assert.ok(
+      drawnBDay4.every((a) => a.game_id === horror.id),
+      'Le plafond par jeu doit compter ensemble les défis de base et de sous-catégories'
+    );
+
+    // Décocher un jeu retire automatiquement ses sous-catégories dans user_game_subcategories
+    const game3 = createGame(subDb, { name: 'Jeu Trois', short_name: 'J3' });
+    createQuest(subDb, { game_id: game3.id, title: 'J3 Easy', description: 'Défi facile jeu trois pour test.', difficulty: 'easy' });
+    saveUserSelectedGames(subDb, 'sub_u2', [splat.id, game3.id], day4, [octo.id, lethal.id]);
+    const u2SubRows = subDb.prepare(`SELECT subcategory_id FROM user_game_subcategories WHERE user_id = 'sub_u2'`).all() as {
+      subcategory_id: string;
+    }[];
+    assert.deepEqual(u2SubRows.map((r) => r.subcategory_id), [octo.id]);
+
+    // listCatalog expose subcategories + stats
+    const catView = listCatalog(subDb);
+    assert.ok(catView.subcategories.some((s) => s.id === octo.id));
+    assert.ok(catView.subcategories.some((s) => s.id === lethal.id));
+
+    // Export / Import JSON round-trip + rétrocompatibilité v1 sans sous-catégories
+    const exported = exportCatalog(subDb);
+    const exportedSplat = exported.games.find((g) => g.id === splat.id);
+    assert.ok(exportedSplat);
+    assert.equal(exportedSplat.subcategories.length, 2);
+    const exportedOctoQuest = exported.quests.find((q) => q.id === qOctoEasy.id);
+    assert.equal(exportedOctoQuest?.subcategory_id, octo.id);
+    const exportedBaseQuest = exported.quests.find((q) => q.id === qSplatBaseEasy.id);
+    assert.equal(exportedBaseQuest?.subcategory_id, null);
+
+    const impDir = fs.mkdtempSync(path.join(os.tmpdir(), 'hgw-subcat-imp-'));
+    const { db: impDb } = initDb(impDir);
+    const impRes = importCatalog(impDb, exported);
+    assert.ok(impRes.subcategoriesCreated >= 4);
+    const impOctoQuest = impDb.prepare(`SELECT subcategory_id FROM quests WHERE id = ?`).get(qOctoEasy.id) as {
+      subcategory_id: string | null;
+    };
+    assert.equal(impOctoQuest.subcategory_id, octo.id);
+
+    // Import rétrocompatible v1 (sans champ subcategories ni subcategory_id) + rejet cross-game à l'import
+    const legacyImp = importCatalog(impDb, {
+      games: [{ id: 'legacy_v1_game', name: 'Legacy V1', short_name: 'LegV1' }],
+      quests: [
+        {
+          game_id: 'legacy_v1_game',
+          title: 'Quête Legacy',
+          description: 'Quête importée depuis un JSON v1 sans sous-catégories.',
+          difficulty: 'easy',
+        },
+        {
+          game_id: 'legacy_v1_game',
+          subcategory_id: octo.id,
+          title: 'Quête Cross Invalid',
+          description: 'Doit être ignorée car subcategory_id appartient à un autre jeu.',
+          difficulty: 'medium',
+        },
+      ],
+    });
+    assert.equal(legacyImp.gamesCreated, 1);
+    assert.equal(legacyImp.questsCreated, 1);
+    assert.equal(legacyImp.skipped, 1);
+    impDb.close();
+
+    // startNewEdition vide user_game_subcategories mais conserve game_subcategories et quests.subcategory_id
+    startNewEdition(subDb, { newName: 'HGW Saison Suivante', leaderboard: [], archiveCurrent: false });
+    assert.equal(
+      (subDb.prepare(`SELECT COUNT(*) AS c FROM user_game_subcategories`).get() as { c: number }).c,
+      0,
+      'startNewEdition doit purger user_game_subcategories'
+    );
+    assert.ok(
+      (subDb.prepare(`SELECT COUNT(*) AS c FROM game_subcategories`).get() as { c: number }).c >= 4,
+      'startNewEdition doit conserver le catalogue de sous-catégories'
+    );
+    const keptSubLink = subDb.prepare(`SELECT subcategory_id FROM quests WHERE id = ?`).get(qOctoEasy.id) as {
+      subcategory_id: string | null;
+    };
+    assert.equal(keptSubLink.subcategory_id, octo.id);
+    subDb.close();
+
+    // Migration douce sur une ancienne base SQLite sans subcategory_id ni tables de sous-catégories
+    const oldSubDir = fs.mkdtempSync(path.join(os.tmpdir(), 'hgw-old-subcat-'));
+    fs.mkdirSync(path.join(oldSubDir, 'db'), { recursive: true });
+    const oldRaw = new Database(path.join(oldSubDir, 'db', 'hgw.sqlite'));
+    oldRaw.exec(`
+      CREATE TABLE games (
+        id TEXT PRIMARY KEY, name TEXT NOT NULL, short_name TEXT NOT NULL, emoji TEXT NOT NULL,
+        platforms TEXT NOT NULL, is_universal INTEGER NOT NULL DEFAULT 0, sort_order INTEGER NOT NULL DEFAULT 0
+      );
+      CREATE TABLE quests (
+        id TEXT PRIMARY KEY, game_id TEXT NOT NULL, title TEXT NOT NULL, description TEXT NOT NULL,
+        difficulty TEXT NOT NULL, points INTEGER NOT NULL, proof_hint TEXT NOT NULL,
+        active INTEGER NOT NULL DEFAULT 1
+      );
+      INSERT INTO games VALUES ('old_g', 'Old Game', 'Old', '🎮', 'PC', 0, 1);
+      INSERT INTO quests VALUES ('old_q', 'old_g', 'Old Quest', 'Ancienne quête sans colonne subcategory_id.', 'easy', 10, 'Screen', 1);
+    `);
+    oldRaw.close();
+    const migratedSub = initDb(oldSubDir);
+    const oldQ = migratedSub.db.prepare(`SELECT id, subcategory_id FROM quests WHERE id = 'old_q'`).get() as {
+      id: string;
+      subcategory_id: string | null;
+    };
+    assert.equal(oldQ.id, 'old_q');
+    assert.equal(oldQ.subcategory_id, null);
+    const newSubOnMigrated = createSubcategory(migratedSub.db, 'old_g', { name: 'DLC 1' });
+    assert.equal(newSubOnMigrated.game_id, 'old_g');
+    migratedSub.db.close();
+
+    console.log('✅ Sous-catégories par jeu : CRUD, tirage/reroll, packs sans base, nouvelle édition, JSON & migration OK');
   }
 
   console.log('🎉 Tous les tests unitaires, modulaires et de migration HGW sont passés avec succès !');

@@ -225,14 +225,16 @@ export function getUserActGameCounts(
 }
 
 /**
- * Sauvegarde les jeux cochés par un joueur (min configuré hors Fil Rouge) et tire ses premiers défis du jour si l'édition est active.
+ * Sauvegarde les jeux et sous-catégories cochés par un joueur (min configuré hors Fil Rouge)
+ * et tire ses premiers défis du jour si l'édition est active.
  */
 export function saveUserSelectedGames(
   db: Database.Database,
   userId: string,
   gameIds: string[],
-  now: Date = new Date()
-): { selectedGames: string[]; assignmentsCreated: number } {
+  now: Date = new Date(),
+  subcategoryIds: string[] = []
+): { selectedGames: string[]; selectedSubcategories: string[]; assignmentsCreated: number } {
   const cfg = getEventConfig(db, now);
   if (cfg.effective_phase === 'draft' || cfg.effective_phase === 'closed') {
     throw new Error('L’édition est en préparation ou clôturée : impossible de modifier vos jeux.');
@@ -241,22 +243,70 @@ export function saveUserSelectedGames(
 
   const validNonUniversal = db
     .prepare(
-      `SELECT id FROM games g WHERE is_universal = 0 AND active = 1
-         AND EXISTS (SELECT 1 FROM quests q WHERE q.game_id = g.id AND q.active = 1)`
+      `SELECT g.id, g.name,
+         (SELECT COUNT(*) FROM quests q WHERE q.game_id = g.id AND q.active = 1 AND q.subcategory_id IS NULL) AS base_active_count
+       FROM games g
+       WHERE g.is_universal = 0 AND g.active = 1
+         AND EXISTS (
+           SELECT 1 FROM quests q
+           LEFT JOIN game_subcategories gs ON gs.id = q.subcategory_id
+           WHERE q.game_id = g.id AND q.active = 1 AND (q.subcategory_id IS NULL OR gs.active = 1)
+         )`
     )
-    .all() as { id: string }[];
-  const validSet = new Set(validNonUniversal.map((g) => g.id));
+    .all() as { id: string; name: string; base_active_count: number }[];
+  const validMap = new Map(validNonUniversal.map((g) => [g.id, g]));
 
-  const cleaned = Array.from(new Set(gameIds.filter((id) => validSet.has(id))));
+  const cleaned = Array.from(new Set(gameIds.filter((id) => validMap.has(id))));
+  const selectedSet = new Set(cleaned);
+
+  const activeSubRows = db
+    .prepare(
+      `SELECT gs.id, gs.game_id,
+         (SELECT COUNT(*) FROM quests q WHERE q.subcategory_id = gs.id AND q.active = 1) AS active_quest_count
+       FROM game_subcategories gs
+       WHERE gs.active = 1`
+    )
+    .all() as { id: string; game_id: string; active_quest_count: number }[];
+  const activeSubMap = new Map(activeSubRows.map((s) => [s.id, s]));
+
+  const cleanedSubcategories = Array.from(
+    new Set(
+      (subcategoryIds || []).filter((sid) => {
+        const sub = activeSubMap.get(sid);
+        return Boolean(sub && selectedSet.has(sub.game_id));
+      })
+    )
+  );
+
+  for (const gid of cleaned) {
+    const game = validMap.get(gid)!;
+    if (game.base_active_count === 0) {
+      const hasPlayableSub = cleanedSubcategories.some((sid) => {
+        const sub = activeSubMap.get(sid);
+        return Boolean(sub && sub.game_id === gid && sub.active_quest_count > 0);
+      });
+      if (!hasPlayableSub) {
+        throw new Error(
+          `Le jeu « ${game.name} » n’a pas de défi de base : cochez au moins une sous-catégorie pour le sélectionner.`
+        );
+      }
+    }
+  }
+
   if (cleaned.length < minGames) {
     throw new Error(`Vous devez sélectionner au moins ${minGames} jeux (hors Fil Rouge Web Gratuit).`);
   }
 
   const tx = db.transaction(() => {
     db.prepare(`DELETE FROM user_games WHERE user_id = ?`).run(userId);
+    db.prepare(`DELETE FROM user_game_subcategories WHERE user_id = ?`).run(userId);
     const insertUg = db.prepare(`INSERT INTO user_games (user_id, game_id) VALUES (?, ?)`);
     for (const gid of cleaned) {
       insertUg.run(userId, gid);
+    }
+    const insertUgs = db.prepare(`INSERT INTO user_game_subcategories (user_id, subcategory_id) VALUES (?, ?)`);
+    for (const sid of cleanedSubcategories) {
+      insertUgs.run(userId, sid);
     }
   });
   tx();
@@ -274,7 +324,7 @@ export function saveUserSelectedGames(
     }
   }
 
-  return { selectedGames: cleaned, assignmentsCreated };
+  return { selectedGames: cleaned, selectedSubcategories: cleanedSubcategories, assignmentsCreated };
 }
 
 /**
@@ -298,10 +348,12 @@ export function drawDailyQuestsForUser(
 
   const currentActive = db
     .prepare(
-      `SELECT da.*, q.title, q.description, q.difficulty, q.points, q.game_id, q.proof_hint, q.unlock_week, g.name AS game_name, g.emoji AS game_emoji
+      `SELECT da.*, q.title, q.description, q.difficulty, q.points, q.game_id, q.subcategory_id, gs.name AS subcategory_name,
+              q.proof_hint, q.unlock_week, g.name AS game_name, g.emoji AS game_emoji
        FROM daily_assignments da
        JOIN quests q ON q.id = da.quest_id
        JOIN games g ON g.id = q.game_id
+       LEFT JOIN game_subcategories gs ON gs.id = q.subcategory_id
        WHERE da.user_id = ? AND da.day_key = ? AND da.status != 'rerolled'
        ORDER BY da.id ASC`
     )
@@ -341,13 +393,29 @@ export function drawDailyQuestsForUser(
   const placeholders = eligibleGames.map(() => '?').join(',');
   const allEligibleQuests = db
     .prepare(
-      `SELECT id, game_id, title, description, difficulty, points, COALESCE(unlock_week, 1) AS unlock_week
-       FROM quests
-       WHERE active = 1 AND game_id IN (SELECT id FROM games WHERE active = 1) AND COALESCE(unlock_week, 1) <= ? AND game_id IN (${placeholders})`
+      `SELECT q.id, q.game_id, q.subcategory_id, q.title, q.description, q.difficulty, q.points, COALESCE(q.unlock_week, 1) AS unlock_week
+       FROM quests q
+       WHERE q.active = 1
+         AND q.game_id IN (SELECT id FROM games WHERE active = 1)
+         AND COALESCE(q.unlock_week, 1) <= ?
+         AND q.game_id IN (${placeholders})
+         AND (
+           q.subcategory_id IS NULL
+           OR EXISTS (
+             SELECT 1
+             FROM user_game_subcategories ugs
+             JOIN game_subcategories gs ON gs.id = ugs.subcategory_id
+             WHERE ugs.user_id = ?
+               AND ugs.subcategory_id = q.subcategory_id
+               AND gs.game_id = q.game_id
+               AND gs.active = 1
+           )
+         )`
     )
-    .all(currentAct, ...eligibleGames) as {
+    .all(currentAct, ...eligibleGames, userId) as {
     id: string;
     game_id: string;
+    subcategory_id: string | null;
     title: string;
     description: string;
     difficulty: Difficulty;
@@ -413,10 +481,12 @@ export function drawDailyQuestsForUser(
 
   return db
     .prepare(
-      `SELECT da.*, q.title, q.description, q.difficulty, q.points, q.game_id, q.proof_hint, q.unlock_week, g.name AS game_name, g.emoji AS game_emoji
+      `SELECT da.*, q.title, q.description, q.difficulty, q.points, q.game_id, q.subcategory_id, gs.name AS subcategory_name,
+              q.proof_hint, q.unlock_week, g.name AS game_name, g.emoji AS game_emoji
        FROM daily_assignments da
        JOIN quests q ON q.id = da.quest_id
        JOIN games g ON g.id = q.game_id
+       LEFT JOIN game_subcategories gs ON gs.id = q.subcategory_id
        WHERE da.user_id = ? AND da.day_key = ? AND da.status != 'rerolled'
        ORDER BY CASE q.difficulty WHEN 'easy' THEN 1 WHEN 'medium' THEN 2 ELSE 3 END ASC`
     )
@@ -517,10 +587,26 @@ export function rerollDailyAssignment(
 
   const candidates = db
     .prepare(
-      `SELECT * FROM quests
-       WHERE active = 1 AND game_id IN (SELECT id FROM games WHERE active = 1) AND difficulty = ? AND COALESCE(unlock_week, 1) <= ? AND game_id IN (${placeholders})`
+      `SELECT q.* FROM quests q
+       WHERE q.active = 1
+         AND q.game_id IN (SELECT id FROM games WHERE active = 1)
+         AND q.difficulty = ?
+         AND COALESCE(q.unlock_week, 1) <= ?
+         AND q.game_id IN (${placeholders})
+         AND (
+           q.subcategory_id IS NULL
+           OR EXISTS (
+             SELECT 1
+             FROM user_game_subcategories ugs
+             JOIN game_subcategories gs ON gs.id = ugs.subcategory_id
+             WHERE ugs.user_id = ?
+               AND ugs.subcategory_id = q.subcategory_id
+               AND gs.game_id = q.game_id
+               AND gs.active = 1
+           )
+         )`
     )
-    .all(assignment.difficulty, cfg.current_act, ...gameIds) as QuestRow[];
+    .all(assignment.difficulty, cfg.current_act, ...gameIds, userId) as QuestRow[];
 
   const available = shuffle(candidates.filter((c) => !excludeIds.has(c.id)));
   if (available.length === 0) {
@@ -678,10 +764,12 @@ export function submitDailyProof(
 
   return db
     .prepare(
-      `SELECT da.*, q.title, q.description, q.points, q.difficulty, q.game_id, g.name AS game_name, g.emoji AS game_emoji, u.display_name, u.username
+      `SELECT da.*, q.title, q.description, q.points, q.difficulty, q.game_id, q.subcategory_id, gs.name AS subcategory_name,
+              g.name AS game_name, g.emoji AS game_emoji, u.display_name, u.username
        FROM daily_assignments da
        JOIN quests q ON q.id = da.quest_id
        JOIN games g ON g.id = q.game_id
+       LEFT JOIN game_subcategories gs ON gs.id = q.subcategory_id
        JOIN users u ON u.id = da.user_id
        WHERE da.id = ?`
     )
@@ -704,10 +792,12 @@ export function reviewDailyAssignment(
   const tx = db.transaction(() => {
     const row = db
       .prepare(
-        `SELECT da.*, q.title, q.description, q.points, q.difficulty, q.game_id, g.name AS game_name, g.emoji AS game_emoji, u.display_name
+        `SELECT da.*, q.title, q.description, q.points, q.difficulty, q.game_id, q.subcategory_id, gs.name AS subcategory_name,
+                g.name AS game_name, g.emoji AS game_emoji, u.display_name
          FROM daily_assignments da
          JOIN quests q ON q.id = da.quest_id
          JOIN games g ON g.id = q.game_id
+         LEFT JOIN game_subcategories gs ON gs.id = q.subcategory_id
          JOIN users u ON u.id = da.user_id
          WHERE da.id = ?`
       )

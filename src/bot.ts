@@ -208,7 +208,7 @@ export class HgwDiscordBot {
 
       const lines = quests.map(
         (q) =>
-          `${q.game_emoji} **[${q.difficulty.toUpperCase()} • ${q.points} pts] ${q.title}** (${q.game_name})\n> ${q.description}\n> Statut : **${statusEmoji[q.status] || q.status}**`
+          `${q.game_emoji} **[${q.difficulty.toUpperCase()} • ${q.points} pts] ${q.title}** (${q.game_name}${q.subcategory_name ? ` · ${q.subcategory_name}` : ''})\n> ${q.description}\n> Statut : **${statusEmoji[q.status] || q.status}**`
       );
 
       const embed = new EmbedBuilder()
@@ -413,7 +413,11 @@ export class HgwDiscordBot {
         .setColor(0xf59e0b)
         .addFields(
           { name: 'Joueur', value: `**${assignment.display_name || 'Joueur'}**`, inline: true },
-          { name: 'Jeu', value: assignment.game_name, inline: true },
+          {
+            name: 'Jeu',
+            value: assignment.subcategory_name ? `${assignment.game_name} · ${assignment.subcategory_name}` : assignment.game_name,
+            inline: true,
+          },
           { name: 'Difficulté & Points', value: `**${diffLabel}**`, inline: true },
           { name: 'Objectif', value: assignment.description }
         )

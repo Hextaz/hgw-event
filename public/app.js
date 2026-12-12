@@ -35,6 +35,7 @@ import { decideProof, initAdmin, markCatalogStale, renderAdmin, visibleProofs } 
 let appState = null;
 let route = { view: 'today', pane: 'moderation' };
 let selectedGameIds = new Set();
+let selectedSubcategoryIds = new Set();
 let gamesDirty = false;
 let leaderboardFilter = 'all';
 let leaderboardSearch = '';
@@ -241,7 +242,10 @@ async function fetchState() {
     return;
   }
   appState = data;
-  if (!gamesDirty) selectedGameIds = new Set(appState.mySelectedGames || []);
+  if (!gamesDirty) {
+    selectedGameIds = new Set(appState.mySelectedGames || []);
+    selectedSubcategoryIds = new Set(appState.mySelectedSubcategories || []);
+  }
   renderAll();
 }
 
@@ -590,7 +594,7 @@ function questCard(q) {
 
   return `<article class="hgw-quest ${st.cls}">
     <div class="hgw-quest__top">
-      <span class="hgw-quest__game">${monogram(game, true)}${esc(q.game_name)} <span class="quota ${used >= cap ? 'is-full' : ''}">${used}/${cap}</span></span>
+      <span class="hgw-quest__game">${monogram(game, true)}${esc(q.game_name)}${q.subcategory_name ? ` <span class="hgw-quest__subcat">${esc(q.subcategory_name)}</span>` : ''} <span class="quota ${used >= cap ? 'is-full' : ''}">${used}/${cap}</span></span>
       ${st.badge}
     </div>
     <div>
@@ -663,33 +667,107 @@ function renderGames() {
           return `<div class="game-tile is-universal">${monogram(g)}<span><span class="game-tile__name">${esc(g.short_name)}</span><span class="game-tile__meta">Inclus d’office · ${esc(plain(g.platforms))}</span></span><span class="quota">${used}/${cap}</span></div>`;
         }
         const on = selectedGameIds.has(g.id);
-        return `<button type="button" class="game-tile ${full ? 'is-capped' : ''}" data-game="${esc(g.id)}" aria-pressed="${on}">
+        const subs = g.subcategories || [];
+        const isPackOnly = (g.base_active_quest_count ?? 1) === 0 && subs.length > 0;
+        const selectedSubsCount = subs.filter((s) => selectedSubcategoryIds.has(s.id)).length;
+        const needsSub = on && isPackOnly && selectedSubsCount === 0;
+        const subHintMeta = subs.length > 0 && !on ? ` · +${subs.length} sous-cat.` : '';
+        const metaText = full
+          ? 'Complet cette semaine'
+          : on
+            ? `${used}/${cap} cette semaine${subs.length > 0 ? ` · ${selectedSubsCount}/${subs.length} sous-cat.` : ''}`
+            : `${plain(g.platforms) || 'Sélectionnable'}${subHintMeta}`;
+        const tile = `<button type="button" class="game-tile ${full ? 'is-capped' : ''}" data-game="${esc(g.id)}" aria-pressed="${on}">
           ${monogram(g)}
-          <span><span class="game-tile__name">${esc(g.name)}</span><span class="game-tile__meta">${full ? 'Complet cette semaine' : on ? `${used}/${cap} cette semaine` : esc(plain(g.platforms))}</span></span>
+          <span><span class="game-tile__name">${esc(g.name)}</span><span class="game-tile__meta">${esc(metaText)}</span></span>
           <span class="game-tile__check" aria-hidden="true">${on ? icon('check') : ''}</span>
         </button>`;
+        if (!on || subs.length === 0) return tile;
+        const hintLabel = needsSub
+          ? 'Coche au moins une sous-catégorie pour ce jeu :'
+          : isPackOnly
+            ? 'Sous-catégories sélectionnées :'
+            : 'Défis de base inclus · ajoute tes DLC / modes :';
+        return `<div class="game-card is-open">
+          ${tile}
+          <div class="game-subcats">
+            <span class="game-subcats__hint ${needsSub ? 'is-required' : ''}">${hintLabel}</span>
+            <div class="game-subcats__chips">${subs
+              .map((s) => {
+                const subOn = selectedSubcategoryIds.has(s.id);
+                return `<button type="button" class="subcat-chip" data-subcat="${esc(s.id)}" data-subcat-game="${esc(g.id)}" aria-pressed="${subOn}">
+                  ${subOn ? `<span class="subcat-chip__check" aria-hidden="true">${icon('check')}</span>` : ''}
+                  <span>${esc(s.name)}</span>
+                  <span class="subcat-chip__count">${s.active_quest_count}</span>
+                </button>`;
+              })
+              .join('')}</div>
+          </div>
+        </div>`;
       })
       .join('')}</div>`;
 }
 
 function bindGames(root) {
   const minGames = appState.minSelectedGames || 4;
+  const rerenderGames = (focusSelector) => {
+    $('my-games').innerHTML = renderGames();
+    bindGames($('my-games'));
+    if (focusSelector) $('my-games').querySelector(focusSelector)?.focus();
+  };
+
   root.querySelectorAll('[data-game]').forEach((tile) =>
     tile.addEventListener('click', () => {
       const id = tile.dataset.game;
-      if (selectedGameIds.has(id)) selectedGameIds.delete(id);
-      else selectedGameIds.add(id);
+      if (selectedGameIds.has(id)) {
+        selectedGameIds.delete(id);
+        const game = selectableGames().find((g) => g.id === id);
+        for (const s of game?.subcategories || []) selectedSubcategoryIds.delete(s.id);
+      } else {
+        selectedGameIds.add(id);
+      }
       gamesDirty = true;
-      $('my-games').innerHTML = renderGames();
-      bindGames($('my-games'));
-      $('my-games').querySelector(`[data-game="${CSS.escape(id)}"]`)?.focus();
+      rerenderGames(`[data-game="${CSS.escape(id)}"]`);
+    })
+  );
+  root.querySelectorAll('[data-subcat]').forEach((chip) =>
+    chip.addEventListener('click', () => {
+      const subId = chip.dataset.subcat;
+      const gameId = chip.dataset.subcatGame;
+      if (selectedSubcategoryIds.has(subId)) {
+        selectedSubcategoryIds.delete(subId);
+      } else {
+        if (gameId) selectedGameIds.add(gameId);
+        selectedSubcategoryIds.add(subId);
+      }
+      gamesDirty = true;
+      rerenderGames(`[data-subcat="${CSS.escape(subId)}"]`);
     })
   );
   root.querySelector('#save-games')?.addEventListener('click', async (e) => {
-    const n = selectableGames().filter((g) => !g.is_universal && selectedGameIds.has(g.id)).length;
-    if (n < minGames) return toast({ title: `Coche encore ${minGames - n} jeu${minGames - n > 1 ? 'x' : ''}`, text: `Il en faut au moins ${minGames}.`, type: 'danger' });
+    const games = selectableGames();
+    const chosenGames = games.filter((g) => !g.is_universal && selectedGameIds.has(g.id));
+    if (chosenGames.length < minGames) {
+      return toast({
+        title: `Coche encore ${minGames - chosenGames.length} jeu${minGames - chosenGames.length > 1 ? 'x' : ''}`,
+        text: `Il en faut au moins ${minGames}.`,
+        type: 'danger',
+      });
+    }
+    const missingSubGame = chosenGames.find(
+      (g) => (g.base_active_quest_count ?? 1) === 0 && (g.subcategories || []).length > 0 && !(g.subcategories || []).some((s) => selectedSubcategoryIds.has(s.id))
+    );
+    if (missingSubGame) {
+      return toast({
+        title: `Sous-catégorie requise pour ${missingSubGame.short_name}`,
+        text: 'Ce jeu n’a pas de défi de base : coche au moins une de ses sous-catégories.',
+        type: 'danger',
+      });
+    }
     e.currentTarget.disabled = true;
-    const { ok, data } = await api('/api/profile/games', { json: { gameIds: Array.from(selectedGameIds) } });
+    const { ok, data } = await api('/api/profile/games', {
+      json: { gameIds: Array.from(selectedGameIds), subcategoryIds: Array.from(selectedSubcategoryIds) },
+    });
     if (!ok) {
       e.currentTarget.disabled = false;
       return toastError(data);
