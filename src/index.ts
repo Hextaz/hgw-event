@@ -601,12 +601,33 @@ app.get('/api/state', (req: AuthedRequest, res) => {
     };
   }
 
+  const canSeeServerConnectionInfo =
+    req.user?.is_admin === 1 || (Boolean(req.user) && eventConfig.ladder_unlocked);
+  const publicEventConfig = canSeeServerConnectionInfo
+    ? eventConfig
+    : {
+        ...eventConfig,
+        tmnf_playit_address: '',
+        tmnf_join_url: '',
+        tmnf_server_login: '',
+        featured: {
+          ...eventConfig.featured,
+          server_info: {
+            ...eventConfig.featured.server_info,
+            address: '',
+            join_url: '',
+            login: '',
+            help_text: '',
+          },
+        },
+      };
+
   res.json({
     serverTime: new Date().toISOString(),
     dayKey,
     weekKey,
-    eventSettings: eventConfig,
-    eventConfig,
+    eventSettings: publicEventConfig,
+    eventConfig: publicEventConfig,
     maxWeeklyQuestsPerGame: eventConfig.max_quests_per_game_per_act,
     minSelectedGames: eventConfig.min_selected_games,
     oauthConfigured: Boolean(process.env.DISCORD_CLIENT_ID?.trim()),
@@ -614,9 +635,9 @@ app.get('/api/state', (req: AuthedRequest, res) => {
     devMode: DEV_MODE,
     botStatus: bot.getStatus(),
     tmnfServer: {
-      login: eventConfig.featured.server_info.login,
-      playitAddress: eventConfig.featured.server_info.address,
-      joinUrl: eventConfig.featured.server_info.join_url,
+      login: publicEventConfig.featured.server_info.login,
+      playitAddress: publicEventConfig.featured.server_info.address,
+      joinUrl: publicEventConfig.featured.server_info.join_url,
     },
     tombolaThreshold: eventConfig.tombola_threshold,
     user: req.user || null,

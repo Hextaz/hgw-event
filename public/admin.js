@@ -738,6 +738,7 @@ function renderFeaturedAdmin() {
                 <div class="hgw-field"><label class="hgw-field__label" for="fc-srv-join">Lien Rejoindre (ex. tmtp://#join=…)</label><input id="fc-srv-join" class="hgw-input hgw-input--mono" value="${esc(f.server_info?.join_url || '')}" /></div>
                 <div class="hgw-field"><label class="hgw-field__label" for="fc-srv-login">Login serveur</label><input id="fc-srv-login" class="hgw-input hgw-input--mono" value="${esc(f.server_info?.login || '')}" /></div>
                 <div class="hgw-field"><label class="hgw-field__label" for="fc-srv-label">Libellé serveur</label><input id="fc-srv-label" class="hgw-input" value="${esc(f.server_info?.label || '')}" /></div>
+                <div class="hgw-field" style="grid-column: 1 / -1"><label class="hgw-field__label" for="fc-srv-help">Note de connexion serveur (visible uniquement connecté, une fois le ladder ouvert)</label><input id="fc-srv-help" class="hgw-input" value="${esc(f.server_info?.help_text || '')}" maxlength="300" placeholder="ex. Clique sur Rejoindre pour lancer le jeu directement sur le serveur." /></div>
               </div>
             </div>
           </div>
@@ -839,7 +840,7 @@ function renderFeaturedAdmin() {
           address: $('fc-srv-addr').value.trim(),
           join_url: $('fc-srv-join').value.trim(),
           login: $('fc-srv-login').value.trim(),
-          help_text: f.server_info?.help_text || '',
+          help_text: $('fc-srv-help').value.trim(),
         },
       };
 

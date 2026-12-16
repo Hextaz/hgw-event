@@ -898,7 +898,13 @@ function renderFeatured() {
           unlocked && f.server_info?.enabled && f.server_info?.address
             ? `<div class="addr"><div><div class="hgw-stat__label">${esc(f.server_info.label || 'Serveur')}</div><div class="addr__v">${esc(f.server_info.address)}</div></div>
                 <div class="row"><button type="button" class="hgw-btn hgw-btn--secondary hgw-btn--sm" id="copy-feat-addr">${icon('copy')}Copier</button>
-                ${safeJoinUrl ? `<a class="hgw-btn hgw-btn--primary hgw-btn--sm" href="${esc(safeJoinUrl)}">${icon('play')}Rejoindre</a>` : ''}</div></div>`
+                ${safeJoinUrl ? `<a class="hgw-btn hgw-btn--primary hgw-btn--sm" href="${esc(safeJoinUrl)}">${icon('play')}Rejoindre</a>` : ''}</div></div>${
+                f.server_info.help_text
+                  ? `<p class="small muted" style="margin-top: var(--space-2)">${esc(f.server_info.help_text)}</p>`
+                  : ''
+              }`
+            : unlocked && f.server_info?.enabled && !appState.user
+            ? `<div class="banner">${icon('lock')}<span>Connecte-toi avec Discord pour afficher les informations de connexion au serveur.</span></div>`
             : !unlocked && !locked
             ? `<div class="banner">${icon('lock')}<span>Ouvre au début de ${esc(unlockAct?.name || `l’Acte ${f.ladder_unlock_act}`)}${unlockAct?.start_at ? `, le ${esc(fmtDate(unlockAct.start_at))}` : ''}.</span></div>`
             : locked
@@ -952,7 +958,7 @@ function renderFeatured() {
             <input id="tmnf-login-input" class="hgw-input hgw-input--mono" value="${esc(appState.user?.tmnf_login || '')}" placeholder="ex. hextaz_tm" autocomplete="off" maxlength="40" />
             <button type="submit" class="hgw-btn hgw-btn--secondary">Lier</button>
           </div>
-          <span class="hgw-field__help">${esc(f.server_info?.help_text || 'Visible en haut à droite du menu du jeu.')}</span>
+          <span class="hgw-field__help">Visible en haut à droite du menu du jeu. Il doit correspondre à tes replays et sert à remonter tes chronos du serveur.</span>
         </form>
       </div>`
     : '';
